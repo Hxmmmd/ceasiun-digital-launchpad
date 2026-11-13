@@ -242,6 +242,8 @@ export const DASHBOARD_NAV: DashboardNavGroup[] = [
         children: [
           { id: "invoice", label: "Invoice", icon: FileText },
           { id: "quotation", label: "Quotation", icon: FileText },
+          { id: "receipts", label: "Receipts", icon: FileText },
+          { id: "payment-vouchers", label: "Payment Vouchers", icon: FileText },
         ],
       },
     ],
@@ -609,6 +611,8 @@ export function AppDashboardShell({
   const isChatRoute = Boolean(pathname?.includes("/team/chat"));
   const isInvoiceRoute = Boolean(pathname?.includes("/team/invoice"));
   const isQuotationRoute = Boolean(pathname?.includes("/team/quotation"));
+  const isReceiptsRoute = Boolean(pathname?.includes("/team/receipts"));
+  const isPaymentVouchersRoute = Boolean(pathname?.includes("/team/payment-vouchers"));
 
   const { style } = useAppBlockTheme(theme);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -618,7 +622,7 @@ export function AppDashboardShell({
   const [collapsed, setCollapsed] = useState(defaultCollapsed);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [active, setActive] = useState(
-    isCalendarRoute ? "calendar" : isChatRoute ? "chat" : isQuotationRoute ? "quotation" : isInvoiceRoute ? "invoice" : defaultActive
+    isCalendarRoute ? "calendar" : isChatRoute ? "chat" : isPaymentVouchersRoute ? "payment-vouchers" : isReceiptsRoute ? "receipts" : isQuotationRoute ? "quotation" : isInvoiceRoute ? "invoice" : defaultActive
   );
   const [range, setRange] = useState<DashboardRange>(defaultRange);
   const [query, setQuery] = useState("");
@@ -638,9 +642,13 @@ export function AppDashboardShell({
       setActive("invoice");
     } else if (pathname?.includes("/team/quotation")) {
       setActive("quotation");
+    } else if (pathname?.includes("/team/receipts")) {
+      setActive("receipts");
+    } else if (pathname?.includes("/team/payment-vouchers")) {
+      setActive("payment-vouchers");
     } else if (pathname === "/team" || pathname === "/team/") {
       setActive((prev) =>
-          prev === "calendar" || prev === "chat" || prev === "invoice" || prev === "quotation"
+          prev === "calendar" || prev === "chat" || prev === "invoice" || prev === "quotation" || prev === "receipts" || prev === "payment-vouchers"
           ? "analytics"
           : prev || "analytics",
       );
@@ -655,6 +663,10 @@ export function AppDashboardShell({
     ? "Invoice"
     : isQuotationRoute
     ? "Quotation"
+    : isReceiptsRoute
+    ? "Receipts"
+    : isPaymentVouchersRoute
+    ? "Payment Vouchers"
     : nav.flatMap((g) => g.items).find((i) => i.id === active)?.label ??
       "Analytics";
 
@@ -671,6 +683,10 @@ export function AppDashboardShell({
       router.push("/team/invoice");
     } else if (id === "quotation") {
       router.push("/team/quotation");
+    } else if (id === "receipts") {
+      router.push("/team/receipts");
+    } else if (id === "payment-vouchers") {
+      router.push("/team/payment-vouchers");
     } else if (id === "chat-shezad") {
       router.push("/team/chat?user=shezad-ikram&name=Shezad%20ikram");
     } else if (id === "chat-hammad") {
@@ -853,11 +869,11 @@ export function AppDashboardShell({
           <div
             className={cn(
               "mx-auto flex w-full max-w-[1280px] flex-col gap-4 px-3 pb-10 pt-5 @3xl:gap-5 @3xl:px-6 @3xl:pt-6 flex-1",
-              (isChatRoute || isInvoiceRoute || isQuotationRoute) &&
+              (isChatRoute || isInvoiceRoute || isQuotationRoute || isReceiptsRoute || isPaymentVouchersRoute) &&
                 "p-2 @3xl:p-3 max-w-full h-full pb-2 pt-2"
             )}
           >
-            {(isCalendarRoute || isChatRoute || isInvoiceRoute || isQuotationRoute) && children ? (
+            {(isCalendarRoute || isChatRoute || isInvoiceRoute || isQuotationRoute || isReceiptsRoute || isPaymentVouchersRoute) && children ? (
               children
             ) : (
               <>
@@ -958,6 +974,8 @@ function SidebarNavItemRow({
     if (id === "chat") return "/team/chat";
     if (id === "invoice") return "/team/invoice";
     if (id === "quotation") return "/team/quotation";
+    if (id === "receipts") return "/team/receipts";
+    if (id === "payment-vouchers") return "/team/payment-vouchers";
     if (id === "chat-shezad") return "/team/chat?user=shezad-ikram&name=Shezad%20ikram";
     if (id === "chat-hammad") return "/team/chat?user=hammad-hanif&name=Hammad%20Hanif";
     if (id === "chat-asma") return "/team/chat?user=asma-shaista&name=Asma%20shaista";

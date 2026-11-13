@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment Receipt - Ceasiun</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0B0F14;--muted:#5C6670;--faint:#8A939C;--line:#E2E6EB;--soft:#F4F6F8;--accent:#0EA5C2;--font:"Inter",Arial,sans-serif}
+html,body{background:#fff;color:var(--ink);font-family:var(--font);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{width:210mm;height:297mm;padding:13mm 16mm 11mm;font-size:12px;display:flex;flex-direction:column;overflow:hidden}
+.head{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:5mm;border-bottom:1.5px solid var(--ink)}
+.wordmark{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.tag{font-size:10px;color:var(--muted);margin-top:6px}
+.head h1{font-size:19px;font-weight:600;letter-spacing:-.01em;text-align:right}
+.label{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:4px}
+.head .label{text-align:right}
+.parties{display:grid;grid-template-columns:1fr 1fr;gap:12mm;margin-top:5mm}
+.name{font-size:13px;font-weight:600;margin-bottom:2px}
+.lines{font-size:11px;color:var(--muted);line-height:1.55;overflow-wrap:anywhere}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4mm;margin-top:5mm;padding:3.5mm 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kvs{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm}
+.kv{padding:4px 0;border-bottom:1px solid var(--line);min-width:0}
+.kv.full{grid-column:1/-1}
+.strip .kv{border:0;padding:0}
+.kv dt{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:2px}
+.kv dd{font-size:12px;font-weight:500;white-space:pre-wrap;overflow-wrap:anywhere}
+.sec{margin-top:5mm}
+.sec h3{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding-bottom:1.5mm;margin-bottom:1.5mm;border-bottom:1px solid var(--ink)}
+.hero{margin-top:5mm;padding:4.5mm 6mm;background:var(--soft);border-left:3px solid var(--accent)}
+.amount{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums;margin-top:1.5mm}
+.words{font-size:11px;color:var(--muted);margin-top:2mm}
+.sum{width:100%;border-collapse:collapse}
+.sum td{padding:5px 0;border-bottom:1px solid var(--line);font-size:12px}
+.sum td+td{text-align:right;font-variant-numeric:tabular-nums}
+.sum tr:last-child td{font-weight:700;border-bottom:0;padding-top:7px;font-size:13px}
+.confirm{margin-top:5mm;padding:3.5mm 5mm;border:1px solid var(--line);font-size:11px;line-height:1.6;color:var(--muted)}
+.confirm b{color:var(--ink);font-weight:600}
+.foot{margin-top:auto}
+.sigs{display:grid;grid-template-columns:1fr 1fr 120px;gap:8mm;align-items:start}
+.sig-space{height:13mm;border-bottom:1px solid var(--ink);margin-bottom:2.5mm}
+.sig .lines{font-size:10px}
+.sig .name{font-size:12px}
+.stamp{height:22mm;border:1px dashed var(--faint);display:flex;align-items:center;justify-content:center;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.legal{display:flex;justify-content:space-between;margin-top:4mm;padding-top:2.5mm;border-top:1px solid var(--line);font-size:9.5px;color:var(--faint)}
+</style>
+</head>
+<body>
+<main class="sheet">
+
+  <header class="head">
+    <div>
+      <div class="wordmark">Ceasiun</div>
+      <div class="tag">Your digital growth partner</div>
+    </div>
+    <div>
+      <div class="label">Official Document</div>
+      <h1>Payment Receipt</h1>
+    </div>
+  </header>
+
+  <div class="parties">
+    <div>
+      <div class="label">Issued By</div>
+      <div class="name">Ceasiun</div>
+      <div class="lines">03140262087</div>
+    </div>
+    <div>
+      <div class="label">Received From</div>
+      <div class="name">Ayesha Khan</div>
+      <div class="lines">Khan Retail Store<br>Main Boulevard, Lahore<br>ayesha@example.com<br>+92 300 1234567</div>
+    </div>
+  </div>
+
+  <dl class="strip">
+    <div class="kv"><dt>Receipt No.</dt><dd>CZN-RCP-2026-001</dd></div>
+    <div class="kv"><dt>Receipt Date</dt><dd>13 Nov 2026</dd></div>
+    <div class="kv"><dt>Payment Received</dt><dd>12 Nov 2026</dd></div>
+    <div class="kv"><dt>Reference No.</dt><dd>PR-2026-001</dd></div>
+  </dl>
+
+  <div class="hero">
+    <div class="label">Amount Received</div>
+    <div class="amount">PKR 30,000.00</div>
+    <div class="words">Thirty Thousand Rupees Only</div>
+  </div>
+
+  <section class="sec">
+    <h3>Payment Details</h3>
+    <dl class="kvs">
+      <div class="kv"><dt>Payment Type</dt><dd>Partial Payment</dd></div>
+      <div class="kv"><dt>Payment Method</dt><dd>Bank Transfer</dd></div>
+      <div class="kv"><dt>Transaction / Reference ID</dt><dd>TRX-884213907</dd></div>
+    </dl>
+  </section>
+
+  <section class="sec">
+    <h3>Payment Description</h3>
+    <dl class="kvs">
+      <div class="kv"><dt>Project Name</dt><dd>Corporate Website Redesign</dd></div>
+      <div class="kv"><dt>Service Name</dt><dd>Website Development</dd></div>
+      <div class="kv full"><dt>Description</dt><dd>Partial payment towards Milestone 2 (UI design approval) of the agreed project schedule.</dd></div>
+      <div class="kv"><dt>Related Invoice No.</dt><dd>CZN-INV-0042</dd></div>
+      <div class="kv"><dt>Related Quotation No.</dt><dd>CZN-QT-0031</dd></div>
+    </dl>
+  </section>
+
+  <section class="sec">
+    <h3>Payment Summary</h3>
+    <table class="sum">
+      <tr><td>Total project / invoice amount</td><td>PKR 100,000.00</td></tr>
+      <tr><td>Previously paid</td><td>PKR 20,000.00</td></tr>
+      <tr><td>Current payment received</td><td>PKR 30,000.00</td></tr>
+      <tr><td>Remaining balance</td><td>PKR 50,000.00</td></tr>
+    </table>
+  </section>
+
+  <div class="confirm">
+    This is to confirm that Ceasiun has received the amount stated above. <b>This receipt confirms only the amount received</b> and does not indicate that the total invoice or project amount has been fully settled.
+  </div>
+
+  <footer class="foot">
+    <div class="sigs">
+      <div class="sig">
+        <div class="sig-space"></div>
+        <div class="lines">Received By</div>
+      </div>
+      <div class="sig">
+        <div class="sig-space"></div>
+        <div class="name">Hammad Hanif</div>
+        <div class="lines">Founder &amp; CEO</div>
+        <div class="lines">Authorized Signatory</div>
+      </div>
+      <div class="stamp">Company Stamp</div>
+    </div>
+    <div class="legal">
+      <span>03140262087</span>
+      <span>Thank you for your business</span>
+    </div>
+  </footer>
+
+</main>
+</body>
+</html>

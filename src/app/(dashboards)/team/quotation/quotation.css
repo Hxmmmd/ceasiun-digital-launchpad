@@ -97,7 +97,7 @@
 .quote-next-action { border-color: var(--quote-accent); background: var(--quote-accent); color: #071410; font-weight: 600; }
 .quote-preview-pane { position: relative; display: flex; min-width: 0; min-height: 0; flex-direction: column; background: #121414; }
 .quote-paper-scroll { position: relative; min-height: 0; flex: 1 1 auto; overflow: auto; padding: 0 0 18px; scrollbar-color: #454a49 transparent; }
-.quote-paper { width: min(100%, 900px); min-width: 794px; margin: 0 auto; overflow: hidden; background: white; box-shadow: 0 8px 28px #0006; }
+.quote-paper { width: min(100%, 900px); min-width: 794px; margin: 0 auto; overflow: visible; background: white; box-shadow: 0 8px 28px #0006; }
 .quote-preview-total { flex: 0 0 auto; border-top: 1px solid #303333; padding: 11px 20px; color: #aeb3b1; font-size: 13px; }
 .quote-preview-total strong { color: #f4f5f4; font-size: 16px; }
 

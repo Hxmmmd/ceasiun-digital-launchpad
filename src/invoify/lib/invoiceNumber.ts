@@ -38,6 +38,46 @@ function updateDocumentNumberClient(number: string, prefix: "CIN" | "CQT", clien
     return `${prefix}-${epochSeconds}-${getClientInitials(clientName)}-${sequence}`;
 }
 
+const PAYMENT_DOCUMENT_NUMBER_PATTERN = /^(CRE|CVO|WO)-(\d+)-([A-Z0-9]+)-(\d+)$/;
+
+function createPaymentDocumentNumber(prefix: "CRE" | "CVO", recipientName: string, now = new Date()): string {
+    const epochSeconds = Math.floor(now.getTime() / 1000);
+
+    if (epochSeconds === lastGeneratedSecond.get(prefix)) {
+        sequenceInSecond.set(prefix, (sequenceInSecond.get(prefix) ?? 0) + 1);
+    } else {
+        lastGeneratedSecond.set(prefix, epochSeconds);
+        sequenceInSecond.set(prefix, 1);
+    }
+
+    return `${prefix}-${epochSeconds}-${getClientInitials(recipientName)}-${String(sequenceInSecond.get(prefix)).padStart(2, "0")}`;
+}
+
+function updatePaymentDocumentNumberClient(number: string, prefix: "CRE" | "CVO", recipientName: string): string | null {
+    const match = number.match(PAYMENT_DOCUMENT_NUMBER_PATTERN);
+    if (!match || (match[1] !== prefix && !(prefix === "CVO" && match[1] === "WO"))) return null;
+    const [, , epochSeconds, , sequence] = match;
+    return `${prefix}-${epochSeconds}-${getClientInitials(recipientName)}-${sequence}`;
+}
+
+/** Generates a receipt number with Unix seconds, recipient initials, and a per-second sequence. */
+export function createReceiptNumber(recipientName: string, now = new Date()): string {
+    return createPaymentDocumentNumber("CRE", recipientName, now);
+}
+
+/** Generates a CVO payment voucher number with Unix seconds, recipient initials, and a per-second sequence. */
+export function createPaymentVoucherNumber(recipientName: string, now = new Date()): string {
+    return createPaymentDocumentNumber("CVO", recipientName, now);
+}
+
+export function updateReceiptNumberClient(number: string, recipientName: string): string | null {
+    return updatePaymentDocumentNumberClient(number, "CRE", recipientName);
+}
+
+export function updatePaymentVoucherNumberClient(number: string, recipientName: string): string | null {
+    return updatePaymentDocumentNumberClient(number, "CVO", recipientName);
+}
+
 /** Generates an invoice number using Unix epoch seconds and client initials. */
 export function createInvoiceNumber(clientName: string, now = new Date()): string {
     return createDocumentNumber("CIN", clientName, now);

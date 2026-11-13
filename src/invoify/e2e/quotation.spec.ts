@@ -23,15 +23,15 @@ test.describe("quotation workspace", () => {
     await page.getByRole("button", { name: /Project Details/ }).click();
     await page.getByLabel("Service or project type").first().selectOption({ label: "AI Chatbot" });
 
-    await expect(page.getByText("Chatbot channels")).toBeVisible();
-    await expect(page.getByText("Knowledge source")).toBeHidden();
-    await expect(page.getByText("Number of workflows")).toBeHidden();
+    await expect(page.getByText("Chatbot channels", { exact: true })).toBeVisible();
+    await expect(page.getByText("Knowledge source", { exact: true })).toBeHidden();
+    await expect(page.getByText("Number of workflows", { exact: true })).toBeHidden();
     await page.getByText("Optional technical details").click();
-    await expect(page.getByText("Knowledge source")).toBeVisible();
+    await expect(page.getByText("Knowledge source", { exact: true })).toBeVisible();
 
     await page.getByLabel("Service or project type").first().selectOption({ label: "AI Workflow Automation" });
-    await expect(page.getByText("Chatbot channels")).toBeHidden();
-    await expect(page.getByText("Number of workflows")).toBeVisible();
+    await expect(page.getByText("Chatbot channels", { exact: true })).toBeHidden();
+    await expect(page.getByText("Number of workflows", { exact: true })).toBeVisible();
 
     await expect(page.locator(".quote-paper")).toContainText("PKR 156,750");
     await expect(page.locator(".quote-paper")).toContainText("AI & Automation");
