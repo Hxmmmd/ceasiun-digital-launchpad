@@ -21,6 +21,7 @@ import {
   ArrowUpRight,
   Bell,
   Blocks,
+  Wrench,
   Calendar,
   ChartArea,
   ChartNoAxesCombined,
@@ -234,6 +235,15 @@ export const DASHBOARD_NAV: DashboardNavGroup[] = [
         ],
       },
       { id: "finance", label: "Finance", icon: CreditCard },
+      {
+        id: "tools",
+        label: "Tools",
+        icon: Wrench,
+        children: [
+          { id: "invoice", label: "Invoice", icon: FileText },
+          { id: "quotation", label: "Quotation", icon: FileText },
+        ],
+      },
     ],
   },
   {
@@ -597,6 +607,8 @@ export function AppDashboardShell({
   const pathname = usePathname();
   const isCalendarRoute = Boolean(pathname?.includes("/team/calendar"));
   const isChatRoute = Boolean(pathname?.includes("/team/chat"));
+  const isInvoiceRoute = Boolean(pathname?.includes("/team/invoice"));
+  const isQuotationRoute = Boolean(pathname?.includes("/team/quotation"));
 
   const { style } = useAppBlockTheme(theme);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -606,7 +618,7 @@ export function AppDashboardShell({
   const [collapsed, setCollapsed] = useState(defaultCollapsed);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [active, setActive] = useState(
-    isCalendarRoute ? "calendar" : isChatRoute ? "chat" : defaultActive
+    isCalendarRoute ? "calendar" : isChatRoute ? "chat" : isQuotationRoute ? "quotation" : isInvoiceRoute ? "invoice" : defaultActive
   );
   const [range, setRange] = useState<DashboardRange>(defaultRange);
   const [query, setQuery] = useState("");
@@ -622,8 +634,16 @@ export function AppDashboardShell({
       setActive("calendar");
     } else if (pathname?.includes("/team/chat")) {
       setActive("chat");
+    } else if (pathname?.includes("/team/invoice")) {
+      setActive("invoice");
+    } else if (pathname?.includes("/team/quotation")) {
+      setActive("quotation");
     } else if (pathname === "/team" || pathname === "/team/") {
-      setActive((prev) => (prev === "calendar" || prev === "chat" ? "analytics" : prev || "analytics"));
+      setActive((prev) =>
+          prev === "calendar" || prev === "chat" || prev === "invoice" || prev === "quotation"
+          ? "analytics"
+          : prev || "analytics",
+      );
     }
   }, [pathname]);
 
@@ -631,6 +651,10 @@ export function AppDashboardShell({
     ? "Calendar"
     : isChatRoute
     ? "Inbox"
+    : isInvoiceRoute
+    ? "Invoice"
+    : isQuotationRoute
+    ? "Quotation"
     : nav.flatMap((g) => g.items).find((i) => i.id === active)?.label ??
       "Analytics";
 
@@ -643,6 +667,10 @@ export function AppDashboardShell({
       router.push("/team/calendar");
     } else if (id === "chat") {
       router.push("/team/chat");
+    } else if (id === "invoice") {
+      router.push("/team/invoice");
+    } else if (id === "quotation") {
+      router.push("/team/quotation");
     } else if (id === "chat-shezad") {
       router.push("/team/chat?user=shezad-ikram&name=Shezad%20ikram");
     } else if (id === "chat-hammad") {
@@ -825,10 +853,11 @@ export function AppDashboardShell({
           <div
             className={cn(
               "mx-auto flex w-full max-w-[1280px] flex-col gap-4 px-3 pb-10 pt-5 @3xl:gap-5 @3xl:px-6 @3xl:pt-6 flex-1",
-              isChatRoute && "p-2 @3xl:p-3 max-w-full h-full pb-2 pt-2"
+              (isChatRoute || isInvoiceRoute || isQuotationRoute) &&
+                "p-2 @3xl:p-3 max-w-full h-full pb-2 pt-2"
             )}
           >
-            {(isCalendarRoute || isChatRoute) && children ? (
+            {(isCalendarRoute || isChatRoute || isInvoiceRoute || isQuotationRoute) && children ? (
               children
             ) : (
               <>
@@ -920,9 +949,15 @@ function SidebarNavItemRow({
   const [isOpen, setIsOpen] = useState(isChildActive || item.id === "chat" || item.id === "projects");
   const Icon = item.icon;
 
+  useEffect(() => {
+    if (isChildActive) setIsOpen(true);
+  }, [isChildActive]);
+
   const getHref = (id: string) => {
     if (id === "calendar") return "/team/calendar";
     if (id === "chat") return "/team/chat";
+    if (id === "invoice") return "/team/invoice";
+    if (id === "quotation") return "/team/quotation";
     if (id === "chat-shezad") return "/team/chat?user=shezad-ikram&name=Shezad%20ikram";
     if (id === "chat-hammad") return "/team/chat?user=hammad-hanif&name=Hammad%20Hanif";
     if (id === "chat-asma") return "/team/chat?user=asma-shaista&name=Asma%20shaista";
@@ -1261,28 +1296,7 @@ function WorkspaceMark() {
       aria-hidden="true"
       className="relative grid size-8 shrink-0 place-items-center overflow-hidden rounded-[9px] bg-[#00e5bf] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_1px_2px_rgba(0,0,0,0.2)]"
     >
-      <svg
-        viewBox="0 0 100 100"
-        className="size-[19px]"
-        fill="none"
-        stroke="#041210"
-        strokeWidth="9"
-        strokeLinecap="square"
-        strokeLinejoin="miter"
-        strokeMiterlimit="10"
-      >
-        {/* Outer Corner Brackets */}
-        <path d="M 10,44 V 10 H 43" />
-        <path d="M 57,10 H 90 V 44" />
-        <path d="M 10,56 V 90 H 43" />
-        <path d="M 57,90 H 90 V 56" />
-
-        {/* Inner Interlocking Geometry */}
-        <path d="M 57,10 L 28,39 V 61 L 43,76" />
-        <path d="M 43,90 L 75,58" />
-        <path d="M 38,50 H 90" />
-        <path d="M 55,30 L 70,45" />
-      </svg>
+      <img className="size-[19px]" src="/ceasiun-logo-black.svg" alt="Ceasiun logo Black" />
     </span>
   );
 }

@@ -3,6 +3,8 @@ import { Manrope, Space_Grotesk } from "next/font/google";
 import "./styles.css";
 import { RouteProgress } from "@/components/route-progress";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import Script from "next/script";
+import { buildJsonLd } from "@/invoify/lib/seo";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -32,8 +34,14 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${manrope.variable} ${spaceGrotesk.variable}`}>
+    <html lang="en" className={`${manrope.variable} ${spaceGrotesk.variable}`} suppressHydrationWarning>
       <body suppressHydrationWarning>
+        <Script
+          id="json-ld"
+          type="application/ld+json"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd()) }}
+        />
         <RouteProgress />
         <ScrollReveal />
         {children}

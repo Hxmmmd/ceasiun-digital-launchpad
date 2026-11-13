@@ -1,0 +1,86 @@
+/* ======================================================================
+ * Team Dashboard – Invoice Integration
+ * Scoped overrides so the invoice renders inside the dashboard content
+ * area without conflicting with the dashboard shell or global styles.
+ * ====================================================================== */
+
+.team-invoice-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding-left: 8px;
+}
+
+/* Remove the full-viewport sizing from the invoice shell when embedded */
+.team-invoice-wrapper .invoice-shell {
+  min-height: unset;
+  height: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The invoice-shell sets bg-background which uses its own HSL variables.
+   Inside the dashboard, let it be transparent so the dashboard surface shows,
+   or use the invoice's own dark background for contrast. */
+.team-invoice-wrapper .team-invoice-container {
+  background-color: transparent;
+  font-family: var(--font-manrope), "Manrope", sans-serif;
+  --background: hsl(0 0% 5%);
+  --ground: hsl(0 0% 4%);
+  --foreground: hsl(0 0% 93%);
+  --card: hsl(0 0% 8%);
+  --card-foreground: hsl(0 0% 93%);
+  --popover: hsl(0 0% 8%);
+  --popover-foreground: hsl(0 0% 93%);
+  --primary: var(--bjork-accent);
+  --primary-foreground: hsl(176 100% 4%);
+  --secondary: hsl(0 0% 12%);
+  --secondary-foreground: hsl(0 0% 93%);
+  --muted: hsl(0 0% 12%);
+  --muted-foreground: hsl(0 0% 62%);
+  --accent: hsl(169 72% 18%);
+  --accent-foreground: hsl(169 100% 82%);
+  --destructive: hsl(0 70% 55%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --success: hsl(152 55% 46%);
+  --success-foreground: hsl(152 80% 8%);
+  --warning: hsl(38 90% 58%);
+  --warning-foreground: hsl(30 60% 10%);
+  --border: hsl(0 0% 16%);
+  --input: hsl(0 0% 18%);
+  --ring: var(--bjork-accent);
+}
+
+/* Let the inner flex container fill available space */
+.team-invoice-wrapper .invoice-shell > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Override the container max-width to use full dashboard width */
+.team-invoice-wrapper .container {
+  max-width: 100%;
+  flex: 1;
+}
+
+/* The standalone invoice adds generous page spacing; use a tighter top edge
+   when it sits inside the Team Dashboard content area. */
+.team-invoice-wrapper .invoice-shell main {
+  padding-top: 16px;
+}
+
+/* On large screens (shell variant), adapt the invoice layout to fit
+   within the dashboard content area instead of calculating from viewport */
+@media (min-width: 1280px) and (min-height: 800px) {
+  .team-invoice-wrapper .invoice-shell main {
+    height: 100%;
+    max-height: calc(100vh - 60px); /* account for dashboard header */
+    padding-top: 0;
+  }
+}
+
