@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @source "..";
 @import "tw-animate-css";
-@import "./invoice/globals.css";
+@import "./(dashboards)/invoice/globals.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -1217,8 +1217,31 @@ blockquote em {
   align-items: center;
 }
 .mini-grid a {
+  display: grid;
+  gap: 0.4rem;
   padding: 2rem;
   border: 1px solid var(--border);
+  background: var(--card);
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+.mini-grid a:hover {
+  border-color: color-mix(in oklab, var(--primary) 55%, var(--border));
+  background: color-mix(in oklab, var(--card) 85%, var(--primary));
+}
+.mini-grid a .mini-arrow {
+  margin-top: 0.75rem;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+.mini-grid a:hover .mini-arrow {
+  opacity: 1;
+  transform: translateX(2px);
 }
 .filters {
   display: flex;

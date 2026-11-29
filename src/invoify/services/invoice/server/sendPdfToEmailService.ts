@@ -6,7 +6,7 @@ import nodemailer, { SendMailOptions } from "nodemailer";
 // React-email
 
 // Components
-import { SendPdfEmail } from "@/app/invoice/components";
+import { SendPdfEmail } from "@/app/(dashboards)/invoice/components";
 
 // Helpers
 import { fileToBuffer, isValidEmail } from "@/invoify/lib/helpers";

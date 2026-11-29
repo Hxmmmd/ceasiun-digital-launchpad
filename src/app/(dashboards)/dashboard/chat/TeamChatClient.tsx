@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { CometChat } from "@cometchat/chat-sdk-javascript";
-import { initCometChat } from "@/app/chat/CometChatNoSSR/CometChatNoSSR";
-import CometChatAppShell from "@/app/chat/CometChatNoSSR/CometChatAppShell";
+import { initCometChat } from "@/app/(dashboards)/chat/CometChatNoSSR/CometChatNoSSR";
+import CometChatAppShell from "@/app/(dashboards)/chat/CometChatNoSSR/CometChatAppShell";
 import { SettingsProvider } from "@/CometChat/config/SettingsContext";
 import { builderSettings } from "@/builder/builderSettings";
 import "./chat.css";

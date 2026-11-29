@@ -1,1 +1,1 @@
-export { POST } from "@/app/invoice/api/invoice/send/route";
+export { POST } from "@/app/(dashboards)/invoice/api/invoice/send/route";

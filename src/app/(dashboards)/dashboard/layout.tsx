@@ -1,5 +1,5 @@
 import "./styles.css";
-import "@/app/crm/embedded-theme.css";
+import "@/app/(dashboards)/crm/embedded-theme.css";
 import { AppDashboardShell } from "./DashboardShell";
 import { getUserManagementActor } from "@/lib/team-user-management";
 import { ClientManagementProvider } from "./clients/ClientManagementProvider";

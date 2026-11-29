@@ -1,1 +1,1 @@
-export { default } from "@/app/crm/join/[token]/page";
+export { default } from "@/app/(dashboards)/crm/join/[token]/page";

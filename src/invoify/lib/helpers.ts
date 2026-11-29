@@ -179,7 +179,7 @@ const isDataUrl = (str: string) => str.startsWith("data:");
  */
 const getInvoiceTemplate = async (templateId: number) => {
     const { getTemplateEntry } = await import(
-        "@/app/invoice/components/templates/invoice-pdf/registry"
+        "@/app/(dashboards)/invoice/components/templates/invoice-pdf/registry"
     );
 
     const entry = getTemplateEntry(templateId);

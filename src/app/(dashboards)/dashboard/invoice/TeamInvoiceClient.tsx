@@ -1,6 +1,6 @@
 "use client";
 
-import { InvoiceMain } from "@/app/invoice/components";
+import { InvoiceMain } from "@/app/(dashboards)/invoice/components";
 import { WizardProvider } from "@/invoify/contexts/WizardContext";
 import { Toaster } from "@/invoify/components/ui/toaster";
 import Providers from "@/invoify/contexts/Providers";

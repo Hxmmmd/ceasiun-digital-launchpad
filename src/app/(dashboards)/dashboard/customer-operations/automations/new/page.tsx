@@ -1,1 +1,1 @@
-export { default } from "@/app/crm/(dashboard)/automations/new/page";
+export { default } from "@/app/(dashboards)/crm/(dashboard)/automations/new/page";

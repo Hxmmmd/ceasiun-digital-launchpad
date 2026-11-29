@@ -3,8 +3,8 @@ import { NextRequest, NextResponse } from "next/server";
 
 
 // Invoice document labels
-import { buildInvoiceLabels } from "@/app/invoice/components/templates/invoice-pdf/invoiceLabels";
-import type { InvoiceLabels } from "@/app/invoice/components/templates/invoice-pdf/invoiceLabels";
+import { buildInvoiceLabels } from "@/app/(dashboards)/invoice/components/templates/invoice-pdf/invoiceLabels";
+import type { InvoiceLabels } from "@/app/(dashboards)/invoice/components/templates/invoice-pdf/invoiceLabels";
 
 // Helpers
 import { getInvoiceTemplate } from "@/invoify/lib/helpers";

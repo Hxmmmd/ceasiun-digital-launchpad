@@ -23,7 +23,7 @@ export default defineConfig({
   test: {
     environment: "node",
     include: [
-      "src/app/crm/**/*.test.{ts,tsx}",
+      "src/app/[(]dashboards[)]/crm/**/*.test.{ts,tsx}",
       "src/wacrm/src/**/*.test.{ts,tsx}",
       // Host middleware and its Edge-token dependencies live at the src root.
       "src/middleware.test.ts",

@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Manrope, Space_Grotesk } from "next/font/google";
 import Script from "next/script";
 import "./styles.css";
-import "./start-project.css";
 import { RouteProgress } from "@/components/route-progress";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { WhatsAppContactWidget } from "@/components/whatsapp-contact-widget";
