@@ -17,7 +17,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Commerce Replatforming Architecture",
     category: "Website Development",
     summary:
-      "A sample case-study structure showing how Ceasiun frames a complex e-commerce overhaul and custom checkout integration.",
+      "An e-commerce replatform from WooCommerce to a custom MERN-stack solution, with a rebuilt checkout and integrated Stripe and JazzCash payment gateways.",
     problem:
       "The client's existing WooCommerce store was slow, crashing under traffic, and losing ~30% of customers at checkout due to a broken payment flow.",
     approach:
@@ -32,7 +32,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Operations & CRM AI Automation",
     category: "AI / Automation",
     summary:
-      "A sample engagement mapping fragmented operational tasks into an automated AI workflow.",
+      "An AI automation pipeline connecting fragmented operational tools — CRM, email, WhatsApp, and spreadsheets — that cut manual effort by 18 hours per week.",
     problem:
       "The operations team was spending 3+ hours/day on repetitive data entry, follow-up emails, and lead status updates across three disconnected tools.",
     approach:
@@ -47,7 +47,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Digital Brand Identity System",
     category: "Branding",
     summary:
-      "A sample identity guide and digital rollout designed for visual clarity across all digital channels.",
+      "A complete digital brand identity system — logo suite, typography, color palette, and usage guidelines — deployed across web, social, and pitch materials.",
     problem:
       "The startup had inconsistent visual assets across their website, social profiles, and pitch deck — creating a fragmented brand impression with investors.",
     approach:

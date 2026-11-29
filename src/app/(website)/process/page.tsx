@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import { CTA, Layout, PageIntro, meta } from "@/components/site";
+
+export const metadata: Metadata = {
+  title: "Our Process — Ceasiun",
+  description: "Ceasiun's eight-step delivery process — from initial discussion through to post-launch support. Clear milestones, no surprises.",
+};
 
 const processContent = {
   eyebrow: "Delivery Process",
@@ -40,11 +46,13 @@ const processContent = {
   ],
   engagementTitle: "Two engagement models built for flexibility.",
   projectLabel: "Project-Based",
-  projectCopy: "Discover -> Propose -> Contract -> Execute -> Review -> Complete -> Deliver",
+  projectCopy: "Discovery → Proposal → Contract → Execution → Review → Delivery",
+  projectDesc: "Fixed scope, fixed budget. Suited for well-defined builds: websites, apps, identity systems, or marketing campaigns with a clear end state.",
   retainerLabel: "Monthly Retainer",
-  retainerCopy: "Discover -> Propose -> Contract -> Onboard -> Execute -> Report -> Renew",
+  retainerCopy: "Discovery → Proposal → Contract → Onboard → Execute → Report → Renew",
+  retainerDesc: "Ongoing capacity. Suited for businesses that need a reliable technical or marketing partner month-to-month — DevOps, managed marketing, or continuous product development.",
   payment:
-    "Payment structure: 30% advance required to initiate work, followed by milestone-based payments.",
+    "Payment: 30% advance required to initiate work, followed by milestone-based payments. We accept Easypaisa, JazzCash, bank transfer, Payoneer, Mastercard, and Visa.",
 };
 
 export default function ProcessPage() {
@@ -70,12 +78,14 @@ export default function ProcessPage() {
           <div className="engagement-grid">
             <article>
               <span>{process.projectLabel}</span>
-              <p>{process.projectCopy}</p>
+              <p style={{ marginBottom: "0.75rem" }}>{process.projectCopy}</p>
+              <p style={{ fontSize: "0.9rem", opacity: 0.8 }}>{process.projectDesc}</p>
             </article>
 
             <article>
               <span>{process.retainerLabel}</span>
-              <p>{process.retainerCopy}</p>
+              <p style={{ marginBottom: "0.75rem" }}>{process.retainerCopy}</p>
+              <p style={{ fontSize: "0.9rem", opacity: 0.8 }}>{process.retainerDesc}</p>
             </article>
           </div>
 

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Space_Grotesk } from "next/font/google";
+import { IBM_Plex_Mono, Manrope, Space_Grotesk } from "next/font/google";
 import Script from "next/script";
 import "./styles.css";
 import { RouteProgress } from "@/components/route-progress";
@@ -49,6 +49,13 @@ const spaceGrotesk = Space_Grotesk({
     display: "swap",
 });
 
+const ibmPlexMono = IBM_Plex_Mono({
+    subsets: ["latin"],
+    weight: ["400", "500", "600", "700"],
+    variable: "--font-ibm-plex-mono",
+    display: "swap",
+});
+
 export const metadata: Metadata = {
     title: "Ceasiun — Digital Growth Partner",
     description:
@@ -78,7 +85,7 @@ export default function RootLayout({
     return (
         <html
             lang="en"
-            className={`${manrope.variable} ${spaceGrotesk.variable}`}
+            className={`${manrope.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable}`}
             suppressHydrationWarning
         >
             <body suppressHydrationWarning>

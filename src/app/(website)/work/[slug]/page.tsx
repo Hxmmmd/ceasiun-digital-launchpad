@@ -27,7 +27,7 @@ export default function RoutePage() {
         <Link href="/work">
           <ArrowLeft /> All Work
         </Link>
-        <p className="eyebrow">{item.category} - Case Study</p>
+        <p className="eyebrow">{item.category}</p>
         <h1>{item.title}</h1>
         <p className="lede">{item.summary}</p>
 

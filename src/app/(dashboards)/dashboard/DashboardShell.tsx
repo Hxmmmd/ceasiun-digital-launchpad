@@ -1037,7 +1037,7 @@ export function AppDashboardShell({
                                     }
                                 }}
                                 placeholder="Search orders"
-                                className="h-8 w-[220px] rounded-[9px] border border-[color:var(--bjork-border)] bg-[var(--bjork-field)] pl-8 pr-8 text-[13px] text-[color:var(--bjork-text)] shadow-[var(--bjork-shadow-soft)] outline-none transition-[border-color,box-shadow,width] duration-200 ease-out placeholder:text-[color:var(--bjork-text-soft)] focus:w-[260px] focus-visible:border-[color:var(--bjork-accent)] focus-visible:ring-[3px] focus-visible:ring-[color:var(--bjork-accent-soft)] motion-reduce:transition-none [&::-webkit-search-cancel-button]:hidden"
+                                className="h-8 w-[220px] rounded-[2px] border border-[color:var(--bjork-border)] bg-[var(--bjork-field)] pl-8 pr-8 text-[13px] text-[color:var(--bjork-text)] shadow-[var(--bjork-shadow-soft)] outline-none transition-[border-color,box-shadow,width] duration-200 ease-out placeholder:text-[color:var(--bjork-text-soft)] focus:w-[260px] focus-visible:border-[color:var(--bjork-accent)] focus-visible:ring-[3px] focus-visible:ring-[color:var(--bjork-accent-soft)] motion-reduce:transition-none [&::-webkit-search-cancel-button]:hidden"
                             />
                             <Kbd className="pointer-events-none absolute right-2 group-focus-within:opacity-0">
                                 /
@@ -1284,7 +1284,7 @@ function SidebarNavItemRow({
                     aria-current={isDirectActive ? "page" : undefined}
                     title={item.label}
                     className={cn(
-                        "group relative flex items-center justify-between gap-2 rounded-[9px] border border-dashed px-2 py-1.5 transition-all duration-150 cursor-pointer select-none",
+                        "group relative flex items-center justify-between gap-2 rounded-[2px] border border-dashed px-2 py-1.5 transition-all duration-150 cursor-pointer select-none",
                         isDirectActive
                             ? "border-[#00e5bf]/60 bg-[#0e1a17] text-white shadow-sm"
                             : "border-[#222e35] bg-[#0c1317]/50 text-[color:var(--bjork-text-medium)] hover:border-[#00e5bf]/40 hover:bg-[#121723]",
@@ -1307,7 +1307,7 @@ function SidebarNavItemRow({
                             </span>
                         </div>
                     </div>
-                    <span className="shrink-0 rounded-[5px] border border-emerald-500/40 bg-emerald-950/80 px-2 py-0.5 font-mono text-[9.5px] text-emerald-300">
+                    <span className="shrink-0 rounded-[2px] border border-emerald-500/40 bg-emerald-950/80 px-2 py-0.5 font-mono text-[9.5px] text-emerald-300">
                         {item.role}
                     </span>
                 </a>
@@ -1323,7 +1323,7 @@ function SidebarNavItemRow({
                 aria-current={isDirectActive ? "page" : undefined}
                 title={collapsed ? item.label : undefined}
                 className={cn(
-                    "group relative flex h-9 items-center gap-2.5 rounded-[9px] text-[13.5px] transition-colors duration-150 cursor-pointer select-none",
+                    "group relative flex h-9 items-center gap-2.5 rounded-[2px] text-[13.5px] transition-colors duration-150 cursor-pointer select-none",
                     collapsed ? "justify-center px-0" : "px-2.5",
                     level > 0 && !collapsed && "pl-6 text-[12.5px] h-8",
                     isDirectActive
@@ -1358,7 +1358,7 @@ function SidebarNavItemRow({
                         {item.badge && (
                             <span
                                 className={cn(
-                                    "rounded-[6px] px-1.5 py-px font-mono text-[11px] tabular-nums",
+                                    "rounded-[2px] px-1.5 py-px font-mono text-[11px] tabular-nums",
                                     item.badge === "New"
                                         ? "bg-[var(--bjork-accent-soft)] text-[color:var(--bjork-accent)]"
                                         : "bg-[var(--bjork-surface-active)] text-[color:var(--bjork-text-muted)]",
@@ -1576,7 +1576,7 @@ function WorkspaceMark() {
     return (
         <span
             aria-hidden="true"
-            className="relative grid size-8 shrink-0 place-items-center overflow-hidden rounded-[9px] bg-[#00e5bf] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_1px_2px_rgba(0,0,0,0.2)]"
+            className="relative grid size-8 shrink-0 place-items-center overflow-hidden rounded-[2px] bg-[#00e5bf] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_1px_2px_rgba(0,0,0,0.2)]"
         >
             <img
                 className="size-[19px]"
@@ -1618,11 +1618,11 @@ function RangeControl({
             role="radiogroup"
             aria-label="Date range"
             onKeyDown={onKeyDown}
-            className="relative inline-grid grid-cols-4 rounded-[11px] border border-[color:var(--bjork-border)] bg-[var(--bjork-field-inset)] p-[3px] shadow-[var(--bjork-shadow-inset)]"
+            className="relative inline-grid grid-cols-4 rounded-[2px] border border-[color:var(--bjork-border)] bg-[var(--bjork-field-inset)] p-[3px] shadow-[var(--bjork-shadow-inset)]"
         >
             <span
                 aria-hidden="true"
-                className="absolute inset-y-[3px] left-[3px] w-[calc((100%-6px)/4)] rounded-[8px] bg-[var(--bjork-surface)] shadow-[var(--bjork-shadow-surface),0_0_0_1px_var(--bjork-border)] transition-transform duration-[220ms] ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none"
+                className="absolute inset-y-[3px] left-[3px] w-[calc((100%-6px)/4)] rounded-[2px] bg-[var(--bjork-surface)] shadow-[var(--bjork-shadow-surface),0_0_0_1px_var(--bjork-border)] transition-transform duration-[220ms] ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none"
                 style={{ transform: `translateX(${index * 100}%)` }}
             />
             {RANGES.map((r, i) => (
@@ -1638,7 +1638,7 @@ function RangeControl({
                     tabIndex={r.id === value ? 0 : -1}
                     onClick={() => onChange(r.id)}
                     className={cn(
-                        "relative z-10 h-7 min-w-[46px] cursor-pointer rounded-[8px] px-2.5 font-mono text-[11.5px] font-medium tabular-nums transition-colors duration-150",
+                        "relative z-10 h-7 min-w-[46px] cursor-pointer rounded-[2px] px-2.5 font-mono text-[11.5px] font-medium tabular-nums transition-colors duration-150",
                         r.id === value
                             ? "text-[color:var(--bjork-text)]"
                             : "text-[color:var(--bjork-text-muted)] hover:text-[color:var(--bjork-text)]",
@@ -1672,7 +1672,7 @@ function KpiCard({
     const Arrow = up ? ArrowUpRight : ArrowDownRight;
     const changeText = `${up ? "+" : "−"}${Math.abs(change).toFixed(1)}%`;
     return (
-        <article className="@container/kpi relative flex min-w-0 flex-col overflow-hidden rounded-[16px] border border-[color:var(--bjork-border)] bg-[var(--bjork-surface)] p-3.5 shadow-[var(--bjork-shadow-surface)] @3xl/main:p-4">
+        <article className="@container/kpi relative flex min-w-0 flex-col overflow-hidden rounded-[2px] border border-[color:var(--bjork-border)] bg-[var(--bjork-surface)] p-3.5 shadow-[var(--bjork-shadow-surface)] @3xl/main:p-4">
             <h3 className="text-[12.5px] font-medium text-[color:var(--bjork-text-muted)]">
                 {kpi.label}
             </h3>
@@ -1684,7 +1684,7 @@ function KpiCard({
                     <p className="mt-2.5 flex items-center gap-1.5 text-[12px]">
                         <span
                             className={cn(
-                                "inline-flex items-center gap-0.5 rounded-[6px] px-1.5 py-[2px] font-mono text-[11px] font-medium tabular-nums",
+                                "inline-flex items-center gap-0.5 rounded-[2px] px-1.5 py-[2px] font-mono text-[11px] font-medium tabular-nums",
                                 good
                                     ? "bg-[var(--blk-success-soft)] text-[color:var(--blk-success)]"
                                     : "bg-[var(--blk-error-soft)] text-[color:var(--blk-error)]",
@@ -1935,7 +1935,7 @@ function RevenueChart({
     return (
         <section
             aria-labelledby={titleId}
-            className="flex min-w-0 flex-col rounded-[16px] border border-[color:var(--bjork-border)] bg-[var(--bjork-surface)] shadow-[var(--bjork-shadow-surface)]"
+            className="flex min-w-0 flex-col rounded-[2px] border border-[color:var(--bjork-border)] bg-[var(--bjork-surface)] shadow-[var(--bjork-shadow-surface)]"
         >
             <div className="flex flex-wrap items-start justify-between gap-3 px-4 pt-4">
                 <div className="min-w-0">
@@ -1985,7 +1985,7 @@ function RevenueChart({
                         </li>
                     </ul>
                     <div
-                        className="flex rounded-[9px] border border-[color:var(--bjork-border)] p-[2px]"
+                        className="flex rounded-[2px] border border-[color:var(--bjork-border)] p-[2px]"
                         role="group"
                         aria-label="View"
                     >
@@ -1994,7 +1994,7 @@ function RevenueChart({
                             size="sm"
                             pressed={view === "chart"}
                             onClick={() => setView("chart")}
-                            className="size-6 rounded-[7px] aria-pressed:bg-[var(--bjork-surface-active)]"
+                            className="size-6 rounded-[2px] aria-pressed:bg-[var(--bjork-surface-active)]"
                         >
                             <ChartArea />
                         </IconButton>
@@ -2003,7 +2003,7 @@ function RevenueChart({
                             size="sm"
                             pressed={view === "table"}
                             onClick={() => setView("table")}
-                            className="size-6 rounded-[7px] aria-pressed:bg-[var(--bjork-surface-active)]"
+                            className="size-6 rounded-[2px] aria-pressed:bg-[var(--bjork-surface-active)]"
                         >
                             <Table2 />
                         </IconButton>
@@ -2023,7 +2023,7 @@ function RevenueChart({
                     onPointerLeave={() => setHover(null)}
                     onBlur={() => setHover(null)}
                     className={cn(
-                        "relative mx-1 mb-1 mt-2 cursor-crosshair rounded-[12px] outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--bjork-accent)]",
+                        "relative mx-1 mb-1 mt-2 cursor-crosshair rounded-[2px] outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--bjork-accent)]",
                     )}
                     style={{ height: CHART_H }}
                 >
@@ -2177,7 +2177,7 @@ function RevenueChart({
                     {active && (
                         <div
                             aria-hidden="true"
-                            className="pointer-events-none absolute top-2 z-10 w-[176px] rounded-[12px] border border-[color:var(--bjork-border)] bg-[var(--bjork-menu)] p-2.5 shadow-[var(--bjork-shadow-menu)] backdrop-blur-xl"
+                            className="pointer-events-none absolute top-2 z-10 w-[176px] rounded-[2px] border border-[color:var(--bjork-border)] bg-[var(--bjork-menu)] p-2.5 shadow-[var(--bjork-shadow-menu)] backdrop-blur-xl"
                             style={{
                                 left: tipFlip
                                     ? tipLeft - 176 - 12
@@ -2227,7 +2227,7 @@ function RevenueChart({
                     </span>
                 </div>
             ) : (
-                <div className="mx-1 mb-1 mt-2 max-h-[236px] overflow-auto rounded-[12px]">
+                <div className="mx-1 mb-1 mt-2 max-h-[236px] overflow-auto rounded-[2px]">
                     <table className="w-full text-[12.5px]">
                         <caption className="sr-only">
                             Revenue, {rangeLabel.toLowerCase()}
@@ -2299,7 +2299,7 @@ function ChannelBreakdown({
     return (
         <section
             aria-labelledby={titleId}
-            className="flex min-w-0 flex-col rounded-[16px] border border-[color:var(--bjork-border)] bg-[var(--bjork-surface)] p-4 shadow-[var(--bjork-shadow-surface)]"
+            className="flex min-w-0 flex-col rounded-[2px] border border-[color:var(--bjork-border)] bg-[var(--bjork-surface)] p-4 shadow-[var(--bjork-shadow-surface)]"
         >
             <div className="flex items-baseline justify-between">
                 <h2 id={titleId} className="text-[13.5px] font-semibold">
@@ -2481,7 +2481,7 @@ function OrdersTable({
                     type="button"
                     onClick={() => toggleSort(key)}
                     className={cn(
-                        "inline-flex h-9 cursor-pointer items-center gap-1 rounded-[6px] uppercase tracking-[0.06em] transition-colors hover:text-[color:var(--bjork-text)]",
+                        "inline-flex h-9 cursor-pointer items-center gap-1 rounded-[2px] uppercase tracking-[0.06em] transition-colors hover:text-[color:var(--bjork-text)]",
                         isSorted && "text-[color:var(--bjork-text-medium)]",
                         focusRing,
                     )}
@@ -2499,7 +2499,7 @@ function OrdersTable({
     return (
         <section
             aria-labelledby={titleId}
-            className="min-w-0 rounded-[16px] border border-[color:var(--bjork-border)] bg-[var(--bjork-surface)] shadow-[var(--bjork-shadow-surface)]"
+            className="min-w-0 rounded-[2px] border border-[color:var(--bjork-border)] bg-[var(--bjork-surface)] shadow-[var(--bjork-shadow-surface)]"
         >
             <div className="flex flex-wrap items-center justify-between gap-3 px-4 pb-3 pt-4">
                 <div className="flex items-baseline gap-2">
@@ -2566,7 +2566,7 @@ function OrdersTable({
                         value={query}
                         onChange={(e) => onQueryChange(e.target.value)}
                         placeholder="Search by name or order"
-                        className="h-9 w-full rounded-[9px] border border-[color:var(--bjork-border)] bg-[var(--bjork-field)] pl-8 pr-3 text-[13px] outline-none placeholder:text-[color:var(--bjork-text-soft)] focus-visible:border-[color:var(--bjork-accent)] focus-visible:ring-[3px] focus-visible:ring-[color:var(--bjork-accent-soft)]"
+                        className="h-9 w-full rounded-[2px] border border-[color:var(--bjork-border)] bg-[var(--bjork-field)] pl-8 pr-3 text-[13px] outline-none placeholder:text-[color:var(--bjork-text-soft)] focus-visible:border-[color:var(--bjork-accent)] focus-visible:ring-[3px] focus-visible:ring-[color:var(--bjork-accent-soft)]"
                     />
                 </label>
             </div>
