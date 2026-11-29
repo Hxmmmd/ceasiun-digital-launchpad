@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test.describe("team financial documents", () => {
   test("creates, saves, finds, and downloads a partial payment receipt", async ({ page }) => {
-    await page.goto("/team/receipts");
+    await page.goto("/dashboard/receipts");
     await expect(page.getByRole("heading", { name: "Receipts" })).toBeVisible();
     await page.getByLabel("Client / business name *").fill("Northstar Retail");
     await page.getByLabel("Invoice total").fill("100000");
@@ -31,7 +31,7 @@ test.describe("team financial documents", () => {
   });
 
   test("calculates an affiliate commission and requires payment data for Paid status", async ({ page }) => {
-    await page.goto("/team/payment-vouchers");
+    await page.goto("/dashboard/payment-vouchers");
     await expect(page.getByRole("heading", { name: "Payment Vouchers" })).toBeVisible();
     await page.getByLabel("Payee name *").fill("John Affiliate");
     await page.getByLabel("Affiliate name").fill("John Affiliate");

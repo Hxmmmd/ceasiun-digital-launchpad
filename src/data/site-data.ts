@@ -6,6 +6,7 @@ import {
   CloudCog,
   Palette,
   ShieldCheck,
+  Smartphone,
   Sparkles,
   Wrench,
 } from "lucide-react";
@@ -36,6 +37,33 @@ export const services = [
       "Admin dashboard with content management capability",
       "Payment gateway & API integrations",
       "Post-launch QA testing and launch deployment",
+    ],
+  },
+  {
+    slug: "app-development",
+    title: "App Development",
+    short: "Cross-platform mobile apps for iOS and Android, built with React Native.",
+    icon: Smartphone,
+    description:
+      "Ceasiun builds high-performance cross-platform mobile applications using React Native — delivering native-quality iOS and Android experiences from a single codebase, faster time-to-market, and long-term maintainability.",
+    items: [
+      "iOS App Development",
+      "Android Development",
+      "Cross-Platform Mobile Apps",
+      "App UI/UX Design",
+      "App Store & Play Store Deployment",
+    ],
+    highlights: [
+      "Single React Native codebase for iOS and Android",
+      "Native-quality performance and platform-specific UI",
+      "Full-stack integration with APIs, databases, and cloud services",
+      "App Store and Google Play deployment support",
+    ],
+    deliverables: [
+      "Production-ready mobile application (iOS & Android)",
+      "Source code and project repository",
+      "App Store / Google Play submission assets",
+      "Post-launch QA and performance review",
     ],
   },
   {
@@ -352,7 +380,7 @@ export const siteSettings = {
   headerCta: "Start a project",
   footerBlurb: "Ceasiun, your digital growth partner.",
   footerTagline:
-    "Website Development - Digital Marketing - SMM - Design - Branding - AI & Automation - Cyber Security - Managed Operations",
+    "Website Development - App Development - Digital Marketing - SMM - Design - Branding - AI & Automation - Cyber Security - Managed Operations",
 };
 
 export const ctaContent = {

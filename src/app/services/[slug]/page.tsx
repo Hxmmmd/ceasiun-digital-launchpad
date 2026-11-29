@@ -14,7 +14,7 @@ import LogoLoop from "@/components/External/LogoLoop"
 import { useParams } from "next/navigation";
 
 import {SiReact, SiNextdotjs, SiWordpress, SiShopify, SiTanstack, SiPhp, SiTypescript, SiRedux, SiTailwindcss, SiGithub, SiExpress, SiPostgresql, SiMongodb, SiNodedotjs, SiDjango, SiFastapi, SiInstagram, SiFacebook, SiX, SiYoutube, SiWhatsapp, SiDiscord, SiGmail, SiTelegram, SiReddit,SiFigma,} from 'react-icons/si';
-import {LuCompass, LuTarget, LuType, LuBookOpenText, LuMessageSquareQuote,LuMegaphone,LuLayers3,LuGlobe,LuBrain,LuBot,LuWorkflow,LuZap,LuNetwork,LuSettings2,LuSparkles,LuMessageCircle,LuChartNoAxesCombined,LuShieldCheck,LuKeyRound,LuFingerprint,LuUserRoundCheck,LuRadar,LuEyeOff,LuScanLine,LuBug,LuTriangleAlert,LuFileLock2,LuRefreshCw,LuWrench,LuGauge,LuActivity,LuMonitorCheck,LuCalendarClock,LuArchiveRestore,LuFilePenLine,LuClipboardCheck,LuMonitorSmartphone,LuSlidersHorizontal,LuRotateCcw,LuPanelTop,LuListChecks,LuBriefcaseBusiness,LuHandCoins,LuServerCog,LuCloudCog,LuMonitorCog,LuEthernetPort,LuWaypoints,LuRepeat2,LuUserRoundCog} from "react-icons/lu";
+import {LuCompass, LuTarget, LuType, LuBookOpenText, LuMessageSquareQuote,LuMegaphone,LuLayers3,LuGlobe,LuBrain,LuBot,LuWorkflow,LuZap,LuNetwork,LuSettings2,LuSparkles,LuMessageCircle,LuChartNoAxesCombined,LuShieldCheck,LuKeyRound,LuFingerprint,LuUserRoundCheck,LuRadar,LuEyeOff,LuScanLine,LuBug,LuTriangleAlert,LuFileLock2,LuRefreshCw,LuWrench,LuGauge,LuActivity,LuMonitorCheck,LuCalendarClock,LuArchiveRestore,LuFilePenLine,LuClipboardCheck,LuMonitorSmartphone,LuSlidersHorizontal,LuRotateCcw,LuPanelTop,LuListChecks,LuBriefcaseBusiness,LuHandCoins,LuServerCog,LuCloudCog,LuMonitorCog,LuEthernetPort,LuWaypoints,LuRepeat2,LuUserRoundCog,LuSmartphone,LuTablet,LuStore,LuCode,LuCpu,LuPaintbrush,LuRocket,LuGitBranch,LuTestTube} from "react-icons/lu";
 import { LiaFunnelDollarSolid } from "react-icons/lia";
 import { MdAdsClick, MdOutlineMarkEmailUnread } from "react-icons/md";
 import { TbWorldSearch,TbBrandAdobePremiere} from "react-icons/tb";
@@ -144,6 +144,21 @@ const managedServiceTechLogos = [
   {node: <LuRepeat2/>, title: "Figma", href: "https://www.figma.com/"},
 ]
 
+const appDevelopmentTechLogos = [
+  {node: <SiReact/>, title: "React Native", href: "https://reactnative.dev/"},
+  {node: <SiTypescript/>, title: "TypeScript", href: "https://www.typescriptlang.org/"},
+  {node: <LuSmartphone/>, title: "iOS & Android", href: "https://reactnative.dev/"},
+  {node: <LuTablet/>, title: "Tablet Support", href: "https://reactnative.dev/"},
+  {node: <LuStore/>, title: "App Store & Play Store", href: "https://developer.apple.com/"},
+  {node: <LuCode/>, title: "Clean Code", href: "https://reactnative.dev/"},
+  {node: <LuCpu/>, title: "Native Performance", href: "https://reactnative.dev/"},
+  {node: <LuPaintbrush/>, title: "UI/UX Design", href: "https://reactnative.dev/"},
+  {node: <LuRocket/>, title: "Fast Delivery", href: "https://reactnative.dev/"},
+  {node: <LuGitBranch/>, title: "Version Control", href: "https://github.com/"},
+  {node: <LuTestTube/>, title: "QA Testing", href: "https://reactnative.dev/"},
+  {node: <SiGithub/>, title: "GitHub", href: "https://github.com/"},
+]
+
 
 const serviceNarratives: Record<string, { intro: string; outcomes: string[]; fit: string }> = {
   "web-development": {
@@ -186,6 +201,11 @@ const serviceNarratives: Record<string, { intro: string; outcomes: string[]; fit
     outcomes: ["Fewer avoidable outages, broken updates, and performance regressions.", "A safe process for content changes, releases, and recovery.", "Ongoing technical insight through regular health and speed reviews."],
     fit: "Best for teams that need dependable technical ownership without hiring a full-time website operations team.",
   },
+  "app-development": {
+    intro: "Mobile is where your audience lives. We build React Native applications that run natively on both iOS and Android — with clean architecture, tight performance, and a codebase your team can maintain and scale.",
+    outcomes: ["A single React Native codebase that delivers native-quality apps on iOS and Android.", "Faster time-to-market compared to building separate native apps.", "API integrations, authentication, and cloud services wired in from the start."],
+    fit: "Best for businesses launching their first mobile product, teams replacing an outdated app, or founders who need both App Store and Google Play presence without double the development cost.",
+  },
   managed: {
     intro: "Add senior technical capability without the weight of a full-time hiring cycle. We operate as an extension of your team across engineering, QA, cloud infrastructure, and technical decision-making.",
     outcomes: ["A dependable technical partner with clear ownership and communication.", "Stronger release quality through repeatable QA and deployment practices.", "Flexible capacity that can grow or contract with your roadmap."],
@@ -203,6 +223,7 @@ const serviceLogosMap: Record<string, any[]> = {
   security: cyberSecurityTechLogos,
   management: websiteMantainanceTechLogos,
   managed: managedServiceTechLogos,
+  "app-development": appDevelopmentTechLogos,
 };
 
 export default function RoutePage() {
@@ -252,7 +273,7 @@ export default function RoutePage() {
 
             <div className="service-hero-actions">
               <Button asChild size="lg">
-                <Link  href="/contact">
+                <Link  href="/start-project">
                   Discuss {service.title}
                 </Link>
               </Button>

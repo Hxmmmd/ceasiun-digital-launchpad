@@ -36,7 +36,7 @@ export default function RoutePage() {
             <p className="eyebrow">{service.title} / Practice</p>
             <h1>{item}</h1>
             <p className="lede">{copy.intro}</p>
-            <div className="service-hero-actions"><Button asChild size="lg"><Link href="/contact">Discuss this practice <ArrowUpRight /></Link></Button><Button asChild variant="outline" size="lg"><a href="#details">See the details <ArrowUpRight /></a></Button></div>
+            <div className="service-hero-actions"><Button asChild size="lg"><Link href="/start-project">Discuss this practice <ArrowUpRight /></Link></Button><Button asChild variant="outline" size="lg"><a href="#details">See the details <ArrowUpRight /></a></Button></div>
           </div>
         </section>
 
@@ -46,7 +46,7 @@ export default function RoutePage() {
         </section>
 
         <section className="section shell subservice-deliverables"><div className="section-head"><p className="eyebrow">Included in scope</p><h2>What you can expect from Ceasiun.</h2></div><div className="deliverables-grid">{copy.deliverables.map((deliverable) => <div className="deliverable-card" key={deliverable}><Layers /><h3>{deliverable}</h3></div>)}</div></section>
-        <section className="section shell subservice-next"><div className="subservice-next-card"><Sparkles /><div><p className="eyebrow">Next step</p><h2>Let&apos;s shape the right version of {item} for your business.</h2><p>We&apos;ll start with your goals, constraints, and current setup, then recommend the clearest path forward.</p></div><Button asChild><Link href="/contact">Start a conversation <ArrowUpRight /></Link></Button></div></section>
+        <section className="section shell subservice-next"><div className="subservice-next-card"><Sparkles /><div><p className="eyebrow">Next step</p><h2>Let&apos;s shape the right version of {item} for your business.</h2><p>We&apos;ll start with your goals, constraints, and current setup, then recommend the clearest path forward.</p></div><Button asChild><Link href="/start-project">Start a conversation <ArrowUpRight /></Link></Button></div></section>
       </main>
       <CTA />
     </Layout>

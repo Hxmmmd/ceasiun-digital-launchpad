@@ -1,0 +1,38 @@
+import { NextResponse } from 'next/server'
+import { createWacrmTeamClient, WacrmTeamIdentityError } from '@/lib/wacrm-team-identity.server'
+import { listFlowTemplates } from '@wacrm/lib/flows/templates'
+import { getT } from '@wacrm/lib/i18n/translate'
+
+const t = getT('Api')
+
+/**
+ * GET /api/flows/templates
+ *
+ * Returns the static template gallery (slug + name + description +
+ * icon hint + node_count) so the New-flow dialog can render cards
+ * without bundling the full template payloads client-side. Bodies
+ * are fetched only on actual clone via POST /api/flows.
+ *
+ * Available to any signed-in user. Flows is in soft-GA.
+ */
+export async function GET() {
+  try {
+    await createWacrmTeamClient()
+  } catch (error) {
+    if (error instanceof WacrmTeamIdentityError) {
+      return NextResponse.json({ error: error.message }, { status: error.status })
+    }
+    throw error
+  }
+  // Shallow shape so the client gallery doesn't have to know about
+  // the full node tree.
+  const templates = listFlowTemplates().map((t) => ({
+    slug: t.slug,
+    name: t.name,
+    description: t.description,
+    icon: t.icon,
+    trigger_type: t.trigger_type,
+    node_count: t.nodes.length,
+  }))
+  return NextResponse.json({ templates })
+}

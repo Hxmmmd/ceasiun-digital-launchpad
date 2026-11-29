@@ -648,7 +648,7 @@ export function TheGap() {
             </p>
           </div>
           <div className="gap-closing-action">
-            <Link className="button button-primary gap-cta-button" href="/contact">
+            <Link className="button button-primary gap-cta-button" href="/start-project">
               Find your gaps <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
           </div>

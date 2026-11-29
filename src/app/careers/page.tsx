@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Layout, PageIntro, meta } from "@/components/site";
+import { careerOpenings } from "@/data/careers";
 
 const careersContent = {
   eyebrow: "Careers",
@@ -9,18 +10,6 @@ const careersContent = {
   copy: "We value clear thinking, ownership, honest communication, and the discipline to keep improving.",
   values: ["Own the outcome", "Stay curious", "Communicate clearly", "Make it maintainable"],
 };
-
-const careerOpenings = [
-  {
-    id: "career-1",
-    title: "Full-Stack Web Developer (MERN)",
-    location: "Remote / Lahore, Pakistan",
-    type: "Full-Time",
-    description:
-      "We are looking for a skilled MERN-stack developer to join our growing engineering team. You will work on client-facing web applications, SaaS platforms, and automation systems.",
-    is_visible: true,
-  },
-];
 
 export default function CareersPage() {
   const jobs = careerOpenings.filter((c) => c.is_visible);
@@ -55,7 +44,7 @@ export default function CareersPage() {
                   </span>
                 </div>
                 <p>{job.description}</p>
-                <Link href="/contact">
+                <Link href={`/careers/apply/${job.id}`}>
                   Apply Now <ArrowUpRight />
                 </Link>
               </article>

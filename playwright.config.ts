@@ -7,8 +7,8 @@ import { defineConfig, devices } from "@playwright/test";
  * `tsc` and ESLint passed cleanly — the page was dead and nothing in CI knew.
  * The goal here is not coverage; it is a tripwire for "the app still runs".
  *
- * It builds and serves the production bundle rather than running `next dev`,
- * so the tests exercise what actually ships.
+ * `npm run test:e2e` builds the production bundle first, then uses the explicit
+ * local demo launcher for database-free workflow and browser checks.
  */
 export default defineConfig({
     testDir: "./src/invoify/e2e",
@@ -21,7 +21,7 @@ export default defineConfig({
     reporter: process.env.CI ? "github" : "list",
 
     use: {
-        baseURL: "http://127.0.0.1:3100",
+        baseURL: "http://localhost:3100",
         trace: "on-first-retry",
     },
 
@@ -53,8 +53,8 @@ export default defineConfig({
     ],
 
     webServer: {
-        command: "node node_modules/next/dist/bin/next start --port 3100",
-        url: "http://127.0.0.1:3100/team/quotation",
+        command: "node scripts/dev.mjs --port 3100",
+        url: "http://localhost:3100/team/quotation",
         reuseExistingServer: !process.env.CI,
         // A cold build plus a Chromium launch is slow on a cold cache.
         timeout: 5 * 60 * 1000,
@@ -62,3 +62,4 @@ export default defineConfig({
         stderr: "pipe",
     },
 });
+

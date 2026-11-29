@@ -53,7 +53,63 @@ const mobileNavIcons = {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [menuVisible, setMenuVisible] = useState(false);
+  const [scrollHidden, setScrollHidden] = useState(false);
   const settings = siteSettings;
+
+  // Smart header hide-on-scroll (mobile screens only)
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    let lastScrollY = window.scrollY;
+    let ticking = false;
+    const SCROLL_THRESHOLD = 8; // Minimum movement in px to avoid jitter
+
+    const handleScroll = () => {
+      if (ticking) return;
+      ticking = true;
+
+      window.requestAnimationFrame(() => {
+        // Only active on mobile (< 700px)
+        if (window.innerWidth >= 700) {
+          setScrollHidden(false);
+          ticking = false;
+          return;
+        }
+
+        const currentScrollY = window.scrollY;
+        const diff = currentScrollY - lastScrollY;
+
+        // When at or near the very top of the page, header is always visible
+        if (currentScrollY <= 20) {
+          setScrollHidden(false);
+        } else if (Math.abs(diff) >= SCROLL_THRESHOLD) {
+          // If scrolling down past the header, hide; if scrolling up, show
+          if (diff > 0 && currentScrollY > 60) {
+            setScrollHidden(true);
+          } else if (diff < 0) {
+            setScrollHidden(false);
+          }
+        }
+
+        lastScrollY = Math.max(0, currentScrollY);
+        ticking = false;
+      });
+    };
+
+    const handleResize = () => {
+      if (window.innerWidth >= 700) {
+        setScrollHidden(false);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleResize, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     if (open) {
@@ -75,7 +131,9 @@ const mobileNavIcons = {
   }, [open]);
 
   return (
-    <header className={`${menuVisible ? "site-header is-open" : "site-header"} ${!open && menuVisible ? "is-closing" : ""}`}>
+    <header
+      className={`${menuVisible ? "site-header is-open" : "site-header"} ${!open && menuVisible ? "is-closing" : ""} ${scrollHidden && !open && !menuVisible ? "is-scroll-hidden" : ""}`}
+    >
       <div className="shell nav-row">
         <Link href="/" className="wordmark" aria-label={`${settings.siteName} Home`} onClick={closeMenu}>
           <img src="/ceasiun-logo.svg" alt="" />

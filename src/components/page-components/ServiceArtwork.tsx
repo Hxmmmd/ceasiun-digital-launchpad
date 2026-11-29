@@ -31,6 +31,9 @@ export function ServiceArtwork({ slug }: { slug: string }) {
       {(slug === "managed" || slug === "managed-services") && (
         <ManagedServicesVisual />
       )}
+      {(slug === "app-development" || slug === "mobile-app-development") && (
+        <AppDevelopmentVisual />
+      )}
     </div>
   );
 }
@@ -2313,6 +2316,235 @@ function ManagedServicesVisual() {
         <rect x="178" y="46" width="4" height="4" fill="var(--primary)" />
         <rect x="178" y="88" width="4" height="4" fill="#ffffff" />
         <rect x="178" y="130" width="4" height="4" fill="var(--primary)" />
+      </g>
+    </svg>
+  );
+}
+
+/**
+ * 10. App Development
+ * Concept: Smartphone device wireframe, floating app cards, React Native cross-platform nodes,
+ * dynamic island pill, and precision touch feedback indicators.
+ */
+function AppDevelopmentVisual() {
+  return (
+    <svg
+      viewBox="0 0 200 200"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="service-artwork-svg"
+    >
+      {/* Background CAD Crosshairs & Grid */}
+      <g
+        className="art-grid"
+        stroke="currentColor"
+        strokeOpacity="0.1"
+        strokeWidth="0.8"
+      >
+        <line x1="20" y1="100" x2="180" y2="100" strokeDasharray="3 4" />
+        <line x1="100" y1="20" x2="100" y2="180" strokeDasharray="3 4" />
+        <path
+          d="M 96 96 L 96 104 M 96 100 L 104 100"
+          stroke="var(--primary)"
+          strokeOpacity="0.4"
+          strokeWidth="1"
+        />
+        <path
+          d="M 160 36 L 160 44 M 156 40 L 164 40"
+          stroke="var(--primary)"
+          strokeOpacity="0.3"
+          strokeWidth="1"
+        />
+      </g>
+
+      {/* Smartphone Chassis Blueprint */}
+      <g
+        className="app-chassis"
+        stroke="currentColor"
+        strokeOpacity="0.35"
+        strokeWidth="1.2"
+      >
+        {/* Device Outer Frame */}
+        <rect
+          x="58"
+          y="18"
+          width="84"
+          height="164"
+          rx="18"
+          stroke="var(--primary)"
+          strokeOpacity="0.6"
+          strokeWidth="1.4"
+        />
+        {/* Screen Bezel */}
+        <rect
+          x="63"
+          y="24"
+          width="74"
+          height="152"
+          rx="14"
+          stroke="currentColor"
+          strokeOpacity="0.2"
+          strokeWidth="0.8"
+        />
+        {/* Dynamic Island Pill */}
+        <rect
+          x="88"
+          y="28"
+          width="24"
+          height="6"
+          rx="3"
+          fill="var(--primary)"
+          fillOpacity="0.7"
+        />
+        {/* Bottom Home Indicator Bar */}
+        <line
+          x1="86"
+          y1="168"
+          x2="114"
+          y2="168"
+          stroke="#ffffff"
+          strokeOpacity="0.4"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+      </g>
+
+      {/* Screen Content Layers */}
+      <g className="app-ui-elements">
+        {/* Header App Bar */}
+        <rect
+          x="69"
+          y="42"
+          width="36"
+          height="5"
+          rx="2"
+          fill="#ffffff"
+          fillOpacity="0.5"
+        />
+        <circle cx="129" cy="44.5" r="3.5" fill="var(--primary)" fillOpacity="0.5" />
+
+        {/* Feature Hero Card */}
+        <rect
+          x="69"
+          y="54"
+          width="62"
+          height="34"
+          rx="6"
+          stroke="var(--primary)"
+          strokeOpacity="0.45"
+          strokeWidth="1"
+          fill="var(--primary)"
+          fillOpacity="0.06"
+        />
+        {/* Card Internal Details */}
+        <line
+          x1="75"
+          y1="64"
+          x2="108"
+          y2="64"
+          stroke="var(--primary)"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+        <line
+          x1="75"
+          y1="72"
+          x2="120"
+          y2="72"
+          stroke="currentColor"
+          strokeOpacity="0.3"
+          strokeWidth="1"
+          strokeLinecap="round"
+        />
+        <line
+          x1="75"
+          y1="78"
+          x2="100"
+          y2="78"
+          stroke="currentColor"
+          strokeOpacity="0.2"
+          strokeWidth="1"
+          strokeLinecap="round"
+        />
+
+        {/* 2-Column Grid Cards */}
+        <rect
+          x="69"
+          y="94"
+          width="28"
+          height="32"
+          rx="4"
+          stroke="currentColor"
+          strokeOpacity="0.25"
+          strokeWidth="1"
+        />
+        <circle cx="83" cy="106" r="5" stroke="var(--primary)" strokeOpacity="0.5" strokeWidth="1" />
+        <line x1="75" y1="118" x2="91" y2="118" stroke="#ffffff" strokeOpacity="0.3" strokeWidth="1" />
+
+        <rect
+          x="103"
+          y="94"
+          width="28"
+          height="32"
+          rx="4"
+          stroke="currentColor"
+          strokeOpacity="0.25"
+          strokeWidth="1"
+        />
+        <rect x="112" y="102" width="10" height="8" rx="2" stroke="var(--primary)" strokeOpacity="0.5" strokeWidth="1" />
+        <line x1="109" y1="118" x2="125" y2="118" stroke="#ffffff" strokeOpacity="0.3" strokeWidth="1" />
+
+        {/* List Row Item */}
+        <rect
+          x="69"
+          y="132"
+          width="62"
+          height="14"
+          rx="4"
+          stroke="currentColor"
+          strokeOpacity="0.18"
+          strokeWidth="0.8"
+        />
+        <circle cx="77" cy="139" r="2.5" fill="var(--primary)" fillOpacity="0.6" />
+        <line x1="84" y1="139" x2="115" y2="139" stroke="#ffffff" strokeOpacity="0.25" strokeWidth="1" strokeLinecap="round" />
+        <circle cx="123" cy="139" r="1.5" fill="#ffffff" fillOpacity="0.4" />
+
+        {/* Action Button */}
+        <rect
+          x="69"
+          y="150"
+          width="62"
+          height="12"
+          rx="4"
+          fill="var(--primary)"
+          fillOpacity="0.2"
+          stroke="var(--primary)"
+          strokeOpacity="0.6"
+          strokeWidth="1"
+        />
+        <line x1="88" y1="156" x2="112" y2="156" stroke="#ffffff" strokeWidth="1.2" strokeLinecap="round" />
+      </g>
+
+      {/* Orbiting Platform Connectors (iOS + Android Nodes) */}
+      <g
+        className="app-orbit-nodes"
+        stroke="var(--primary)"
+        strokeWidth="1"
+        strokeOpacity="0.4"
+      >
+        {/* Left Side Connection Node (Apple iOS) */}
+        <path d="M 32 68 L 50 68 L 58 74" strokeDasharray="3 2" />
+        <circle cx="28" cy="68" r="6" stroke="var(--primary)" strokeWidth="1.2" fill="#040608" />
+        <circle cx="28" cy="68" r="2.5" fill="var(--primary)" />
+
+        {/* Right Side Connection Node (Android / React Native) */}
+        <path d="M 168 116 L 150 116 L 142 110" strokeDasharray="3 2" />
+        <circle cx="172" cy="116" r="6" stroke="var(--primary)" strokeWidth="1.2" fill="#040608" />
+        <circle cx="172" cy="116" r="2.5" fill="var(--primary)" />
+
+        {/* Top Antenna Pulse */}
+        <path d="M 100 18 L 100 8" strokeDasharray="2 2" />
+        <circle cx="100" cy="6" r="2" fill="var(--primary)" />
       </g>
     </svg>
   );

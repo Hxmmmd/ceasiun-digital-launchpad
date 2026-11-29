@@ -2,7 +2,6 @@ import type { Browser } from "puppeteer-core";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
-
 /**
  * Shared headless-Chromium instance.
  *
@@ -16,6 +15,10 @@ import { join } from "node:path";
  */
 let browserPromise: Promise<Browser> | null = null;
 
+export function usesCloudflareBrowser() {
+    return process.env.PDF_BROWSER_PROVIDER === "cloudflare";
+}
+
 /**
  * True only on a serverless platform, where the bundled Chromium binary from
  * @sparticuz/chromium is the right (and only) option.
@@ -28,12 +31,23 @@ let browserPromise: Promise<Browser> | null = null;
 function isServerless(): boolean {
     return Boolean(
         process.env.AWS_LAMBDA_FUNCTION_NAME ||
-            process.env.VERCEL ||
-            process.env.NETLIFY
+        process.env.VERCEL ||
+        process.env.NETLIFY,
     );
 }
 
 async function launchBrowser(): Promise<Browser> {
+    if (usesCloudflareBrowser()) {
+        const [{ getCloudflareContext }, puppeteer] = await Promise.all([
+            import("@opennextjs/cloudflare"),
+            import("@cloudflare/puppeteer"),
+        ]);
+        const { env } = await getCloudflareContext({ async: true });
+        return puppeteer.default.launch(
+            env.BROWSER,
+        ) as unknown as Promise<Browser>;
+    }
+
     if (isServerless()) {
         const chromium = (await import("@sparticuz/chromium")).default;
         const puppeteer = (await import("puppeteer-core")).default;
@@ -63,10 +77,35 @@ async function launchBrowser(): Promise<Browser> {
         bundledBrowserPath,
         ...(process.platform === "win32"
             ? [
-                  join(process.env.PROGRAMFILES ?? "C:\\Program Files", "Google", "Chrome", "Application", "chrome.exe"),
-                  join(process.env["PROGRAMFILES(X86)"] ?? "C:\\Program Files (x86)", "Google", "Chrome", "Application", "chrome.exe"),
-                  join(process.env.LOCALAPPDATA ?? "", "Google", "Chrome", "Application", "chrome.exe"),
-                  join(process.env.PROGRAMFILES ?? "C:\\Program Files", "Microsoft", "Edge", "Application", "msedge.exe"),
+                  join(
+                      process.env.PROGRAMFILES ?? "C:\\Program Files",
+                      "Google",
+                      "Chrome",
+                      "Application",
+                      "chrome.exe",
+                  ),
+                  join(
+                      process.env["PROGRAMFILES(X86)"] ??
+                          "C:\\Program Files (x86)",
+                      "Google",
+                      "Chrome",
+                      "Application",
+                      "chrome.exe",
+                  ),
+                  join(
+                      process.env.LOCALAPPDATA ?? "",
+                      "Google",
+                      "Chrome",
+                      "Application",
+                      "chrome.exe",
+                  ),
+                  join(
+                      process.env.PROGRAMFILES ?? "C:\\Program Files",
+                      "Microsoft",
+                      "Edge",
+                      "Application",
+                      "msedge.exe",
+                  ),
               ]
             : process.platform === "darwin"
               ? [
@@ -80,11 +119,13 @@ async function launchBrowser(): Promise<Browser> {
                     "/usr/bin/chromium-browser",
                 ]),
     ].filter((candidate): candidate is string => Boolean(candidate));
-    const executablePath = candidates.find((candidate) => existsSync(candidate));
+    const executablePath = candidates.find((candidate) =>
+        existsSync(candidate),
+    );
 
     if (!executablePath) {
         throw new Error(
-            "Could not find Chromium. Install Chrome or set PUPPETEER_EXECUTABLE_PATH to its executable."
+            "Could not find Chromium. Install Chrome or set PUPPETEER_EXECUTABLE_PATH to its executable.",
         );
     }
 

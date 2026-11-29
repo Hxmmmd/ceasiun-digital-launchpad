@@ -128,27 +128,30 @@ function FAQItem({ question, answer, index }: { question: string; answer: string
                 }
             }}
         >
-            <div className="faq-question-row">
-                <span>{(index + 1) + ". " + question}</span>
+            <div className="faq-item-inner">
+                <span className="faq-q-number">{String(index + 1).padStart(2, "0")}</span>
+                <div className="faq-main-col">
+                    <div className="faq-q-text">{question}</div>
+                    <motion.div
+                        initial={false}
+                        animate={{
+                            height: isOpen ? "auto" : 0,
+                            opacity: isOpen ? 1 : 0,
+                        }}
+                        transition={{ duration: 0.22, ease: "easeInOut" }}
+                        className="faq-answer-wrap"
+                    >
+                        <p className="faq-answer-text">{answer}</p>
+                    </motion.div>
+                </div>
                 <motion.span
                     className="faq-icon-wrap"
                     animate={{ rotate: isOpen ? 45 : 0 }}
-                    transition={{ duration: 0.1 }}
+                    transition={{ duration: 0.2, ease: "easeOut" }}
                 >
-                    <Plus aria-hidden="true" />
+                    <Plus aria-hidden="true" className="faq-plus-icon" />
                 </motion.span>
             </div>
-            <motion.div
-                initial={false}
-                animate={{
-                    height: isOpen ? "auto" : 0,
-                    opacity: isOpen ? 1 : 0,
-                }}
-                transition={{ duration: 0.1 }}
-                className="faq-answer-wrap"
-            >
-                <p>{answer}</p>
-            </motion.div>
         </motion.div>
     );
 }

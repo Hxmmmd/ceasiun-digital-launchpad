@@ -1197,6 +1197,158 @@
 }
 
 /* ==========================================================================
+    Desktop Grid Layout (≥ 900px)
+   ========================================================================== */
+
+.services-desktop-grid {
+    display: grid;
+    /* Responsive: 4 cols on wide screens, 3 on medium, 2 on narrow desktop */
+    grid-template-columns: repeat(var(--service-cols, 4), minmax(0, 1fr));
+    gap: 0.85rem;
+    width: 100%;
+}
+
+.services-desktop-grid-item {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.services-desktop-grid-item > .service-list-card-static {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+/* ── Desktop-only card compaction ──────────────────────────────────────────
+   Scoped to .services-desktop-grid so mobile carousel cards are untouched.
+   ───────────────────────────────────────────────────────────────────────── */
+.services-desktop-grid .service-list-card-static {
+    min-height: 190px;
+    padding: 0.9rem 1rem;
+    border-radius: 0.9rem;
+}
+
+/* Icon badge */
+.services-desktop-grid .service-list-card-icon {
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 0.55rem;
+}
+
+/* Tight icon size inside badge */
+.services-desktop-grid .service-list-card-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Number chip */
+.services-desktop-grid .service-list-card-number {
+    font-size: 0.68rem;
+}
+
+/* Title */
+.services-desktop-grid .service-list-card-static h3 {
+    margin: 1.1rem 0 0.6rem;
+    font-size: clamp(1rem, 1.3vw, 1.25rem);
+    max-width: 14ch;
+}
+
+/* Body copy */
+.services-desktop-grid .service-list-card-static > p {
+    font-size: 0.74rem;
+    line-height: 1.4;
+    max-width: 26ch;
+}
+
+/* CTA link */
+.services-desktop-grid .service-list-card-static .card-link {
+    font-size: 0.68rem;
+    padding-top: 0.75rem;
+}
+
+/* Background artwork — smaller on compact cards */
+.services-desktop-grid .service-card-artwork {
+    width: 9rem;
+    height: 9rem;
+    right: -1.25rem;
+    bottom: -1.5rem;
+    opacity: 0.52;
+}
+
+/* Responsive column fallback for desktop grid.
+   NOTE: @container requires a container-type context.
+   Use media queries instead — desktop grid only exists above 900px breakpoint. */
+@media (min-width: 900px) and (max-width: 1100px) {
+    .services-desktop-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 900px) and (max-width: 980px) {
+    .services-desktop-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* SSR placeholder — invisible, zero height */
+.services-ssr-placeholder {
+    min-height: 1px;
+}
+
+/* ==========================================================================
+    Mobile Carousel Layout (< 900px)
+   ========================================================================== */
+
+/* Stage: clips to exactly one card wide; NO vertical overflow clipping
+   so card hover shadow / artwork can still show */
+.services-carousel-stage {
+    position: relative;
+    max-width: 100%;
+    margin-inline: auto;
+    overflow: hidden;
+    /* Headroom for card hover translateY(-6px) and bottom glow */
+    padding-top: 14px;
+    padding-bottom: 30px;
+    margin-top: -10px;
+    margin-bottom: -18px;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    cursor: grab;
+    outline: none;
+}
+
+.services-carousel-stage:active {
+    cursor: grabbing;
+}
+
+/* Track: all cards in a single flat row — ONLY translateX motion, no other transforms */
+.services-carousel-track {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;   /* cards stay same height, no vertical movement */
+    gap: 16px;
+    will-change: transform;
+    /* transform applied inline — purely horizontal */
+}
+
+/* Individual slide — no transition of its own (prevents vertical jump on class changes) */
+.services-carousel-slide {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.services-carousel-slide > .service-list-card-static {
+    width: 100%;
+    height: 100%;
+    min-height: 270px;
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
     Responsive Adjustments
    ========================================================================== */
 

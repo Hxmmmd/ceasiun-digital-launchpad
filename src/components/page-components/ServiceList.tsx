@@ -1,4 +1,4 @@
- "use client";
+"use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -9,6 +9,13 @@ import "./ServiceList.css";
 
 export { services };
 
+// ─── Single config: change to 4 for a 4-column desktop grid ───────────────
+const DESKTOP_COLUMNS: 3 | 4 = 4;
+// ──────────────────────────────────────────────────────────────────────────
+
+const DESKTOP_BREAKPOINT = 900; // px — above this: grid; below: carousel
+const GAP = 16;
+
 const serviceListAreas = services.map((service) => ({
     slug: service.slug,
     title: service.title,
@@ -16,118 +23,99 @@ const serviceListAreas = services.map((service) => ({
     icon: service.icon,
 }));
 
-const GAP = 16;
+const formatNum = (num: number) => String(num).padStart(2, "0");
 
-export function ServiceList() {
-    const [activeIndex, setActiveIndex] = useState(1);
-    const [cardWidth, setCardWidth] = useState(356);
-    const [viewportWidth, setViewportWidth] = useState(1100);
-    const [isDesktop3Col, setIsDesktop3Col] = useState(true);
+// ─── Shared card JSX (used by both desktop grid and mobile carousel) ───────
+function ServiceCard({ service, index, tabIndex, onClick }: {
+    service: typeof serviceListAreas[0];
+    index: number;
+    tabIndex?: number;
+    onClick?: (e: React.MouseEvent) => void;
+}) {
+    const ServiceIcon = service.icon;
+    return (
+        <Link
+            className={`service-list-detail service-list-card-static service-list-card-${service.slug}`}
+            href={`/services/${service.slug}`}
+            tabIndex={tabIndex}
+            onClick={onClick}
+        >
+            <ServiceArtwork slug={service.slug} />
+            <div className="service-list-card-heading">
+                <span className="service-list-card-icon">
+                    <ServiceIcon size={22} strokeWidth={1.7} aria-hidden="true" />
+                </span>
+                <span className="service-list-card-number">{formatNum(index + 1)}</span>
+            </div>
+            <h3>{service.title}</h3>
+            <p>{service.detail}</p>
+            <span className="card-link">
+                View service <ArrowUpRight size={16} aria-hidden="true" />
+            </span>
+        </Link>
+    );
+}
+
+// ─── Desktop Grid ──────────────────────────────────────────────────────────
+function DesktopGrid() {
+    return (
+        <div
+            className="services-desktop-grid"
+            style={{ "--service-cols": DESKTOP_COLUMNS } as React.CSSProperties}
+        >
+            {serviceListAreas.map((service, index) => (
+                <div key={service.slug} className="services-desktop-grid-item">
+                    <ServiceCard service={service} index={index} />
+                </div>
+            ))}
+        </div>
+    );
+}
+
+// ─── Mobile Carousel ───────────────────────────────────────────────────────
+function MobileCarousel() {
+    const [activeIndex, setActiveIndex] = useState(0);
+    const [cardWidth, setCardWidth] = useState(320);
     const [dragOffset, setDragOffset] = useState(0);
     const [isDragging, setIsDragging] = useState(false);
 
     const containerRef = useRef<HTMLDivElement>(null);
-    const rackRef = useRef<HTMLDivElement>(null);
-    const pillRefs = useRef<(HTMLButtonElement | null)[]>([]);
-
-    // Pointer tracking
     const isPointerDown = useRef(false);
     const pointerStartX = useRef(0);
     const hasMovedFar = useRef(false);
-    const isInitialMounted = useRef(false);
 
-    // Default card focus: Card 01 on mobile (<768px), Card 02 on desktop/larger screens
-    useEffect(() => {
-        if (!isInitialMounted.current) {
-            isInitialMounted.current = true;
-            if (typeof window !== "undefined") {
-                const isMobile = window.innerWidth < 768;
-                setActiveIndex(isMobile ? 0 : 1);
-            }
-        }
-    }, []);
-
-    // Compute exact dimensions so that exactly 3 cards fit on desktop and 1 card on mobile
+    // Compute card width from container
     const computeDimensions = useCallback(() => {
         const container = containerRef.current;
         if (!container) return;
-
-        const availableWidth = container.clientWidth;
-        if (!availableWidth) return;
-
-        if (availableWidth >= 768) {
-            // Desktop / Tablet Landscape: 3-Card Centered Stage
-            setIsDesktop3Col(true);
-            const maxCardW = 356;
-            const maxTotalStage = 3 * maxCardW + 2 * GAP; // ~1100px
-            const actualStageWidth = Math.min(availableWidth, maxTotalStage);
-            const computedCardWidth = Math.floor((actualStageWidth - 2 * GAP) / 3);
-            const finalCardWidth = Math.max(computedCardWidth, 260);
-            const finalViewportWidth = finalCardWidth * 3 + 2 * GAP;
-
-            setCardWidth(finalCardWidth);
-            setViewportWidth(finalViewportWidth);
-        } else {
-            // Mobile: 1-Card Centered Stage
-            setIsDesktop3Col(false);
-            const finalCardWidth = Math.min(availableWidth - 20, 345);
-            setCardWidth(finalCardWidth);
-            setViewportWidth(finalCardWidth);
-        }
+        const available = container.clientWidth;
+        if (!available) return;
+        // Single card: take almost full width, capped at 345px
+        const w = Math.min(available - 20, 345);
+        setCardWidth(w);
     }, []);
 
     useEffect(() => {
         computeDimensions();
         const container = containerRef.current;
         if (!container) return;
-
-        const observer = new ResizeObserver(() => {
-            computeDimensions();
-        });
+        const observer = new ResizeObserver(computeDimensions);
         observer.observe(container);
-
         return () => observer.disconnect();
     }, [computeDimensions]);
 
-    // Keep active chip centered in the index rack on mobile
-    useEffect(() => {
-        const pill = pillRefs.current[activeIndex];
-        const rack = rackRef.current;
-        if (pill && rack) {
-            const pillLeft = pill.offsetLeft - rack.offsetLeft;
-            const pillWidth = pill.offsetWidth;
-            const rackWidth = rack.offsetWidth;
-            const targetScroll = pillLeft - rackWidth / 2 + pillWidth / 2;
-            rack.scrollTo({
-                left: Math.max(0, targetScroll),
-                behavior: "smooth",
-            });
-        }
-    }, [activeIndex]);
-
     const handlePrev = () => {
-        if (activeIndex > 0) {
-            setActiveIndex((prev) => prev - 1);
-        }
+        if (activeIndex > 0) setActiveIndex((p) => p - 1);
     };
-
     const handleNext = () => {
-        if (activeIndex < serviceListAreas.length - 1) {
-            setActiveIndex((prev) => prev + 1);
-        }
+        if (activeIndex < serviceListAreas.length - 1) setActiveIndex((p) => p + 1);
     };
 
     const handleKeyDown = (e: React.KeyboardEvent) => {
-        if (e.key === "ArrowLeft") {
-            e.preventDefault();
-            handlePrev();
-        } else if (e.key === "ArrowRight") {
-            e.preventDefault();
-            handleNext();
-        }
+        if (e.key === "ArrowLeft") { e.preventDefault(); handlePrev(); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); handleNext(); }
     };
 
-    // Pointer drag / swipe handlers
     const handlePointerDown = (e: React.PointerEvent) => {
         if (e.button !== 0) return;
         isPointerDown.current = true;
@@ -139,34 +127,26 @@ export function ServiceList() {
     const handlePointerMove = (e: React.PointerEvent) => {
         if (!isPointerDown.current) return;
         const deltaX = e.clientX - pointerStartX.current;
-        if (Math.abs(deltaX) > 6) {
-            hasMovedFar.current = true;
-        }
-
+        if (Math.abs(deltaX) > 6) hasMovedFar.current = true;
         // Dampen at bounds
-        let dampedDelta = deltaX;
-        if (
-            (activeIndex === 0 && deltaX > 0) ||
-            (activeIndex === serviceListAreas.length - 1 && deltaX < 0)
-        ) {
-            dampedDelta = deltaX * 0.28;
+        let d = deltaX;
+        if ((activeIndex === 0 && deltaX > 0) ||
+            (activeIndex === serviceListAreas.length - 1 && deltaX < 0)) {
+            d = deltaX * 0.28;
         }
-
-        setDragOffset(dampedDelta);
+        setDragOffset(d);
     };
 
     const handlePointerUp = () => {
         if (!isPointerDown.current) return;
         isPointerDown.current = false;
         setIsDragging(false);
-
         const threshold = 40;
         if (dragOffset < -threshold && activeIndex < serviceListAreas.length - 1) {
-            setActiveIndex((prev) => prev + 1);
+            setActiveIndex((p) => p + 1);
         } else if (dragOffset > threshold && activeIndex > 0) {
-            setActiveIndex((prev) => prev - 1);
+            setActiveIndex((p) => p - 1);
         }
-
         setDragOffset(0);
     };
 
@@ -177,73 +157,33 @@ export function ServiceList() {
     };
 
     const handleCardClick = (e: React.MouseEvent, index: number) => {
-        if (hasMovedFar.current) {
-            e.preventDefault();
-            return;
-        }
-
-        // If clicking a neighbor card, bring it to the CENTER instead of navigating away
-        if (index !== activeIndex) {
-            e.preventDefault();
-            setActiveIndex(index);
-        }
+        if (hasMovedFar.current) { e.preventDefault(); return; }
+        if (index !== activeIndex) { e.preventDefault(); setActiveIndex(index); }
     };
 
-    // Mathematical translation formula:
-    // When isDesktop3Col: (viewportWidth - cardWidth) / 2 = cardWidth + GAP = S.
-    // Base translate = (1 - activeIndex) * (cardWidth + GAP).
-    // Center card is ALWAYS at index activeIndex.
-    const baseTranslate = (viewportWidth - cardWidth) / 2 - activeIndex * (cardWidth + GAP);
-    const finalTranslateX = baseTranslate + dragOffset;
+    // Track translate: center the active card
+    // translateX = -(activeIndex * (cardWidth + GAP)) + (containerWidth - cardWidth) / 2
+    // We simplify: stage width = cardWidth, so offset = -activeIndex * (cardWidth + GAP)
+    const translateX = -activeIndex * (cardWidth + GAP) + dragOffset;
 
-    const activeService = serviceListAreas[activeIndex] || serviceListAreas[0];
     const canPrev = activeIndex > 0;
     const canNext = activeIndex < serviceListAreas.length - 1;
+    const activeService = serviceListAreas[activeIndex] || serviceListAreas[0];
 
     return (
         <div className="services-showcase-container" ref={containerRef}>
-            {/* 1. Compact Service Index: Displays all 9 services simultaneously */}
-            {/* <nav
-                className="services-index-rack"
-                ref={rackRef}
-                role="tablist"
-                aria-label="Direct service category index"
-            >
-                {serviceListAreas.map((service, index) => {
-                    const isSelected = activeIndex === index;
-                    return (
-                        <button
-                            key={service.slug}
-                            ref={(el) => {
-                                pillRefs.current[index] = el;
-                            }}
-                            type="button"
-                            role="tab"
-                            aria-selected={isSelected}
-                            aria-controls={`service-card-${service.slug}`}
-                            className={`services-index-chip ${isSelected ? "is-active" : ""}`}
-                            onClick={() => setActiveIndex(index)}
-                        >
-                            <span className="chip-number">0{index + 1}</span>
-                            <span className="chip-title">{service.title}</span>
-                        </button>
-                    );
-                })}
-            </nav> */}
-
-            {/* 2. Interactive Status & Controls Strip */}
+            {/* Status + Controls Strip */}
             <div className="services-status-strip">
                 <div className="services-status-info">
                     <span className="status-live-dot" aria-hidden="true" />
                     <span className="status-label">
-                        <strong className="status-number">0{activeIndex + 1}</strong>
+                        <strong className="status-number">{formatNum(activeIndex + 1)}</strong>
                         <span className="status-sep">/</span>
-                        <span className="status-total">09</span>
+                        <span className="status-total">{formatNum(serviceListAreas.length)}</span>
                         <span className="status-dash" aria-hidden="true">—</span>
                         <span className="status-title">{activeService.title}</span>
                     </span>
                 </div>
-
                 <div className="services-controls-cluster">
                     <div className="services-nav-buttons" role="group" aria-label="Service navigation">
                         <button
@@ -268,20 +208,18 @@ export function ServiceList() {
                 </div>
             </div>
 
-            {/* 3. Hairline Progress Bar */}
+            {/* Progress Rail */}
             <div className="services-progress-rail" aria-hidden="true">
                 <div
                     className="services-progress-fill"
-                    style={{
-                        width: `${((activeIndex + 1) / serviceListAreas.length) * 100}%`,
-                    }}
+                    style={{ width: `${((activeIndex + 1) / serviceListAreas.length) * 100}%` }}
                 />
             </div>
 
-            {/* 4. Centered 3-Card Stage (Max 3 visible cards, Center card is active) */}
+            {/* Carousel Stage — fixed width = one card, overflow hidden */}
             <div
-                className="services-3card-stage"
-                style={{ width: `${viewportWidth}px` }}
+                className="services-carousel-stage"
+                style={{ width: `${cardWidth}px` }}
                 onKeyDown={handleKeyDown}
                 onPointerDown={handlePointerDown}
                 onPointerMove={handlePointerMove}
@@ -290,67 +228,40 @@ export function ServiceList() {
                 onPointerCancel={handlePointerCancel}
                 tabIndex={0}
                 role="region"
-                aria-label="Services centered carousel. Use arrow keys or controls to browse."
+                aria-label="Services carousel. Use arrow keys or controls to browse."
             >
+                {/* Track: all cards laid out horizontally, no vertical transforms */}
                 <div
-                    className="services-3card-track"
+                    className="services-carousel-track"
                     style={{
-                        transform: `translate3d(${finalTranslateX}px, 0, 0)`,
+                        transform: `translateX(${translateX}px)`,
                         transition: isDragging
                             ? "none"
                             : "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)",
+                        width: `${serviceListAreas.length * cardWidth + (serviceListAreas.length - 1) * GAP}px`,
                     }}
                 >
-                    {serviceListAreas.map((service, index) => {
-                        const ServiceIcon = service.icon;
-                        const isCenter = activeIndex === index;
-                        const isNeighbor = Math.abs(activeIndex - index) === 1;
-                        const isFar = Math.abs(activeIndex - index) > 1;
-
-                        const slideClass = isCenter
-                            ? "is-active-center"
-                            : isNeighbor
-                            ? "is-neighbor-slide"
-                            : "is-hidden-slide";
-
-                        return (
-                            <div
-                                key={service.slug}
-                                id={`service-card-${service.slug}`}
-                                className={`services-3card-slide ${slideClass}`}
-                                style={{
-                                    width: `${cardWidth}px`,
-                                    flex: `0 0 ${cardWidth}px`,
-                                    maxWidth: `${cardWidth}px`,
-                                }}
-                            >
-                                <Link
-                                    className={`service-list-detail service-list-card-static service-list-card-${service.slug}`}
-                                    href={`/services/${service.slug}`}
-                                    onClick={(e) => handleCardClick(e, index)}
-                                    tabIndex={isCenter ? 0 : -1}
-                                    aria-current={isCenter ? "true" : undefined}
-                                >
-                                    <ServiceArtwork slug={service.slug} />
-                                    <div className="service-list-card-heading">
-                                        <span className="service-list-card-icon">
-                                            <ServiceIcon size={22} strokeWidth={1.7} aria-hidden="true" />
-                                        </span>
-                                        <span className="service-list-card-number">0{index + 1}</span>
-                                    </div>
-                                    <h3>{service.title}</h3>
-                                    <p>{service.detail}</p>
-                                    <span className="card-link">
-                                        View service <ArrowUpRight size={16} aria-hidden="true" />
-                                    </span>
-                                </Link>
-                            </div>
-                        );
-                    })}
+                    {serviceListAreas.map((service, index) => (
+                        <div
+                            key={service.slug}
+                            className="services-carousel-slide"
+                            style={{
+                                width: `${cardWidth}px`,
+                                flex: `0 0 ${cardWidth}px`,
+                            }}
+                        >
+                            <ServiceCard
+                                service={service}
+                                index={index}
+                                tabIndex={activeIndex === index ? 0 : -1}
+                                onClick={(e) => handleCardClick(e, index)}
+                            />
+                        </div>
+                    ))}
                 </div>
             </div>
 
-            {/* 5. Subtle Mobile Drag Hint */}
+            {/* Mobile drag hint */}
             <div className="services-mobile-footer" aria-hidden="true">
                 <span className="services-drag-hint">
                     <span className="drag-hint-pulse" />
@@ -359,6 +270,24 @@ export function ServiceList() {
             </div>
         </div>
     );
+}
+
+// ─── Main Export ───────────────────────────────────────────────────────────
+export function ServiceList() {
+    const [isDesktop, setIsDesktop] = useState<boolean | null>(null);
+
+    useEffect(() => {
+        const mq = window.matchMedia(`(min-width: ${DESKTOP_BREAKPOINT}px)`);
+        setIsDesktop(mq.matches);
+        const handler = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+        mq.addEventListener("change", handler);
+        return () => mq.removeEventListener("change", handler);
+    }, []);
+
+    // SSR: render nothing until we know viewport size (avoids hydration mismatch)
+    if (isDesktop === null) return <div className="services-ssr-placeholder" aria-hidden="true" />;
+
+    return isDesktop ? <DesktopGrid /> : <MobileCarousel />;
 }
 
 export default ServiceList;

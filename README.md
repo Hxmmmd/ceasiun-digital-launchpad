@@ -1,5 +1,7 @@
 # Ceasiun Digital Launchpad
 
+> **Architecture:** This Next.js application is deployed to Cloudflare Workers through OpenNext. Before making runtime, backend, database, storage, caching, or deployment changes, read the [Cloudflare Workers and OpenNext Standard](docs/architecture/CLOUDFLARE_WORKERS_OPENNEXT_STANDARD.md) and [current project status](docs/PROJECT_STATUS.md).
+
 # Website Design & Build Brief — Premium Digital Agency Website
 
 You are acting as a senior product designer, UI/UX designer, and frontend engineer.

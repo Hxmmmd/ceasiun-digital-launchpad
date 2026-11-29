@@ -26,6 +26,9 @@
     "paths": {
       "@/*": [
         "./src/*"
+      ],
+      "@wacrm/*": [
+        "./src/wacrm/src/*"
       ]
     }
   },
@@ -38,6 +41,8 @@
     , "src/types.ts"  ],
   "exclude": [
     "node_modules",
-    "src/invoify/e2e"
+    "src/invoify/e2e",
+    "src/wacrm/mcp-server",
+    "src/wacrm/src/next-config.test.ts"
   ]
 }

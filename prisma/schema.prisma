@@ -11,22 +11,145 @@ datasource db {
 }
 
 model User {
-  id            String    @id @default(uuid())
+  id            String   @id @default(uuid())
   name          String
-  email         String    @unique
-  emailVerified Boolean   @default(false)
+  email         String   @unique
+  emailVerified Boolean  @default(false)
   image         String?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 
-  phone         String?
-  role          String?   @default("Content Editor")
-  isActive      Boolean   @default(true)
+  phone               String?
+  role                String?            @default("Content Editor")
+  isActive            Boolean            @default(true)
+  profile             UserProfile?
+  clientMembership    ClientMembership?
+  privateFiles        PrivateUserFile[]
+  auditEvents         UserAuditLog[]     @relation("UserAuditActor")
+  auditTargets        UserAuditLog[]     @relation("UserAuditTarget")
+  assignedInquiries   CrmInquiry[]       @relation("CrmInquiryAssignee")
+  ownedLeads          CrmLead[]          @relation("CrmLeadOwner")
+  assignedFollowUps   CrmFollowUp[]      @relation("CrmFollowUpAssignee")
+  crmAuditEvents      CrmAuditEvent[]    @relation("CrmAuditActor")
+  ownedClientAccounts CrmClientAccount[]
+  crmLegacyImports    CrmLegacyImport[]
 
-  sessions      Session[]
-  accounts      Account[]
+  sessions                      Session[]
+  accounts                      Account[]
+  wacrm_accounts                WacrmAccounts[]
+  meta_oauth_pending            WacrmMetaOAuthPending[]
+  socialCommentActions          WacrmSocialCommentAction[]
+  socialCommentAssignmentsActor WacrmSocialCommentAssignment[]
+  metaWebhookManualRetries      WacrmMetaWebhookEvent[]        @relation("MetaWebhookManualRetryActor")
+  automationVersionActors       WacrmAutomationVersions[]      @relation("AutomationVersionActor")
 
+  member_presence WacrmMemberPresence?
+
+  @@index([role])
+  @@index([isActive])
+  @@index([createdAt])
   @@map("user")
+}
+
+model UserProfile {
+  id                        String    @id @default(uuid())
+  userId                    String    @unique
+  firstName                 String?
+  lastName                  String?
+  dateOfBirth               DateTime?
+  addressLine               String?
+  postalCode                String?
+  city                      String?
+  stateProvince             String?
+  country                   String?
+  identityDocumentType      String?
+  identityDocumentNumber    String?
+  identityDocumentIssueDate DateTime?
+  adminSpecialization       String?
+  customAdminSpecialization String?
+  adminDesignation          String?
+  managerDepartment         String?
+  managementArea            String?
+  managerDesignation        String?
+  reportingManagerId        String?
+  employeeCategory          String?
+  customEmployeeCategory    String?
+  employeeDesignation       String?
+  joiningDate               DateTime?
+  resumeLink                String?
+  portfolioLink             String?
+  notes                     String?
+  createdAt                 DateTime  @default(now())
+  updatedAt                 DateTime  @updatedAt
+  user                      User      @relation(fields: [userId], references: [id], onDelete: Cascade, map: "user_profile_userId_fkey")
+
+  @@index([employeeCategory])
+  @@index([managerDepartment])
+  @@map("user_profile")
+}
+
+model ClientOrganization {
+  id             String             @id @default(uuid())
+  name           String
+  normalizedName String             @unique
+  website        String?
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+  memberships    ClientMembership[]
+  contacts       CrmContact[]
+  clientAccounts CrmClientAccount[]
+  inquiries      CrmInquiry[]
+  leads          CrmLead[]
+
+  @@index([name])
+  @@map("client_organization")
+}
+
+model ClientMembership {
+  id             String             @id @default(uuid())
+  userId         String             @unique
+  organizationId String
+  portalRole     String             @default("Client Member")
+  jobTitle       String?
+  department     String?
+  notes          String?
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+  organization   ClientOrganization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  user           User               @relation(fields: [userId], references: [id], onDelete: Cascade, map: "client_membership_userId_fkey")
+
+  @@index([organizationId, portalRole])
+  @@map("client_membership")
+}
+
+model PrivateUserFile {
+  id          String   @id @default(uuid())
+  userId      String
+  kind        String
+  fileName    String
+  contentType String
+  sizeBytes   Int
+  contents    Bytes
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade, map: "private_user_file_userId_fkey")
+
+  @@index([userId, kind])
+  @@map("private_user_file")
+}
+
+model UserAuditLog {
+  id           String   @id @default(uuid())
+  actorId      String
+  targetUserId String?
+  action       String
+  summary      String
+  createdAt    DateTime @default(now())
+  actor        User     @relation("UserAuditActor", fields: [actorId], references: [id], onDelete: Restrict)
+  targetUser   User?    @relation("UserAuditTarget", fields: [targetUserId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@index([targetUserId, createdAt])
+  @@map("user_audit_log")
 }
 
 model Session {
@@ -38,16 +161,18 @@ model Session {
   ipAddress String?
   userAgent String?
   userId    String
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("session")
 }
 
 model Account {
-  id                    String    @id @default(uuid())
-  accountId             String
-  providerId            String
-  userId                String
+  id         String @id @default(uuid())
+  accountId  String
+  providerId String
+  userId     String
+
   user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   accessToken           String?
   refreshToken          String?
@@ -63,12 +188,1414 @@ model Account {
 }
 
 model Verification {
-  id         String    @id @default(uuid())
+  id         String   @id @default(uuid())
   identifier String
   value      String
   expiresAt  DateTime
-  createdAt  DateTime  @default(now())
-  updatedAt  DateTime  @updatedAt
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
 
   @@map("verification")
+}
+
+model TeamProject {
+  id              String            @id @default(uuid())
+  name            String
+  organization    String
+  clientAccountId String?
+  status          String            @default("In Progress")
+  services        Json
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  clientAccount   CrmClientAccount? @relation(fields: [clientAccountId], references: [id], onDelete: SetNull)
+
+  @@index([status, updatedAt])
+  @@index([clientAccountId])
+  @@map("team_project")
+}
+
+model CrmContact {
+  id             String             @id @default(uuid())
+  organizationId String
+  name           String
+  email          String?
+  phone          String?
+  jobTitle       String?
+  department     String?
+  isPrimary      Boolean            @default(false)
+  notes          String?
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+  organization   ClientOrganization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  clientAccounts CrmClientAccount[]
+
+  @@unique([organizationId, email])
+  @@map("crm_contact")
+}
+
+model CrmClientAccount {
+  id               String             @id @default(uuid())
+  organizationId   String
+  primaryContactId String?
+  ownerId          String?
+  originLeadId     String?            @unique
+  legacyKey        String?            @unique
+  status           String             @default("Active")
+  clientSince      DateTime           @default(now())
+  notes            String?
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  organization     ClientOrganization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  primaryContact   CrmContact?        @relation(fields: [primaryContactId], references: [id], onDelete: SetNull)
+  owner            User?              @relation(fields: [ownerId], references: [id], onDelete: SetNull)
+  originLead       CrmLead?           @relation(fields: [originLeadId], references: [id], onDelete: SetNull)
+  projects         TeamProject[]
+
+  @@index([organizationId, status])
+  @@index([ownerId])
+  @@map("crm_client_account")
+}
+
+model CrmInquiry {
+  id                String              @id @default(uuid())
+  submissionKey     String?             @unique
+  legacyKey         String?             @unique
+  name              String
+  email             String
+  phone             String?
+  companyName       String?
+  country           String?
+  source            String              @default("Website")
+  services          String[]            @default([])
+  serviceSelections Json                @default("{}")
+  goals             String[]            @default([])
+  situation         String[]            @default([])
+  description       String
+  timeline          String?
+  budget            String?
+  projectType       String?
+  platforms         String[]            @default([])
+  contactMethod     String?
+  files             String[]            @default([])
+  status            String              @default("New")
+  internalNotes     String?
+  assignedToId      String?
+  organizationId    String?
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  convertedAt       DateTime?
+  assignedTo        User?               @relation("CrmInquiryAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  organization      ClientOrganization? @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  lead              CrmLead?
+  followUps         CrmFollowUp[]
+
+  @@index([status, createdAt])
+  @@index([assignedToId, status])
+  @@index([email, createdAt])
+  @@map("crm_inquiry")
+}
+
+model CrmLead {
+  id                String              @id @default(uuid())
+  inquiryId         String              @unique
+  organizationId    String?
+  ownerId           String?
+  stage             String              @default("New")
+  temperature       String              @default("Warm")
+  source            String
+  estimatedBudget   String?
+  expectedValue     Decimal?            @db.Decimal(14, 2)
+  currency          String?
+  expectedCloseDate DateTime?
+  notes             String?
+  lostReason        String?
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  wonAt             DateTime?
+  inquiry           CrmInquiry          @relation(fields: [inquiryId], references: [id], onDelete: Restrict)
+  organization      ClientOrganization? @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  owner             User?               @relation("CrmLeadOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+  clientAccount     CrmClientAccount?
+  followUps         CrmFollowUp[]
+
+  @@index([stage, temperature])
+  @@index([ownerId, stage])
+  @@index([expectedCloseDate])
+  @@map("crm_lead")
+}
+
+model CrmFollowUp {
+  id           String      @id @default(uuid())
+  inquiryId    String?
+  leadId       String?
+  assignedToId String
+  title        String
+  dueAt        DateTime
+  status       String      @default("Open")
+  notes        String?
+  completedAt  DateTime?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  inquiry      CrmInquiry? @relation(fields: [inquiryId], references: [id], onDelete: Cascade)
+  lead         CrmLead?    @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  assignedTo   User        @relation("CrmFollowUpAssignee", fields: [assignedToId], references: [id], onDelete: Restrict)
+
+  @@index([assignedToId, status, dueAt])
+  @@index([inquiryId, dueAt])
+  @@index([leadId, dueAt])
+  @@map("crm_follow_up")
+}
+
+model CrmAuditEvent {
+  id         String   @id @default(uuid())
+  actorId    String
+  targetType String
+  targetId   String
+  action     String
+  summary    String
+  createdAt  DateTime @default(now())
+  actor      User     @relation("CrmAuditActor", fields: [actorId], references: [id], onDelete: Restrict)
+
+  @@index([targetType, targetId, createdAt])
+  @@index([actorId, createdAt])
+  @@map("crm_audit_event")
+}
+
+model CrmLegacyImport {
+  id        String   @id @default(uuid())
+  actorId   String
+  sourceKey String
+  contents  Bytes
+  createdAt DateTime @default(now())
+  actor     User     @relation(fields: [actorId], references: [id], onDelete: Restrict)
+
+  @@unique([actorId, sourceKey])
+  @@index([createdAt])
+  @@map("crm_legacy_import")
+}
+
+// WACRM CRM tables are stored in this PostgreSQL database and accessed via Prisma.
+model WacrmAccounts {
+  id                 String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name               String
+  ownerUserId        String   @map("owner_user_id")
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+  defaultCurrency    String   @map("default_currency")
+  replyTargetMinutes Int      @default(5) @map("reply_target_minutes")
+
+  user User @relation(fields: [ownerUserId], references: [id], onUpdate: NoAction, map: "wacrm_accounts_owner_user_fkey")
+
+  metaAppConfig                 WacrmMetaAppConfig?
+  ai_configs                    WacrmAiConfigs?
+  ai_knowledge_chunks           WacrmAiKnowledgeChunks[]
+  ai_knowledge_documents        WacrmAiKnowledgeDocuments[]
+  ai_usage_log                  WacrmAiUsageLog[]
+  api_keys                      WacrmApiKeys[]
+  automation_logs               WacrmAutomationLogs[]
+  automation_pending_executions WacrmAutomationPendingExecutions[]
+  automation_assignment_cursors WacrmAutomationAssignmentCursor[]
+  automations                   WacrmAutomations[]
+  automationVersions            WacrmAutomationVersions[]
+  broadcasts                    WacrmBroadcasts[]
+  contact_notes                 WacrmContactNotes[]
+  contact_follow_ups            WacrmContactFollowUp[]
+  contacts                      WacrmContacts[]
+  conversations                 WacrmConversations[]
+  custom_fields                 WacrmCustomFields[]
+  deals                         WacrmDeals[]
+  flow_runs                     WacrmFlowRuns[]
+  flows                         WacrmFlows[]
+  member_presence               WacrmMemberPresence[]
+  message_templates             WacrmMessageTemplates[]
+  notifications                 WacrmNotifications[]
+  conversationEvents            WacrmConversationEvents[]
+  broadcastRecipientEvents      WacrmBroadcastRecipientEvents[]
+  socialAdReferrals             WacrmSocialAdReferral[]
+  conversationTeams             WacrmConversationTeams[]
+  pending_message_statuses      WacrmPendingMessageStatuses[]
+  pipelines                     WacrmPipelines[]
+  quick_replies                 WacrmQuickReplies[]
+  tags                          WacrmTags[]
+  wacrm_storage_objects         WacrmStorageObjects[]
+  webhook_endpoints             WacrmWebhookEndpoints[]
+  whatsapp_config               WacrmWhatsappConfig?
+  channel_connections           WacrmChannelConnection[]
+  contact_identities            WacrmContactIdentity[]
+  social_comments               WacrmSocialComment[]
+  social_comment_actions        WacrmSocialCommentAction[]
+  social_comment_assignments    WacrmSocialCommentAssignment[]
+  social_comment_sync_jobs      WacrmSocialCommentSyncJob[]
+  social_mentions               WacrmInstagramMention[]
+  marketing_consents            WacrmMarketingConsent[]
+  meta_oauth_pending            WacrmMetaOAuthPending[]
+
+  @@map("accounts")
+}
+
+model WacrmAiConfigs {
+  id                          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  accountId                   String   @map("account_id") @db.Uuid
+  createdBy                   String?  @map("created_by")
+  provider                    String
+  model                       String
+  apiKey                      String   @map("api_key")
+  systemPrompt                String?  @map("system_prompt")
+  isActive                    Boolean  @default(false) @map("is_active")
+  autoReplyEnabled            Boolean  @default(false) @map("auto_reply_enabled")
+  autoReplyMaxPerConversation Int      @default(3) @map("auto_reply_max_per_conversation")
+  createdAt                   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt                   DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+  embeddingsApiKey            String?  @map("embeddings_api_key")
+  handoffAgentId              String?  @map("handoff_agent_id")
+  baseUrl                     String?  @map("base_url")
+
+  accounts WacrmAccounts @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_ai_configs_account_fkey")
+
+  @@unique([accountId], map: "wacrm_ai_configs_account_id_key")
+  @@map("ai_configs")
+}
+
+model WacrmAiKnowledgeChunks {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  documentId String   @map("document_id") @db.Uuid
+  accountId  String   @map("account_id") @db.Uuid
+  chunkIndex Int      @default(0) @map("chunk_index")
+  content    String
+  fts        String?
+  embedding  String?
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  accounts               WacrmAccounts             @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_ai_chunks_account_fkey")
+  ai_knowledge_documents WacrmAiKnowledgeDocuments @relation(fields: [documentId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_ai_chunks_document_fkey")
+
+  @@map("ai_knowledge_chunks")
+}
+
+model WacrmAiKnowledgeDocuments {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  accountId String   @map("account_id") @db.Uuid
+  createdBy String?  @map("created_by")
+  title     String
+  content   String
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+
+  accounts WacrmAccounts @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_ai_documents_account_fkey")
+
+  ai_knowledge_chunks WacrmAiKnowledgeChunks[]
+
+  @@map("ai_knowledge_documents")
+}
+
+model WacrmAiUsageLog {
+  id               String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  accountId        String   @map("account_id") @db.Uuid
+  conversationId   String?  @map("conversation_id") @db.Uuid
+  mode             String
+  provider         String
+  model            String
+  promptTokens     Int      @default(0) @map("prompt_tokens")
+  completionTokens Int      @default(0) @map("completion_tokens")
+  totalTokens      Int      @default(0) @map("total_tokens")
+  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  accounts      WacrmAccounts       @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_ai_usage_account_fkey")
+  conversations WacrmConversations? @relation(fields: [conversationId], references: [id], onUpdate: NoAction, map: "wacrm_ai_usage_conversation_fkey")
+
+  @@map("ai_usage_log")
+}
+
+model WacrmApiKeys {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  accountId  String    @map("account_id") @db.Uuid
+  createdBy  String?   @map("created_by")
+  name       String
+  keyPrefix  String    @map("key_prefix")
+  keyHash    String    @map("key_hash")
+  scopes     String[]  @default([])
+  lastUsedAt DateTime? @map("last_used_at") @db.Timestamptz(6)
+  expiresAt  DateTime? @map("expires_at") @db.Timestamptz(6)
+  revokedAt  DateTime? @map("revoked_at") @db.Timestamptz(6)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  accounts WacrmAccounts @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_api_keys_account_fkey")
+
+  @@map("api_keys")
+}
+
+model WacrmAutomationLogs {
+  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  automationId  String   @map("automation_id") @db.Uuid
+  userId        String   @map("user_id")
+  contactId     String?  @map("contact_id") @db.Uuid
+  triggerEvent  String   @map("trigger_event")
+  triggerKey    String?  @map("trigger_key")
+  stepsExecuted Json     @map("steps_executed")
+  status        String
+  errorMessage  String?  @map("error_message")
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  accountId     String   @map("account_id") @db.Uuid
+
+  accounts    WacrmAccounts    @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_automation_logs_account_fkey")
+  automations WacrmAutomations @relation(fields: [automationId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_automation_logs_automation_fkey")
+  contacts    WacrmContacts?   @relation(fields: [contactId], references: [id], onUpdate: NoAction, map: "wacrm_automation_logs_contact_fkey")
+
+  automation_pending_executions WacrmAutomationPendingExecutions[]
+
+  @@unique([automationId, triggerKey], map: "wacrm_automation_logs_trigger_key")
+  @@map("automation_logs")
+}
+
+model WacrmAutomationPendingExecutions {
+  id               String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  automationId     String    @map("automation_id") @db.Uuid
+  userId           String    @map("user_id")
+  contactId        String?   @map("contact_id") @db.Uuid
+  logId            String?   @map("log_id") @db.Uuid
+  parentStepId     String?   @map("parent_step_id") @db.Uuid
+  branch           String?
+  nextStepPosition Int       @map("next_step_position")
+  context          Json
+  status           String
+  runAt            DateTime  @map("run_at") @db.Timestamptz(6)
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  accountId        String    @map("account_id") @db.Uuid
+  claimedAt        DateTime? @map("claimed_at") @db.Timestamptz(6)
+  parkedStepId     String?   @map("parked_step_id") @db.Uuid
+
+  accounts                                                                        WacrmAccounts         @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_automation_pending_account_fkey")
+  automations                                                                     WacrmAutomations      @relation(fields: [automationId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_automation_pending_automation_fkey")
+  contacts                                                                        WacrmContacts?        @relation(fields: [contactId], references: [id], onUpdate: NoAction, map: "wacrm_automation_pending_contact_fkey")
+  automation_logs                                                                 WacrmAutomationLogs?  @relation(fields: [logId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_automation_pending_log_fkey")
+  automation_steps_automation_pending_executions_parent_step_idToautomation_steps WacrmAutomationSteps? @relation("automation_pending_executions_parent_step_idToautomation_steps", fields: [parentStepId], references: [id], onUpdate: NoAction, map: "wacrm_automation_pending_parent_step_fkey")
+  automation_steps_automation_pending_executions_parked_step_idToautomation_steps WacrmAutomationSteps? @relation("automation_pending_executions_parked_step_idToautomation_steps", fields: [parkedStepId], references: [id], onUpdate: NoAction, map: "wacrm_automation_pending_parked_step_fkey")
+
+  @@map("automation_pending_executions")
+}
+
+model WacrmAutomationSteps {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  automationId String   @map("automation_id") @db.Uuid
+  parentStepId String?  @map("parent_step_id") @db.Uuid
+  branch       String?
+  stepType     String   @map("step_type")
+  stepConfig   Json     @map("step_config")
+  position     Int
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  automation_pending_executions_automation_pending_executions_parent_step_idToautomation_steps WacrmAutomationPendingExecutions[] @relation("automation_pending_executions_parent_step_idToautomation_steps")
+  automation_pending_executions_automation_pending_executions_parked_step_idToautomation_steps WacrmAutomationPendingExecutions[] @relation("automation_pending_executions_parked_step_idToautomation_steps")
+  automations                                                                                  WacrmAutomations                   @relation(fields: [automationId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_automation_steps_automation_fkey")
+  automation_steps                                                                             WacrmAutomationSteps?              @relation("automation_stepsToautomation_steps", fields: [parentStepId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_automation_steps_parent_fkey")
+  other_automation_steps                                                                       WacrmAutomationSteps[]             @relation("automation_stepsToautomation_steps")
+  assignmentCursors                                                                            WacrmAutomationAssignmentCursor[]
+
+  @@map("automation_steps")
+}
+
+model WacrmAutomations {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId         String    @map("user_id")
+  name           String
+  description    String?
+  triggerType    String    @map("trigger_type")
+  triggerConfig  Json      @map("trigger_config")
+  isActive       Boolean   @default(false) @map("is_active")
+  executionCount Int       @default(0) @map("execution_count")
+  lastExecutedAt DateTime? @map("last_executed_at") @db.Timestamptz(6)
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
+  accountId      String    @map("account_id") @db.Uuid
+
+  accounts WacrmAccounts @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_automations_account_fkey")
+
+  automation_logs               WacrmAutomationLogs[]
+  automation_pending_executions WacrmAutomationPendingExecutions[]
+  automation_steps              WacrmAutomationSteps[]
+  versions                      WacrmAutomationVersions[]
+  assignmentCursors             WacrmAutomationAssignmentCursor[]
+
+  @@map("automations")
+}
+
+model WacrmAutomationVersions {
+  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  automationId  String   @map("automation_id") @db.Uuid
+  accountId     String   @map("account_id") @db.Uuid
+  actorUserId   String?  @map("actor_user_id")
+  versionNumber Int      @map("version_number")
+  changeType    String   @default("save") @map("change_type")
+  snapshot      Json
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  accounts    WacrmAccounts    @relation(fields: [accountId], references: [id], onDelete: Cascade, map: "wacrm_automation_versions_account_fkey")
+  automations WacrmAutomations @relation(fields: [automationId], references: [id], onDelete: Cascade, map: "wacrm_automation_versions_automation_fkey")
+  actor       User?            @relation("AutomationVersionActor", fields: [actorUserId], references: [id], onDelete: SetNull, map: "wacrm_automation_versions_actor_fkey")
+
+  @@unique([automationId, versionNumber], map: "wacrm_automation_versions_number_key")
+  @@index([accountId, automationId, createdAt(sort: Desc)], map: "wacrm_automation_versions_history_idx")
+  @@map("automation_versions")
+}
+
+model WacrmAutomationAssignmentCursor {
+  accountId          String   @map("account_id") @db.Uuid
+  automationId       String   @map("automation_id") @db.Uuid
+  stepId             String   @map("step_id") @db.Uuid
+  lastAssignedUserId String?  @map("last_assigned_user_id")
+  updatedAt          DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+
+  accounts    WacrmAccounts        @relation(fields: [accountId], references: [id], onDelete: Cascade, map: "wacrm_automation_assignment_cursor_account_fkey")
+  automations WacrmAutomations     @relation(fields: [automationId], references: [id], onDelete: Cascade, map: "wacrm_automation_assignment_cursor_automation_fkey")
+  steps       WacrmAutomationSteps @relation(fields: [stepId], references: [id], onDelete: Cascade, map: "wacrm_automation_assignment_cursor_step_fkey")
+
+  @@id([accountId, automationId, stepId], map: "wacrm_automation_assignment_cursors_pkey")
+  @@map("automation_assignment_cursors")
+}
+
+model WacrmBroadcastRecipients {
+  id                String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  broadcastId       String    @map("broadcast_id") @db.Uuid
+  contactId         String?   @map("contact_id") @db.Uuid
+  status            String
+  sentAt            DateTime? @map("sent_at") @db.Timestamptz(6)
+  deliveredAt       DateTime? @map("delivered_at") @db.Timestamptz(6)
+  readAt            DateTime? @map("read_at") @db.Timestamptz(6)
+  repliedAt         DateTime? @map("replied_at") @db.Timestamptz(6)
+  failedAt          DateTime? @map("failed_at") @db.Timestamptz(6)
+  errorMessage      String?   @map("error_message")
+  createdAt         DateTime? @default(now()) @map("created_at") @db.Timestamptz(6)
+  whatsappMessageId String?   @map("whatsapp_message_id")
+  templateParams    Json?     @map("template_params")
+
+  broadcasts WacrmBroadcasts                 @relation(fields: [broadcastId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_broadcast_recipients_broadcast_fkey")
+  contacts   WacrmContacts?                  @relation(fields: [contactId], references: [id], onUpdate: NoAction, map: "wacrm_broadcast_recipients_contact_fkey")
+  events     WacrmBroadcastRecipientEvents[]
+
+  @@map("broadcast_recipients")
+}
+
+model WacrmBroadcasts {
+  id                   String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId               String    @map("user_id")
+  name                 String
+  templateName         String    @map("template_name")
+  templateLanguage     String    @map("template_language")
+  templateVariables    Json?     @map("template_variables")
+  audienceFilter       Json?     @map("audience_filter")
+  scheduledAt          DateTime? @map("scheduled_at") @db.Timestamptz(6)
+  status               String
+  totalRecipients      Int?      @default(0) @map("total_recipients")
+  sentCount            Int?      @default(0) @map("sent_count")
+  deliveredCount       Int?      @default(0) @map("delivered_count")
+  readCount            Int?      @default(0) @map("read_count")
+  repliedCount         Int?      @default(0) @map("replied_count")
+  failedCount          Int?      @default(0) @map("failed_count")
+  createdAt            DateTime? @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime? @default(now()) @map("updated_at") @db.Timestamptz(6)
+  accountId            String    @map("account_id") @db.Uuid
+  deliveryLockedAt     DateTime? @map("delivery_locked_at") @db.Timestamptz(6)
+  deliveryLeaseUntil   DateTime? @map("delivery_lease_until") @db.Timestamptz(6)
+  metaCampaignId       String?   @map("meta_campaign_id")
+  metaCampaignName     String?   @map("meta_campaign_name")
+  metaCampaignLinkedAt DateTime? @map("meta_campaign_linked_at") @db.Timestamptz(6)
+  metaCampaignLinkedBy String?   @map("meta_campaign_linked_by")
+
+  accounts WacrmAccounts @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_broadcasts_account_fkey")
+
+  broadcast_recipients WacrmBroadcastRecipients[]
+  recipientEvents      WacrmBroadcastRecipientEvents[]
+
+  @@index([accountId, metaCampaignId], map: "wacrm_broadcasts_account_meta_campaign_idx")
+  @@map("broadcasts")
+}
+
+model WacrmBroadcastRecipientEvents {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  accountId    String   @map("account_id") @db.Uuid
+  broadcastId  String   @map("broadcast_id") @db.Uuid
+  recipientId  String   @map("recipient_id") @db.Uuid
+  eventType    String   @map("event_type")
+  occurredAt   DateTime @map("occurred_at") @db.Timestamptz(6)
+  errorMessage String?  @map("error_message")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  accounts   WacrmAccounts            @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_broadcast_recipient_events_account_fkey")
+  broadcasts WacrmBroadcasts          @relation(fields: [broadcastId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_broadcast_recipient_events_broadcast_fkey")
+  recipients WacrmBroadcastRecipients @relation(fields: [recipientId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_broadcast_recipient_events_recipient_fkey")
+
+  @@index([accountId, broadcastId, occurredAt(sort: Desc)], map: "wacrm_broadcast_recipient_events_timeline_idx")
+  @@index([recipientId, occurredAt], map: "wacrm_broadcast_recipient_events_recipient_idx")
+  @@map("broadcast_recipient_events")
+}
+
+model WacrmContactCustomValues {
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  contactId     String    @map("contact_id") @db.Uuid
+  customFieldId String    @map("custom_field_id") @db.Uuid
+  value         String?
+  createdAt     DateTime? @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  contacts      WacrmContacts     @relation(fields: [contactId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_contact_values_contact_fkey")
+  custom_fields WacrmCustomFields @relation(fields: [customFieldId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_contact_values_field_fkey")
+
+  @@unique([contactId, customFieldId], map: "wacrm_contact_custom_values_contact_field_key")
+  @@map("contact_custom_values")
+}
+
+model WacrmContactNotes {
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  contactId     String    @map("contact_id") @db.Uuid
+  userId        String    @map("user_id")
+  noteText      String    @map("note_text")
+  createdAt     DateTime? @default(now()) @map("created_at") @db.Timestamptz(6)
+  accountId     String    @map("account_id") @db.Uuid
+  automationKey String?   @map("automation_key")
+
+  accounts WacrmAccounts @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_contact_notes_account_fkey")
+  contacts WacrmContacts @relation(fields: [contactId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_contact_notes_contact_fkey")
+
+  @@unique([accountId, automationKey], map: "wacrm_contact_notes_account_automation_key_key")
+  @@map("contact_notes")
+}
+
+model WacrmContactFollowUp {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  accountId      String    @map("account_id") @db.Uuid
+  contactId      String    @map("contact_id") @db.Uuid
+  conversationId String?   @map("conversation_id") @db.Uuid
+  createdBy      String    @map("created_by") @db.Uuid
+  assignedTo     String    @map("assigned_to") @db.Uuid
+  title          String
+  dueAt          DateTime  @map("due_at") @db.Timestamptz(6)
+  status         String    @default("open")
+  completedAt    DateTime? @map("completed_at") @db.Timestamptz(6)
+  automationKey  String?   @map("automation_key")
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
+
+  accounts      WacrmAccounts       @relation(fields: [accountId], references: [id], onDelete: Cascade, map: "wacrm_contact_follow_ups_account_fkey")
+  contacts      WacrmContacts       @relation(fields: [contactId], references: [id], onDelete: Cascade, map: "wacrm_contact_follow_ups_contact_fkey")
+  conversations WacrmConversations? @relation(fields: [conversationId], references: [id], onDelete: SetNull, map: "wacrm_contact_follow_ups_conversation_fkey")
+
+  @@unique([accountId, automationKey], map: "wacrm_contact_follow_ups_account_automation_key_key")
+  @@index([accountId, status, dueAt], map: "wacrm_contact_follow_ups_due_idx")
+  @@index([contactId, dueAt], map: "wacrm_contact_follow_ups_contact_due_idx")
+  @@map("contact_follow_ups")
+}
+
+model WacrmContactTags {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  contactId String    @map("contact_id") @db.Uuid
+  tagId     String    @map("tag_id") @db.Uuid
+  createdAt DateTime? @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  contacts WacrmContacts @relation(fields: [contactId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_contact_tags_contact_fkey")
+  tags     WacrmTags     @relation(fields: [tagId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_contact_tags_tag_fkey")
+
+  @@unique([contactId, tagId], map: "wacrm_contact_tags_contact_tag_key")
+  @@map("contact_tags")
+}
+
+model WacrmContacts {
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId          String    @map("user_id")
+  phone           String
+  name            String?
+  email           String?
+  company         String?
+  avatarUrl       String?   @map("avatar_url")
+  createdAt       DateTime? @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime? @default(now()) @map("updated_at") @db.Timestamptz(6)
+  accountId       String    @map("account_id") @db.Uuid
+  phoneNormalized String?   @map("phone_normalized")
+  waUserId        String?   @map("wa_user_id")
+  waParentUserId  String?   @map("wa_parent_user_id")
+  waUsername      String?   @map("wa_username")
+
+  accounts WacrmAccounts @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_contacts_account_fkey")
+
+  automation_logs               WacrmAutomationLogs[]
+  automation_pending_executions WacrmAutomationPendingExecutions[]
+  broadcast_recipients          WacrmBroadcastRecipients[]
+  contact_custom_values         WacrmContactCustomValues[]
+  contact_notes                 WacrmContactNotes[]
+  contact_follow_ups            WacrmContactFollowUp[]
+  contact_tags                  WacrmContactTags[]
+  conversations                 WacrmConversations[]
+  channel_identities            WacrmContactIdentity[]
+  social_comments               WacrmSocialComment[]
+  instagram_mentions            WacrmInstagramMention[]
+  marketing_consents            WacrmMarketingConsent[]
+  deals                         WacrmDeals[]
+  flow_runs                     WacrmFlowRuns[]
+  notifications                 WacrmNotifications[]
+
+  @@map("contacts")
+}
+
+model WacrmMarketingConsent {
+  id             String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  accountId      String   @map("account_id") @db.Uuid
+  contactId      String   @map("contact_id") @db.Uuid
+  channel        String
+  purpose        String   @default("marketing")
+  status         String
+  source         String
+  evidenceRef    String?  @map("evidence_ref")
+  idempotencyKey String?  @map("idempotency_key")
+  occurredAt     DateTime @map("occurred_at") @db.Timestamptz(6)
+  capturedBy     String?  @map("captured_by")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  accounts WacrmAccounts @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_marketing_consent_account_fkey")
+  contacts WacrmContacts @relation(fields: [contactId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_marketing_consent_contact_fkey")
+
+  @@unique([accountId, channel, idempotencyKey], map: "wacrm_marketing_consent_idempotency_key")
+  @@index([accountId, contactId, channel, purpose, occurredAt(sort: Desc)], map: "wacrm_marketing_consent_latest_idx")
+  @@map("wacrm_marketing_consents")
+}
+
+model WacrmConversations {
+  id                             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId                         String    @map("user_id")
+  contactId                      String    @map("contact_id") @db.Uuid
+  status                         String
+  assignedAgentId                String?   @map("assigned_agent_id")
+  lastMessageText                String?   @map("last_message_text")
+  lastMessageAt                  DateTime? @map("last_message_at") @db.Timestamptz(6)
+  unreadCount                    Int?      @default(0) @map("unread_count")
+  createdAt                      DateTime? @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt                      DateTime? @default(now()) @map("updated_at") @db.Timestamptz(6)
+  accountId                      String    @map("account_id") @db.Uuid
+  aiAutoreplyDisabled            Boolean   @default(false) @map("ai_autoreply_disabled")
+  metaThreadControlStatus        String?   @map("meta_thread_control_status")
+  metaThreadOwnerAppId           String?   @map("meta_thread_owner_app_id")
+  aiReplyCount                   Int       @default(0) @map("ai_reply_count")
+  aiHandoffSummary               String?   @map("ai_handoff_summary")
+  firstInboundAt                 DateTime? @map("first_inbound_at") @db.Timestamptz(6)
+  lastInboundAt                  DateTime? @map("last_inbound_at") @db.Timestamptz(6)
+  lastReplyAt                    DateTime? @map("last_reply_at") @db.Timestamptz(6)
+  closedAt                       DateTime? @map("closed_at") @db.Timestamptz(6)
+  channel                        String    @default("whatsapp")
+  channelConnectionId            String?   @map("channel_connection_id") @db.Uuid
+  isPriority                     Boolean   @default(false) @map("is_priority")
+  assignedTeamId                 String?   @map("assigned_team_id") @db.Uuid
+  metaAdMessagingWindowStartedAt DateTime? @map("meta_ad_messaging_window_started_at") @db.Timestamptz(6)
+  metaAdId                       String?   @map("meta_ad_id")
+
+  accounts          WacrmAccounts           @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_conversations_account_fkey")
+  contacts          WacrmContacts           @relation(fields: [contactId], references: [id], onUpdate: NoAction, map: "wacrm_conversations_contact_fkey")
+  channelConnection WacrmChannelConnection? @relation(fields: [channelConnectionId], references: [id], onDelete: SetNull, map: "wacrm_conversations_channel_connection_fkey")
+  assignedTeam      WacrmConversationTeams? @relation(fields: [assignedTeamId], references: [id], onDelete: SetNull, map: "wacrm_conversations_assigned_team_fkey")
+  socialAdReferrals WacrmSocialAdReferral[]
+
+  ai_usage_log       WacrmAiUsageLog[]
+  deals              WacrmDeals[]
+  flow_runs          WacrmFlowRuns[]
+  message_reactions  WacrmMessageReactions[]
+  messages           WacrmMessages[]
+  notifications      WacrmNotifications[]
+  contact_follow_ups WacrmContactFollowUp[]
+  conversationEvents WacrmConversationEvents[]
+
+  @@index([accountId, channel, status, lastMessageAt(sort: Desc)], map: "wacrm_conversations_account_channel_status_activity_idx")
+  @@index([accountId, assignedTeamId, status, lastMessageAt(sort: Desc)], map: "wacrm_conversations_team_assignment_idx")
+  @@map("conversations")
+}
+
+model WacrmConversationEvents {
+  id                     String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  accountId              String   @map("account_id") @db.Uuid
+  conversationId         String   @map("conversation_id") @db.Uuid
+  eventType              String   @map("event_type")
+  previousStatus         String?  @map("previous_status")
+  status                 String
+  previousAssigneeId     String?  @map("previous_assignee_id")
+  assignedAgentId        String?  @map("assigned_agent_id")
+  previousAssignedTeamId String?  @map("previous_assigned_team_id") @db.Uuid
+  assignedTeamId         String?  @map("assigned_team_id") @db.Uuid
+  actorUserId            String?  @map("actor_user_id")
+  changedAt              DateTime @default(now()) @map("changed_at") @db.Timestamptz(6)
+
+  accounts      WacrmAccounts      @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_conversation_events_account_fkey")
+  conversations WacrmConversations @relation(fields: [conversationId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_conversation_events_conversation_fkey")
+
+  @@index([accountId, eventType, status, changedAt(sort: Desc)], map: "wacrm_conversation_events_analytics_idx")
+  @@index([accountId, assignedAgentId, changedAt(sort: Desc)], map: "wacrm_conversation_events_assignee_idx")
+  @@index([conversationId, changedAt], map: "wacrm_conversation_events_conversation_idx")
+  @@index([accountId, actorUserId, changedAt(sort: Desc)], map: "wacrm_conversation_events_actor_idx")
+  @@map("wacrm_conversation_events")
+}
+
+model WacrmConversationTeams {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  accountId String   @map("account_id") @db.Uuid
+  name      String
+  createdBy String   @map("created_by")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+
+  accounts      WacrmAccounts                  @relation(fields: [accountId], references: [id], onDelete: Cascade, map: "wacrm_conversation_teams_account_fkey")
+  members       WacrmConversationTeamMembers[]
+  conversations WacrmConversations[]
+
+  @@unique([accountId, name], map: "wacrm_conversation_teams_account_name_key")
+  @@index([accountId, name], map: "wacrm_conversation_teams_account_idx")
+  @@map("conversation_teams")
+}
+
+model WacrmConversationTeamMembers {
+  teamId    String   @map("team_id") @db.Uuid
+  userId    String   @map("user_id")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  teams WacrmConversationTeams @relation(fields: [teamId], references: [id], onDelete: Cascade, map: "wacrm_conversation_team_members_team_fkey")
+
+  @@id([teamId, userId], map: "wacrm_conversation_team_members_pkey")
+  @@index([userId], map: "wacrm_conversation_team_members_user_idx")
+  @@map("conversation_team_members")
+}
+
+model WacrmSocialAdReferral {
+  id                  String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  eventKey            String   @unique @map("event_key")
+  accountId           String   @map("account_id") @db.Uuid
+  channelConnectionId String   @map("channel_connection_id") @db.Uuid
+  conversationId      String?  @map("conversation_id") @db.Uuid
+  customerExternalId  String   @map("customer_external_id")
+  adId                String   @map("ad_id")
+  occurredAt          DateTime @map("occurred_at") @db.Timestamptz(6)
+  createdAt           DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  accounts          WacrmAccounts          @relation(fields: [accountId], references: [id], onDelete: Cascade, map: "wacrm_social_ad_referrals_account_fkey")
+  channelConnection WacrmChannelConnection @relation(fields: [channelConnectionId], references: [id], onDelete: Cascade, map: "wacrm_social_ad_referrals_connection_fkey")
+  conversation      WacrmConversations?    @relation(fields: [conversationId], references: [id], onDelete: SetNull, map: "wacrm_social_ad_referrals_conversation_fkey")
+
+  @@index([accountId, channelConnectionId, customerExternalId, occurredAt(sort: Desc)], map: "wacrm_social_ad_referrals_customer_idx")
+  @@index([conversationId, occurredAt(sort: Desc)], map: "wacrm_social_ad_referrals_conversation_idx")
+  @@map("social_ad_referrals")
+}
+
+model WacrmCustomFields {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId       String    @map("user_id")
+  fieldName    String    @map("field_name")
+  fieldType    String    @map("field_type")
+  fieldOptions Json?     @map("field_options")
+  createdAt    DateTime? @default(now()) @map("created_at") @db.Timestamptz(6)
+  accountId    String    @map("account_id") @db.Uuid
+
+  accounts WacrmAccounts @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_custom_fields_account_fkey")
+
+  contact_custom_values WacrmContactCustomValues[]
+
+  @@map("custom_fields")
+}
+
+model WacrmDeals {
+  id                String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId            String    @map("user_id")
+  pipelineId        String    @map("pipeline_id") @db.Uuid
+  stageId           String    @map("stage_id") @db.Uuid
+  contactId         String?   @map("contact_id") @db.Uuid
+  conversationId    String?   @map("conversation_id") @db.Uuid
+  title             String
+  value             Decimal   @default(0) @db.Decimal
+  currency          String?
+  notes             String?
+  expectedCloseDate DateTime? @map("expected_close_date") @db.Date
+  status            String?
+  createdAt         DateTime? @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime? @default(now()) @map("updated_at") @db.Timestamptz(6)
+  assignedTo        String?   @map("assigned_to")
+  accountId         String    @map("account_id") @db.Uuid
+  closedAt          DateTime? @map("closed_at") @db.Timestamptz(6)
+
+  accounts        WacrmAccounts       @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_deals_account_fkey")
+  contacts        WacrmContacts?      @relation(fields: [contactId], references: [id], onUpdate: NoAction, map: "wacrm_deals_contact_fkey")
+  conversations   WacrmConversations? @relation(fields: [conversationId], references: [id], onUpdate: NoAction, map: "wacrm_deals_conversation_fkey")
+  pipelines       WacrmPipelines      @relation(fields: [pipelineId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_deals_pipeline_fkey")
+  pipeline_stages WacrmPipelineStages @relation(fields: [stageId], references: [id], onUpdate: NoAction, map: "wacrm_deals_stage_fkey")
+
+  @@map("deals")
+}
+
+model WacrmFlowNodes {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  flowId    String   @map("flow_id") @db.Uuid
+  nodeKey   String   @map("node_key")
+  nodeType  String   @map("node_type")
+  config    Json
+  positionX Int      @default(0) @map("position_x")
+  positionY Int      @default(0) @map("position_y")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  flows WacrmFlows @relation(fields: [flowId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_flow_nodes_flow_fkey")
+
+  @@map("flow_nodes")
+}
+
+model WacrmFlowRunEvents {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  flowRunId String   @map("flow_run_id") @db.Uuid
+  eventType String   @map("event_type")
+  nodeKey   String?  @map("node_key")
+  payload   Json
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  flow_runs WacrmFlowRuns @relation(fields: [flowRunId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_flow_run_events_run_fkey")
+
+  @@map("flow_run_events")
+}
+
+model WacrmFlowRuns {
+  id                  String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  flowId              String    @map("flow_id") @db.Uuid
+  userId              String    @map("user_id")
+  contactId           String?   @map("contact_id") @db.Uuid
+  conversationId      String?   @map("conversation_id") @db.Uuid
+  status              String
+  currentNodeKey      String?   @map("current_node_key")
+  lastPromptMessageId String?   @map("last_prompt_message_id") @db.Uuid
+  vars                Json
+  repromptCount       Int       @default(0) @map("reprompt_count")
+  startedAt           DateTime  @default(now()) @map("started_at") @db.Timestamptz(6)
+  lastAdvancedAt      DateTime  @default(now()) @map("last_advanced_at") @db.Timestamptz(6)
+  endedAt             DateTime? @map("ended_at") @db.Timestamptz(6)
+  endReason           String?   @map("end_reason")
+  accountId           String    @map("account_id") @db.Uuid
+  transitionSeq       Int       @default(0) @map("transition_seq")
+
+  accounts      WacrmAccounts       @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_flow_runs_account_fkey")
+  contacts      WacrmContacts?      @relation(fields: [contactId], references: [id], onUpdate: NoAction, map: "wacrm_flow_runs_contact_fkey")
+  conversations WacrmConversations? @relation(fields: [conversationId], references: [id], onUpdate: NoAction, map: "wacrm_flow_runs_conversation_fkey")
+  flows         WacrmFlows          @relation(fields: [flowId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_flow_runs_flow_fkey")
+  messages      WacrmMessages?      @relation(fields: [lastPromptMessageId], references: [id], onUpdate: NoAction, map: "wacrm_flow_runs_prompt_message_fkey")
+
+  flow_run_events WacrmFlowRunEvents[]
+
+  @@map("flow_runs")
+}
+
+model WacrmFlows {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId         String    @map("user_id")
+  name           String
+  description    String?
+  status         String
+  triggerType    String    @map("trigger_type")
+  triggerConfig  Json      @map("trigger_config")
+  entryNodeId    String?   @map("entry_node_id")
+  fallbackPolicy Json      @map("fallback_policy")
+  executionCount Int       @default(0) @map("execution_count")
+  lastExecutedAt DateTime? @map("last_executed_at") @db.Timestamptz(6)
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
+  accountId      String    @map("account_id") @db.Uuid
+
+  accounts WacrmAccounts @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_flows_account_fkey")
+
+  flow_nodes WacrmFlowNodes[]
+  flow_runs  WacrmFlowRuns[]
+
+  @@map("flows")
+}
+
+model WacrmMemberPresence {
+  userId     String   @id @map("user_id")
+  accountId  String   @map("account_id") @db.Uuid
+  status     String
+  lastSeenAt DateTime @default(now()) @map("last_seen_at") @db.Timestamptz(6)
+
+  accounts WacrmAccounts @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_member_presence_account_fkey")
+  user     User          @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_member_presence_team_user_fkey")
+
+  @@map("member_presence")
+}
+
+model WacrmMessageReactions {
+  id             String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  messageId      String   @map("message_id") @db.Uuid
+  conversationId String   @map("conversation_id") @db.Uuid
+  actorType      String   @map("actor_type")
+  actorId        String?  @map("actor_id")
+  emoji          String
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  conversations WacrmConversations @relation(fields: [conversationId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_reactions_conversation_fkey")
+  messages      WacrmMessages      @relation(fields: [messageId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_reactions_message_fkey")
+
+  @@unique([messageId, actorType, actorId], map: "wacrm_message_reaction_actor_key")
+  @@map("message_reactions")
+}
+
+model WacrmMessageTemplates {
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId          String    @map("user_id")
+  name            String
+  category        String
+  language        String?
+  headerType      String?   @map("header_type")
+  headerContent   String?   @map("header_content")
+  bodyText        String    @map("body_text")
+  footerText      String?   @map("footer_text")
+  buttons         Json?
+  status          String?
+  createdAt       DateTime? @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime? @default(now()) @map("updated_at") @db.Timestamptz(6)
+  sampleValues    Json?     @map("sample_values")
+  metaTemplateId  String?   @map("meta_template_id")
+  rejectionReason String?   @map("rejection_reason")
+  qualityScore    String?   @map("quality_score")
+  headerHandle    String?   @map("header_handle")
+  headerMediaUrl  String?   @map("header_media_url")
+  submissionError String?   @map("submission_error")
+  lastSubmittedAt DateTime? @map("last_submitted_at") @db.Timestamptz(6)
+  accountId       String    @map("account_id") @db.Uuid
+
+  accounts WacrmAccounts @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_templates_account_fkey")
+
+  @@map("message_templates")
+}
+
+model WacrmMessages {
+  id                 String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  conversationId     String    @map("conversation_id") @db.Uuid
+  senderType         String    @map("sender_type")
+  senderId           String?   @map("sender_id")
+  contentType        String    @map("content_type")
+  contentText        String?   @map("content_text")
+  mediaUrl           String?   @map("media_url")
+  templateName       String?   @map("template_name")
+  messageId          String?   @map("message_id")
+  status             String
+  createdAt          DateTime? @default(now()) @map("created_at") @db.Timestamptz(6)
+  replyToMessageId   String?   @map("reply_to_message_id") @db.Uuid
+  interactiveReplyId String?   @map("interactive_reply_id")
+  aiGenerated        Boolean   @default(false) @map("ai_generated")
+  interactivePayload Json?     @map("interactive_payload")
+  mediaType          String?   @map("media_type")
+  errorCode          Int?      @map("error_code")
+  errorTitle         String?   @map("error_title")
+  errorDetails       String?   @map("error_details")
+  clientMessageId    String?   @map("client_message_id")
+
+  conversations  WacrmConversations @relation(fields: [conversationId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_messages_conversation_fkey")
+  messages       WacrmMessages?     @relation("messagesTomessages", fields: [replyToMessageId], references: [id], onUpdate: NoAction, map: "wacrm_messages_reply_fkey")
+  other_messages WacrmMessages[]    @relation("messagesTomessages")
+
+  flow_runs         WacrmFlowRuns[]
+  message_reactions WacrmMessageReactions[]
+
+  @@unique([conversationId, messageId], map: "wacrm_messages_conversation_message_key")
+  @@unique([conversationId, clientMessageId], map: "wacrm_messages_conversation_client_message_key")
+  @@map("messages")
+}
+
+model WacrmNotifications {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  accountId      String    @map("account_id") @db.Uuid
+  userId         String    @map("user_id")
+  type           String
+  conversationId String?   @map("conversation_id") @db.Uuid
+  contactId      String?   @map("contact_id") @db.Uuid
+  actorUserId    String?   @map("actor_user_id")
+  title          String
+  body           String?
+  readAt         DateTime? @map("read_at") @db.Timestamptz(6)
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  automationKey  String?   @map("automation_key")
+
+  accounts      WacrmAccounts       @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_notifications_account_fkey")
+  contacts      WacrmContacts?      @relation(fields: [contactId], references: [id], onUpdate: NoAction, map: "wacrm_notifications_contact_fkey")
+  conversations WacrmConversations? @relation(fields: [conversationId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_notifications_conversation_fkey")
+
+  @@unique([accountId, automationKey], map: "wacrm_notifications_account_automation_key_key")
+  @@map("notifications")
+}
+
+model WacrmPendingMessageStatuses {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  accountId    String    @map("account_id") @db.Uuid
+  wamid        String
+  status       String
+  errorCode    Int?      @map("error_code")
+  errorTitle   String?   @map("error_title")
+  errorDetails String?   @map("error_details")
+  statusAt     DateTime? @map("status_at") @db.Timestamptz(6)
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  accounts WacrmAccounts @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_pending_status_account_fkey")
+
+  @@unique([accountId, wamid, status], map: "wacrm_pending_status_account_wamid_status_key")
+  @@map("pending_message_statuses")
+}
+
+model WacrmPipelineStages {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  pipelineId String    @map("pipeline_id") @db.Uuid
+  name       String
+  position   Int       @default(0)
+  color      String
+  createdAt  DateTime? @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  pipelines WacrmPipelines @relation(fields: [pipelineId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_pipeline_stages_pipeline_fkey")
+
+  deals WacrmDeals[]
+
+  @@map("pipeline_stages")
+}
+
+model WacrmPipelines {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String    @map("user_id")
+  name      String
+  createdAt DateTime? @default(now()) @map("created_at") @db.Timestamptz(6)
+  accountId String    @map("account_id") @db.Uuid
+
+  accounts WacrmAccounts @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_pipelines_account_fkey")
+
+  deals           WacrmDeals[]
+  pipeline_stages WacrmPipelineStages[]
+
+  @@map("pipelines")
+}
+
+model WacrmQuickReplies {
+  id                 String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  accountId          String   @map("account_id") @db.Uuid
+  userId             String   @map("user_id")
+  title              String
+  kind               String
+  contentText        String?  @map("content_text")
+  interactivePayload Json?    @map("interactive_payload")
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+
+  accounts WacrmAccounts @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_quick_replies_account_fkey")
+
+  @@map("quick_replies")
+}
+
+model WacrmTags {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String    @map("user_id")
+  name      String
+  color     String
+  createdAt DateTime? @default(now()) @map("created_at") @db.Timestamptz(6)
+  accountId String    @map("account_id") @db.Uuid
+
+  accounts WacrmAccounts @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_tags_account_fkey")
+
+  contact_tags WacrmContactTags[]
+
+  @@map("tags")
+}
+
+model WacrmWebhookEndpoints {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  accountId      String    @map("account_id") @db.Uuid
+  createdBy      String?   @map("created_by")
+  url            String
+  secret         String
+  events         String[]  @default([])
+  isActive       Boolean   @default(true) @map("is_active")
+  lastDeliveryAt DateTime? @map("last_delivery_at") @db.Timestamptz(6)
+  failureCount   Int       @default(0) @map("failure_count")
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  accounts WacrmAccounts @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_webhooks_account_fkey")
+
+  @@map("webhook_endpoints")
+}
+
+model WacrmWhatsappConfig {
+  id                    String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId                String    @map("user_id")
+  phoneNumberId         String    @map("phone_number_id")
+  wabaId                String?   @map("waba_id")
+  metaAdAccountId       String?   @map("meta_ad_account_id")
+  accessToken           String    @map("access_token")
+  verifyToken           String?   @map("verify_token")
+  status                String
+  connectedAt           DateTime? @map("connected_at") @db.Timestamptz(6)
+  createdAt             DateTime? @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime? @default(now()) @map("updated_at") @db.Timestamptz(6)
+  registeredAt          DateTime? @map("registered_at") @db.Timestamptz(6)
+  subscribedAppsAt      DateTime? @map("subscribed_apps_at") @db.Timestamptz(6)
+  lastRegistrationError String?   @map("last_registration_error")
+  accountId             String    @map("account_id") @db.Uuid
+  mirrorInboundMedia    Boolean   @default(true) @map("mirror_inbound_media")
+
+  accounts WacrmAccounts @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_whatsapp_config_account_fkey")
+
+  @@unique([accountId], map: "wacrm_whatsapp_config_account_id_key")
+  @@map("whatsapp_config")
+}
+
+model WacrmStorageObjects {
+  bucket      String
+  path        String
+  accountId   String   @map("account_id") @db.Uuid
+  contentType String   @map("content_type")
+  data        Bytes
+  size        Int
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  accounts WacrmAccounts @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wacrm_storage_account_fkey")
+
+  @@id([bucket, path])
+  @@index([accountId, bucket])
+  @@map("wacrm_storage_objects")
+}
+
+model WacrmChannelConnection {
+  id                    String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  accountId             String    @map("account_id") @db.Uuid
+  channel               String
+  platformAccountId     String    @map("platform_account_id")
+  displayName           String?   @map("display_name")
+  encryptedAccessToken  String    @map("encrypted_access_token")
+  encryptedRefreshToken String?   @map("encrypted_refresh_token")
+  tokenExpiresAt        DateTime? @map("token_expires_at") @db.Timestamptz(6)
+  grantedPermissions    String[]  @default([]) @map("granted_permissions")
+  status                String    @default("connected")
+  connectionMetadata    Json      @default("{}") @map("connection_metadata")
+  connectedAt           DateTime  @default(now()) @map("connected_at") @db.Timestamptz(6)
+  lastHealthCheckAt     DateTime? @map("last_health_check_at") @db.Timestamptz(6)
+  lastWebhookAt         DateTime? @map("last_webhook_at") @db.Timestamptz(6)
+  createdAt             DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  accounts              WacrmAccounts               @relation(fields: [accountId], references: [id], onDelete: Cascade, map: "wacrm_channel_connections_account_fkey")
+  webhookEvents         WacrmMetaWebhookEvent[]
+  conversations         WacrmConversations[]
+  contactIdentities     WacrmContactIdentity[]
+  socialComments        WacrmSocialComment[]
+  socialCommentSyncJobs WacrmSocialCommentSyncJob[]
+  socialMentions        WacrmInstagramMention[]
+  socialAdReferrals     WacrmSocialAdReferral[]
+
+  @@unique([accountId, channel, platformAccountId], map: "wacrm_channel_connections_external_account_key")
+  @@index([accountId, channel, status], map: "wacrm_channel_connections_status_idx")
+  @@map("channel_connections")
+}
+
+model WacrmMetaAppConfig {
+  accountId                   String   @id @map("account_id") @db.Uuid
+  appId                       String?  @map("app_id")
+  appSecretEncrypted          String?  @map("app_secret_encrypted")
+  instagramAppId              String?  @map("instagram_app_id")
+  instagramAppSecretEncrypted String?  @map("instagram_app_secret_encrypted")
+  publicAppOrigin             String?  @map("public_app_origin")
+  webhookVerifyTokenHash      String?  @map("webhook_verify_token_hash")
+  webhookVerifyTokenEncrypted String?  @map("webhook_verify_token_encrypted")
+  createdAt                   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt                   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  account WacrmAccounts @relation(fields: [accountId], references: [id], onDelete: Cascade, map: "meta_app_configs_account_fkey")
+
+  @@map("meta_app_configs")
+}
+
+model WacrmMetaWebhookEvent {
+  id                      String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  connectionId            String    @map("connection_id") @db.Uuid
+  eventKey                String    @map("event_key")
+  eventType               String    @map("event_type")
+  encryptedPayload        String    @map("encrypted_payload")
+  status                  String    @default("pending")
+  attempts                Int       @default(0)
+  manualRetryBaseline     Int       @default(0) @map("manual_retry_baseline")
+  manualRetryCount        Int       @default(0) @map("manual_retry_count")
+  lastManualRetryAt       DateTime? @map("last_manual_retry_at") @db.Timestamptz(6)
+  lastManualRetryByUserId String?   @map("last_manual_retry_by_user_id")
+  receivedAt              DateTime  @default(now()) @map("received_at") @db.Timestamptz(6)
+  nextAttemptAt           DateTime  @default(now()) @map("next_attempt_at") @db.Timestamptz(6)
+  processingStartedAt     DateTime? @map("processing_started_at") @db.Timestamptz(6)
+  processedAt             DateTime? @map("processed_at") @db.Timestamptz(6)
+  lastError               String?   @map("last_error")
+  createdAt               DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  connection        WacrmChannelConnection @relation(fields: [connectionId], references: [id], onDelete: Cascade, map: "wacrm_meta_webhook_events_connection_fkey")
+  lastManualRetryBy User?                  @relation("MetaWebhookManualRetryActor", fields: [lastManualRetryByUserId], references: [id], onDelete: SetNull, map: "wacrm_meta_webhook_events_retry_actor_fkey")
+
+  @@unique([connectionId, eventKey], map: "wacrm_meta_webhook_events_dedupe_key")
+  @@index([status, nextAttemptAt, receivedAt], map: "wacrm_meta_webhook_events_queue_idx")
+  @@index([lastManualRetryByUserId], map: "wacrm_meta_webhook_events_retry_actor_idx")
+  @@map("meta_webhook_events")
+}
+
+model WacrmMetaOAuthPending {
+  id               String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  accountId        String   @map("account_id") @db.Uuid
+  userId           String   @map("user_id")
+  channel          String
+  encryptedPayload String   @map("encrypted_payload")
+  expiresAt        DateTime @map("expires_at") @db.Timestamptz(6)
+  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  accounts WacrmAccounts @relation(fields: [accountId], references: [id], onDelete: Cascade, map: "wacrm_meta_oauth_pending_account_fkey")
+  user     User          @relation(fields: [userId], references: [id], onDelete: Cascade, map: "wacrm_meta_oauth_pending_user_fkey")
+
+  @@index([accountId, userId, channel, expiresAt], map: "wacrm_meta_oauth_pending_lookup_idx")
+  @@map("meta_oauth_pending")
+}
+
+model WacrmContactIdentity {
+  id                  String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  accountId           String   @map("account_id") @db.Uuid
+  channelConnectionId String?  @map("channel_connection_id") @db.Uuid
+  contactId           String   @map("contact_id") @db.Uuid
+  channel             String
+  externalId          String   @map("external_id")
+  username            String?
+  displayName         String?  @map("display_name")
+  createdAt           DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  accounts          WacrmAccounts           @relation(fields: [accountId], references: [id], onDelete: Cascade, map: "wacrm_contact_identities_account_fkey")
+  channelConnection WacrmChannelConnection? @relation(fields: [channelConnectionId], references: [id], onDelete: SetNull, map: "wacrm_contact_identities_connection_fkey")
+  contacts          WacrmContacts           @relation(fields: [contactId], references: [id], onDelete: Cascade, map: "wacrm_contact_identities_contact_fkey")
+
+  @@unique([accountId, channel, channelConnectionId, externalId], map: "wacrm_contact_identities_external_key")
+  @@index([contactId, channel], map: "wacrm_contact_identities_contact_channel_idx")
+  @@map("contact_identities")
+}
+
+model WacrmSocialComment {
+  id                      String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  accountId               String    @map("account_id") @db.Uuid
+  channelConnectionId     String?   @map("channel_connection_id") @db.Uuid
+  channel                 String
+  externalCommentId       String    @map("external_comment_id")
+  mediaId                 String    @map("media_id")
+  mediaUrl                String?   @map("media_url")
+  mediaType               String?   @map("media_type")
+  parentCommentId         String?   @map("parent_comment_id") @db.Uuid
+  parentExternalCommentId String?   @map("parent_external_comment_id")
+  contactId               String?   @map("contact_id") @db.Uuid
+  authorExternalId        String?   @map("author_external_id")
+  authorUsername          String?   @map("author_username")
+  authorName              String?   @map("author_name")
+  text                    String
+  status                  String    @default("open")
+  readAt                  DateTime? @default(now()) @map("read_at") @db.Timestamptz(6)
+  assignedAgentId         String?   @map("assigned_agent_id")
+  canReply                Boolean?  @map("can_reply")
+  canPrivateReply         Boolean?  @map("can_private_reply")
+  privateReplySentAt      DateTime? @map("private_reply_sent_at") @db.Timestamptz(6)
+  externalCreatedAt       DateTime? @map("external_created_at") @db.Timestamptz(6)
+  createdAt               DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt               DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  accounts          WacrmAccounts                  @relation(fields: [accountId], references: [id], onDelete: Cascade, map: "wacrm_social_comments_account_fkey")
+  channelConnection WacrmChannelConnection?        @relation(fields: [channelConnectionId], references: [id], onDelete: SetNull, map: "wacrm_social_comments_connection_fkey")
+  contacts          WacrmContacts?                 @relation(fields: [contactId], references: [id], onDelete: SetNull, map: "wacrm_social_comments_contact_fkey")
+  parent            WacrmSocialComment?            @relation("WacrmCommentReplies", fields: [parentCommentId], references: [id], onDelete: Cascade, map: "wacrm_social_comments_parent_fkey")
+  replies           WacrmSocialComment[]           @relation("WacrmCommentReplies")
+  actions           WacrmSocialCommentAction[]
+  assignments       WacrmSocialCommentAssignment[]
+
+  @@unique([accountId, channel, channelConnectionId, externalCommentId], map: "wacrm_social_comments_external_key")
+  @@index([accountId, channel, status, externalCreatedAt], map: "wacrm_social_comments_queue_idx")
+  @@index([contactId, externalCreatedAt], map: "wacrm_social_comments_contact_idx")
+  @@index([accountId, channel, parentExternalCommentId], map: "wacrm_social_comments_parent_external_idx")
+  @@index([accountId, status, assignedAgentId, externalCreatedAt], map: "wacrm_social_comments_assignment_idx")
+  @@index([accountId, channel, readAt, status], map: "wacrm_social_comments_unread_idx")
+  @@map("social_comments")
+}
+
+model WacrmSocialCommentAssignment {
+  id                 String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  accountId          String   @map("account_id") @db.Uuid
+  commentId          String   @map("comment_id") @db.Uuid
+  actorUserId        String?  @map("actor_user_id")
+  previousAssigneeId String?  @map("previous_assignee_id")
+  assignedAgentId    String?  @map("assigned_agent_id")
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  accounts WacrmAccounts      @relation(fields: [accountId], references: [id], onDelete: Cascade, map: "wacrm_social_comment_assignments_account_fkey")
+  comment  WacrmSocialComment @relation(fields: [commentId], references: [id], onDelete: Cascade, map: "wacrm_social_comment_assignments_comment_fkey")
+  actor    User?              @relation(fields: [actorUserId], references: [id], onDelete: SetNull, map: "wacrm_social_comment_assignments_actor_fkey")
+
+  @@index([accountId, commentId, createdAt(sort: Desc)], map: "wacrm_social_comment_assignments_history_idx")
+  @@map("social_comment_assignments")
+}
+
+model WacrmSocialCommentAction {
+  id             String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  accountId      String   @map("account_id") @db.Uuid
+  actorUserId    String?  @map("actor_user_id")
+  commentId      String   @map("comment_id") @db.Uuid
+  clientActionId String   @map("client_action_id")
+  action         String
+  text           String?
+  status         String   @default("pending")
+  externalId     String?  @map("external_id")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  accounts WacrmAccounts      @relation(fields: [accountId], references: [id], onDelete: Cascade, map: "wacrm_social_comment_actions_account_fkey")
+  actor    User?              @relation(fields: [actorUserId], references: [id], onDelete: SetNull, map: "wacrm_social_comment_actions_actor_fkey")
+  comment  WacrmSocialComment @relation(fields: [commentId], references: [id], onDelete: Cascade, map: "wacrm_social_comment_actions_comment_fkey")
+
+  @@unique([commentId, clientActionId], map: "wacrm_social_comment_actions_idempotency_key")
+  @@index([accountId, status, createdAt], map: "wacrm_social_comment_actions_queue_idx")
+  @@map("social_comment_actions")
+}
+
+model WacrmSocialCommentSyncJob {
+  id                  String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  accountId           String    @map("account_id") @db.Uuid
+  connectionId        String    @unique @map("connection_id") @db.Uuid
+  status              String    @default("pending")
+  cursorState         Json      @default("{}") @map("cursor_state")
+  postsChecked        Int       @default(0) @map("posts_checked")
+  commentsImported    Int       @default(0) @map("comments_imported")
+  attempts            Int       @default(0)
+  nextAttemptAt       DateTime  @default(now()) @map("next_attempt_at") @db.Timestamptz(6)
+  processingStartedAt DateTime? @map("processing_started_at") @db.Timestamptz(6)
+  lastError           String?   @map("last_error")
+  startedAt           DateTime  @default(now()) @map("started_at") @db.Timestamptz(6)
+  completedAt         DateTime? @map("completed_at") @db.Timestamptz(6)
+  updatedAt           DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  accounts   WacrmAccounts          @relation(fields: [accountId], references: [id], onDelete: Cascade, map: "wacrm_social_comment_sync_jobs_account_fkey")
+  connection WacrmChannelConnection @relation(fields: [connectionId], references: [id], onDelete: Cascade, map: "wacrm_social_comment_sync_jobs_connection_fkey")
+
+  @@index([status, nextAttemptAt], map: "wacrm_social_comment_sync_jobs_queue_idx")
+  @@map("social_comment_sync_jobs")
+}
+
+model WacrmInstagramMention {
+  id                String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  accountId         String    @map("account_id") @db.Uuid
+  connectionId      String    @map("connection_id") @db.Uuid
+  mentionKey        String    @map("mention_key")
+  type              String
+  externalId        String    @map("external_id")
+  mediaId           String    @map("media_id")
+  text              String
+  authorExternalId  String?   @map("author_external_id")
+  authorUsername    String?   @map("author_username")
+  contactId         String?   @map("contact_id") @db.Uuid
+  externalCreatedAt DateTime? @map("external_created_at") @db.Timestamptz(6)
+  replyStatus       String    @default("open") @map("reply_status")
+  replyText         String?   @map("reply_text")
+  replyExternalId   String?   @map("reply_external_id")
+  repliedAt         DateTime? @map("replied_at") @db.Timestamptz(6)
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  accounts   WacrmAccounts          @relation(fields: [accountId], references: [id], onDelete: Cascade, map: "wacrm_instagram_mentions_account_fkey")
+  connection WacrmChannelConnection @relation(fields: [connectionId], references: [id], onDelete: Cascade, map: "wacrm_instagram_mentions_connection_fkey")
+  contacts   WacrmContacts?         @relation(fields: [contactId], references: [id], onDelete: SetNull, map: "wacrm_instagram_mentions_contact_fkey")
+
+  @@unique([accountId, connectionId, mentionKey], map: "wacrm_instagram_mentions_idempotency_key")
+  @@index([accountId, replyStatus, externalCreatedAt], map: "wacrm_instagram_mentions_queue_idx")
+  @@index([contactId, externalCreatedAt], map: "wacrm_instagram_mentions_contact_idx")
+  @@map("instagram_mentions")
 }

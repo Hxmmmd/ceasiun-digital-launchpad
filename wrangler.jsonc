@@ -1,0 +1,21 @@
+{
+    "$schema": "./node_modules/wrangler/config-schema.json",
+    "name": "ceasiun-digital-launchpad",
+    "main": ".open-next/worker.js",
+    "upload_source_maps": true,
+    "compatibility_date": "2026-11-25",
+    "compatibility_flags": ["nodejs_compat"],
+    "vars": {
+        "PDF_BROWSER_PROVIDER": "cloudflare",
+    },
+    "browser": {
+        "binding": "BROWSER",
+    },
+    "assets": {
+        "directory": ".open-next/assets",
+        "binding": "ASSETS",
+    },
+    "observability": {
+        "enabled": true,
+    },
+}

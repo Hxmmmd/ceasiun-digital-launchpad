@@ -7,7 +7,7 @@ import { ServiceExplorer } from "@/components/page-components/ServiceExplorer";
 const servicesPageContent = {
   eyebrow: "Services",
   title: "Capability without fragmentation.",
-  copy: "Nine specialist practices, connected around the outcomes your business needs.",
+  copy: "Ten specialist practices, connected around the outcomes your business needs.",
 };
 
 export default function ServicesPage() {

@@ -14,7 +14,7 @@ function collectPageErrors(page: Page) {
 test.describe("quotation workspace", () => {
   test("service fields follow the selected type and the quotation exports to PDF", async ({ page }) => {
     const errors = collectPageErrors(page);
-    await page.goto("/team/quotation");
+    await page.goto("/dashboard/quotation");
 
     await expect(page.locator(".quote-workspace")).toBeVisible();
     await expect(page.getByText("LIVE PREVIEW:")).toBeVisible();
@@ -43,7 +43,7 @@ test.describe("quotation workspace", () => {
   });
 
   test("New Quotation and Reset Form are available in the action menu", async ({ page }) => {
-    await page.goto("/team/quotation");
+    await page.goto("/dashboard/quotation");
     await expect(page.locator(".quote-number")).toHaveText(/^#CQT-\d+-AM-\d{2}$/);
     await page.getByLabel("Full name").fill("Sir Shehzad");
     await expect(page.locator(".quote-number")).toHaveText(/^#CQT-\d+-SS-\d{2}$/);

@@ -1,0 +1,210 @@
+/* ─── Start Project: Gateway ───────────────────────────────────────── */
+.sp-gateway {
+  display: grid;
+  gap: 1.5rem;
+  padding: 2rem 0;
+}
+
+.sp-gateway-title {
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  font-family: var(--font-display, "Space Grotesk", sans-serif);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+  margin: 0;
+}
+
+.sp-gateway-desc {
+  font-size: 1rem;
+  color: var(--muted-foreground, #8a8fa8);
+  max-width: 540px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.sp-gateway-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.sp-gateway-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 2rem 1.75rem 1.5rem;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  background: rgba(255,255,255,0.025);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.22s, background 0.22s, transform 0.18s;
+  color: var(--foreground);
+}
+
+.sp-gateway-card:hover {
+  border-color: var(--primary, oklch(0.81 0.11 166));
+  background: rgba(255,255,255,0.045);
+  transform: translateY(-2px);
+}
+
+.sp-gateway-card--wa:hover {
+  border-color: #25d366;
+}
+
+.sp-gateway-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary, oklch(0.81 0.11 166));
+  flex-shrink: 0;
+}
+
+.sp-gateway-card--wa .sp-gateway-card-icon {
+  color: #25d366;
+}
+
+.sp-gateway-card strong {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--foreground);
+}
+
+.sp-gateway-card p {
+  font-size: 0.875rem;
+  color: var(--muted-foreground, #8a8fa8);
+  line-height: 1.6;
+  margin: 0;
+  flex: 1;
+}
+
+.sp-gateway-card-cta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--primary, oklch(0.81 0.11 166));
+  margin-top: 0.25rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.sp-gateway-card--wa .sp-gateway-card-cta {
+  color: #25d366;
+}
+
+/* ─── Sub-service tooltip ──────────────────────────────────────────── */
+.subservice-chip-grid button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chip-label {
+  flex: 1;
+}
+
+.subservice-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  color: var(--muted-foreground, #8a8fa8);
+  cursor: pointer;
+  position: relative;
+  transition: background 0.15s, color 0.15s;
+  z-index: 2;
+}
+
+.subservice-info:hover {
+  background: rgba(255,255,255,0.14);
+  color: var(--foreground);
+}
+
+.subservice-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 240px;
+  background: #1a1d24;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--foreground);
+  pointer-events: none;
+  z-index: 100;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  white-space: normal;
+  text-align: left;
+}
+
+.subservice-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: rgba(255,255,255,0.12);
+}
+
+/* ─── Not Sure Yet chip ────────────────────────────────────────────── */
+.quote-not-sure-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 0.6rem;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px dashed rgba(255,255,255,0.18);
+  background: transparent;
+  color: var(--muted-foreground, #8a8fa8);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.18s, color 0.18s, background 0.18s;
+}
+
+.quote-not-sure-chip:hover {
+  border-color: rgba(255,255,255,0.3);
+  color: var(--foreground);
+}
+
+.quote-not-sure-chip.selected {
+  border-color: var(--primary, oklch(0.81 0.11 166));
+  color: var(--primary, oklch(0.81 0.11 166));
+  background: rgba(129,210,170,0.06);
+}
+
+/* ─── Disabled chips when Not Sure selected ────────────────────────── */
+.quote-chip-grid button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ─── Chip: not-sure variant (I'm not sure what I need) ────────────── */
+button.chip-not-sure {
+  border-style: dashed;
+  opacity: 0.75;
+}
+
+button.chip-not-sure.selected {
+  opacity: 1;
+}

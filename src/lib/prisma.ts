@@ -1,10 +1,13 @@
 import "dotenv/config";
-import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaNeon } from "@prisma/adapter-neon";
 import { PrismaClient } from "../../generated/prisma/client";
 
-const connectionString = `${process.env.DATABASE_URL}`;
+// Use Neon's serverless driver for app traffic, including Cloudflare Workers.
+// Prisma's CLI config keeps using the direct DATABASE_URL for schema operations.
+const connectionString =
+    process.env.DATABASE_URL_POOLED || process.env.DATABASE_URL || "";
 
-const adapter = new PrismaPg({ connectionString });
+const adapter = new PrismaNeon({ connectionString });
 const prisma = new PrismaClient({ adapter });
 
 export { prisma };

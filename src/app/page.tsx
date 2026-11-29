@@ -4,6 +4,8 @@ import Link from "next/link";
 import { ArrowUpRight, Check, ChevronDown, Minus, Plus } from "lucide-react";
 import { Layout, SectionHead } from "@/components/site";
 import { useEffect, useState } from "react";
+import { TestimonialGlobe } from "@/components/ui/testimonial-globe";
+import { CEASIUN_GLOBE_REVIEWS } from "@/data/globe-testimonials";
 import { TestimonialCarousel } from "@/components/testimonial-carousel";
 import { testimonials } from "@/data/testimonials";
 import { ServiceList } from "@/components/page-components/ServiceList";
@@ -171,7 +173,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="work" className="new-section work-section">
+        {/* <section id="work" className="new-section work-section">
           <div className="shell work-placeholder">
             <div>
               <p className="eyebrow">Selected work</p>
@@ -179,7 +181,7 @@ export default function HomePage() {
             </div>
             <p>Client stories and project results will appear here as approved case studies are ready to share. We would rather show an honest blank space than make a claim without context.</p>
           </div>
-        </section>
+        </section> */}
 
         {/* <section id="testimonials" className="new-section testimonials-section">
           <div className="shell">
@@ -224,16 +226,25 @@ export default function HomePage() {
           </div>
         </section> */}
 
-        {/* <section id="testimonials" className="section shell new-section testimonials-section"> */}
-          {testimonials.length > 0 ? (
-            <TestimonialCarousel testimonials={testimonials} />
-          ) : (
-            <div className="empty-proof">
-              <h3>Verified client stories are being prepared.</h3>
-              <p>We would rather show no claim than an unverified one.</p>
-            </div>
-          )}
-        {/* </section> */}
+        <section id="testimonials" className="new-section w-full overflow-hidden py-12">
+          <TestimonialGlobe
+            items={CEASIUN_GLOBE_REVIEWS}
+            eyebrow="Our clients' testimonials"
+            heading="What our clients say?"
+            caption="Verified client reviews from growing businesses, SaaS brands, and technology groups worldwide."
+            autoplay
+            interval={3500}
+            action={
+              <Link
+                href="/start-project"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#00e5bf] px-4 text-xs font-semibold uppercase tracking-wider text-[#0a0e14] transition-all hover:bg-[#00e5bf]/90 hover:shadow-[0_0_16px_rgba(0,229,191,0.4)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00e5bf]"
+              >
+                Start a project
+                <ArrowUpRight size={14} />
+              </Link>
+            }
+          />
+        </section>
 
         <section>
           <FAQComponent />

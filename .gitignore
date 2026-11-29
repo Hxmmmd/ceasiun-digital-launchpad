@@ -1,7 +1,17 @@
 # Logs
 .next
-.freebuff
+.open-next
+graphify-out
+.codex
+.cache
+.github
+scripts
+prisma
+docs
 rough
+public
+.env
+.freebuff
 logs
 *.log
 npm-debug.log*
@@ -37,3 +47,8 @@ dist-ssr
 /generated/prisma
 
 /generated/prisma
+
+# Local-only demo business data
+.data/
+
+.neon

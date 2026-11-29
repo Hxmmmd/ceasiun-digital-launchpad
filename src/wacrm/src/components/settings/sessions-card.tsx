@@ -1,0 +1,111 @@
+'use client';
+
+import { useState } from 'react';
+import { toast } from 'sonner';
+import { Loader2, LogOut } from 'lucide-react';
+
+import { authClient } from '@/lib/auth-client';
+import { Button } from '@wacrm/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from '@wacrm/components/ui/card';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@wacrm/components/ui/dialog';
+import { getEnglish } from '@wacrm/lib/i18n/translate';
+
+export function SessionsCard() {
+  const t = getEnglish('Settings.profile');
+  const [open, setOpen] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
+
+  const onConfirm = async () => {
+    setSigningOut(true);
+    try {
+      const bridgeResponse = await fetch('/api/team/wacrm/session', {
+        method: 'DELETE',
+        cache: 'no-store',
+      });
+      if (!bridgeResponse.ok) throw new Error(t('signOutFailed', { message: 'Customer Operations session could not be cleared.' }));
+
+      const { error } = await authClient.revokeSessions();
+      if (error) {
+        toast.error(t('signOutFailed', { message: error.message }));
+        return;
+      }
+      localStorage.removeItem('ceasiun_active_user');
+      window.location.href = '/auth';
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : t('unknownError');
+      toast.error(msg);
+    } finally {
+      setSigningOut(false);
+    }
+  };
+
+  return (
+    <>
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-foreground">
+            <LogOut className="size-4 text-primary" />
+            {t('sessionsTitle')}
+          </CardTitle>
+          <CardDescription className="text-muted-foreground">
+            {t('sessionsDesc')}
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => setOpen(true)}
+          >
+            <LogOut className="size-4" />
+            {t('signOutAll')}
+          </Button>
+        </CardContent>
+      </Card>
+
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{t('signOutConfirmTitle')}</DialogTitle>
+            <DialogDescription>
+              {t('signOutConfirmDesc')}
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={() => setOpen(false)}
+              disabled={signingOut}
+            >
+              {t('cancel')}
+            </Button>
+            <Button type="button" onClick={onConfirm} disabled={signingOut}>
+              {signingOut ? (
+                <>
+                  <Loader2 className="size-4 animate-spin" />
+                  {t('signingOut')}
+                </>
+              ) : (
+                t('signOutEverywhere')
+              )}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}

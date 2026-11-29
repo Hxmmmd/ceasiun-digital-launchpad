@@ -1,6 +1,6 @@
 import type { Browser, Page } from "puppeteer-core";
 
-import { getBrowser } from "./browser";
+import { closeBrowser, getBrowser, usesCloudflareBrowser } from "./browser";
 
 /**
  * A single reused Chromium page, serialised behind a lock.
@@ -68,8 +68,22 @@ async function acquirePage(): Promise<Page> {
  * A page that throws is discarded rather than reused, since it may be left
  * with a half-loaded document.
  */
-export async function withPdfPage<T>(fn: (page: Page) => Promise<T>): Promise<T> {
+export async function withPdfPage<T>(
+    fn: (page: Page) => Promise<T>,
+): Promise<T> {
     const run = lock.then(async () => {
+        if (usesCloudflareBrowser()) {
+            let page: Page | null = null;
+            try {
+                page = await createPage(await getBrowser());
+                return await fn(page);
+            } finally {
+                pagePromise = null;
+                await page?.close().catch(() => undefined);
+                await closeBrowser();
+            }
+        }
+
         const page = await acquirePage();
         try {
             return await fn(page);
