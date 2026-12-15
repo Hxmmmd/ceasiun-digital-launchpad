@@ -19,6 +19,7 @@ import {
     Lock,
     LogIn,
     Mail,
+    MapPin,
     Menu,
     MessageCircle,
     Music2,
@@ -41,7 +42,7 @@ import {
     Zap,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import {
     ctaContent,
@@ -68,7 +69,16 @@ export function Header() {
     const [mobileSection, setMobileSection] = useState<
         "services" | "company" | null
     >(null);
+    const [svcOpen, setSvcOpen] = useState(false);
+    const svcCloseTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+    const [cmpOpen, setCmpOpen] = useState(false);
+    const cmpCloseTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
     const settings = siteSettings;
+
+    const openSvc = () => { clearTimeout(svcCloseTimer.current); setSvcOpen(true); };
+    const closeSvc = () => { svcCloseTimer.current = setTimeout(() => setSvcOpen(false), 90); };
+    const openCmp = () => { clearTimeout(cmpCloseTimer.current); setCmpOpen(true); };
+    const closeCmp = () => { cmpCloseTimer.current = setTimeout(() => setCmpOpen(false), 90); };
 
     useEffect(() => {
         if (typeof window === "undefined") return;
@@ -126,7 +136,23 @@ export function Header() {
     const closeMenu = () => {
         setOpen(false);
         setMobileSection(null);
+        setSvcOpen(false);
+        setCmpOpen(false);
     };
+
+    useEffect(() => {
+        if (!svcOpen) return;
+        const handler = (e: KeyboardEvent) => { if (e.key === "Escape") setSvcOpen(false); };
+        document.addEventListener("keydown", handler);
+        return () => document.removeEventListener("keydown", handler);
+    }, [svcOpen]);
+
+    useEffect(() => {
+        if (!cmpOpen) return;
+        const handler = (e: KeyboardEvent) => { if (e.key === "Escape") setCmpOpen(false); };
+        document.addEventListener("keydown", handler);
+        return () => document.removeEventListener("keydown", handler);
+    }, [cmpOpen]);
 
     useEffect(() => {
         document.body.style.overflow = open ? "hidden" : "";
@@ -155,11 +181,30 @@ export function Header() {
 
                 <nav className="desktop-nav" aria-label="Main navigation">
                     {/* Services — mega-menu */}
-                    <div className="nav-item nav-has-mega">
-                        <button className="nav-trigger" aria-haspopup="true">
-                            Services <ChevronDown size={13} />
-                        </button>
-                        <div className="mega-menu" role="menu">
+                    <div
+                        className="nav-item nav-has-mega"
+                        onMouseEnter={openSvc}
+                        onMouseLeave={closeSvc}
+                    >
+                        <div className="nav-svc-trigger-group">
+                            <Link
+                                href="/services"
+                                className="nav-trigger nav-svc-link"
+                                onClick={() => setSvcOpen(false)}
+                            >
+                                Services
+                            </Link>
+                            <button
+                                className="nav-svc-chevron"
+                                aria-label="Toggle services menu"
+                                aria-haspopup="menu"
+                                aria-expanded={svcOpen}
+                                onClick={() => setSvcOpen((v) => !v)}
+                            >
+                                <ChevronDown size={13} aria-hidden="true" />
+                            </button>
+                        </div>
+                        <div className={`mega-menu${svcOpen ? " mega-menu--open" : ""}`} role="menu">
                             {servicesNav.map((section, si) => {
                                 const SectionIcon =
                                     [Code2, TrendingUp, Bot, Settings2][si] ??
@@ -297,11 +342,30 @@ export function Header() {
                     </Link>
 
                     {/* Company — mega panel */}
-                    <div className="nav-item nav-has-mega company-nav-item">
-                        <button className="nav-trigger" aria-haspopup="true">
-                            Company <ChevronDown size={13} />
-                        </button>
-                        <div className="company-mega-panel" role="menu">
+                    <div
+                        className="nav-item nav-has-mega company-nav-item"
+                        onMouseEnter={openCmp}
+                        onMouseLeave={closeCmp}
+                    >
+                        <div className="nav-svc-trigger-group">
+                            <Link
+                                href="/company"
+                                className="nav-trigger nav-svc-link"
+                                onClick={() => setCmpOpen(false)}
+                            >
+                                Company
+                            </Link>
+                            <button
+                                className="nav-svc-chevron"
+                                aria-label="Toggle company menu"
+                                aria-haspopup="menu"
+                                aria-expanded={cmpOpen}
+                                onClick={() => setCmpOpen((v) => !v)}
+                            >
+                                <ChevronDown size={13} aria-hidden="true" />
+                            </button>
+                        </div>
+                        <div className={`company-mega-panel${cmpOpen ? " company-mega-panel--open" : ""}`} role="navigation" aria-label="Company navigation">
                             <div className="company-mega-links">
                                 {companyNav.map((item, ci) => {
                                     const CompanyIcon =
@@ -313,7 +377,6 @@ export function Header() {
                                             key={item.href}
                                             href={item.href}
                                             className="company-mega-link"
-                                            role="menuitem"
                                         >
                                             <span
                                                 className="company-mega-link-icon"
@@ -426,26 +489,20 @@ export function Header() {
                             <span>Home</span>
                         </Link>
 
-                        <button
-                            className="mobile-nav-accordion-btn"
-                            aria-expanded={mobileSection === "services"}
-                            onClick={() => toggleSection("services")}
-                        >
-                            <span
-                                style={{
-                                    display: "flex",
-                                    alignItems: "center",
-                                    gap: "1rem",
-                                }}
-                            >
-                                <Briefcase
-                                    className="mobile-nav-icon"
-                                    style={{ width: 18, height: 18 }}
-                                />
+                        <div className="mobile-svc-row">
+                            <Link href="/services" className="mobile-svc-link" onClick={closeMenu}>
+                                <Briefcase className="mobile-nav-icon" style={{ width: 18, height: 18 }} />
                                 Services
-                            </span>
-                            <ChevronDown size={16} />
-                        </button>
+                            </Link>
+                            <button
+                                className="mobile-svc-toggle"
+                                aria-expanded={mobileSection === "services"}
+                                aria-label="Toggle services submenu"
+                                onClick={() => toggleSection("services")}
+                            >
+                                <ChevronDown size={16} />
+                            </button>
+                        </div>
                         {mobileSection === "services" && (
                             <div className="mobile-nav-submenu">
                                 {servicesNav
@@ -472,26 +529,20 @@ export function Header() {
                             <span>Products</span>
                         </Link>
 
-                        <button
-                            className="mobile-nav-accordion-btn"
-                            aria-expanded={mobileSection === "company"}
-                            onClick={() => toggleSection("company")}
-                        >
-                            <span
-                                style={{
-                                    display: "flex",
-                                    alignItems: "center",
-                                    gap: "1rem",
-                                }}
-                            >
-                                <Users
-                                    className="mobile-nav-icon"
-                                    style={{ width: 18, height: 18 }}
-                                />
+                        <div className="mobile-svc-row">
+                            <Link href="/company" className="mobile-svc-link" onClick={closeMenu}>
+                                <Users className="mobile-nav-icon" style={{ width: 18, height: 18 }} />
                                 Company
-                            </span>
-                            <ChevronDown size={16} />
-                        </button>
+                            </Link>
+                            <button
+                                className="mobile-svc-toggle"
+                                aria-expanded={mobileSection === "company"}
+                                aria-label="Toggle company submenu"
+                                onClick={() => toggleSection("company")}
+                            >
+                                <ChevronDown size={16} />
+                            </button>
+                        </div>
                         {mobileSection === "company" && (
                             <div className="mobile-nav-submenu">
                                 {companyNav.map((item) => (
@@ -554,18 +605,42 @@ export function Footer() {
             <div className="shell footer-grid">
                 {/* Brand */}
                 <div>
-                    <Link
-                        href="/"
-                        className="wordmark footer-wordmark"
-                        aria-label={`${settings.siteName} Home`}
-                    >
-                        <img src="/ceasiun-logo.svg" alt="" />
-                    </Link>
-                    <h2 className="footer-brand-heading">
-                        {settings.siteName}
-                    </h2>
+                    <div className="footer-brand-lockup">
+                        <Link
+                            href="/"
+                            className="wordmark footer-wordmark"
+                            aria-label={`${settings.siteName} Home`}
+                        >
+                            <img src="/ceasiun-logo.svg" alt="" />
+                        </Link>
+                        <h2 className="footer-brand-heading">
+                            {settings.siteName}
+                        </h2>
+                    </div>
                     <p>{settings.footerBlurb}</p>
-                    <p className="footer-tagline">{settings.footerTagline}</p>
+                    <div className="footer-location">
+                        <div className="footer-map-frame">
+                            <iframe
+                                title="Map to Ceasiun's Karachi office"
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3620.400283959781!2d67.00501277445741!3d24.850174777936!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33ff9dd4d6471%3A0xd1c0173002762743!2sCeasiun!5e0!3m2!1sen!2s!4v1790140401067!5m2!1sen!2s"
+                                loading="lazy"
+                                referrerPolicy="no-referrer-when-downgrade"
+                            />
+                        </div>
+                        <a
+                            className="footer-address"
+                            href="https://www.google.com/maps/search/?api=1&query=Ceasiun%2C+Uni+Plaza%2C+I.+I.+Chundrigar+Road%2C+Karachi"
+                            target="_blank"
+                            rel="noreferrer"
+                        >
+                            <MapPin size={16} aria-hidden="true" />
+                            <span>
+                                <strong>Karachi Office</strong>
+                                <span>Suite #1020, 10th Floor, Uni Plaza<br />I. I. Chundrigar Road, Karachi</span>
+                            </span>
+                            <ArrowUpRight size={14} aria-hidden="true" />
+                        </a>
+                    </div>
                 </div>
 
                 {/* Services */}
@@ -664,6 +739,19 @@ export function Footer() {
                             aria-label="TikTok"
                         >
                             <Music2 size={16} />
+                        </a>
+                    </div>
+                    <div className="footer-verification-badge">
+                        <a
+                            href="https://techbehemoths.com/company/ceasiun"
+                            target="_blank"
+                            rel="noopener"
+                            data-techbehemoths-verification
+                        >
+                            <img
+                                src="https://cdn.techbehemoths.com/public/static/validation/tb-verified-logo.svg"
+                                alt="TechBehemoths Verification"
+                            />
                         </a>
                     </div>
                 </div>

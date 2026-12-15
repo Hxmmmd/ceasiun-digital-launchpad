@@ -32,6 +32,7 @@ import {
     ChevronRight,
     CreditCard,
     ContactRound,
+    Check,
     Download,
     Activity,
     Archive,
@@ -43,6 +44,7 @@ import {
     Hash,
     Inbox,
     LayoutDashboard,
+    LoaderCircle,
     LogOut,
     Megaphone,
     Menu,
@@ -52,7 +54,6 @@ import {
     PanelLeftClose,
     PanelLeftOpen,
     Search,
-    Settings,
     Settings2,
     Table2,
     Users,
@@ -78,7 +79,15 @@ import {
 } from "@/components/ui/app-dashboard-shell-utils/app-block-kit";
 import { cn } from "@/utils/utils";
 import { authClient } from "@/lib/auth-client";
-import { demoAuthConfig } from "@/lib/demo-auth-config";
+import { Button } from "@/components/ui/button";
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+} from "@/components/ui/dialog";
 
 /* ----------------------------------------------------------------------------------------------------------
  * Types
@@ -148,7 +157,6 @@ export interface AppDashboardShellProps {
     nav?: DashboardNavGroup[];
     /** Shows the protected User Management destination to its authorized actor. */
     showUserManagement?: boolean;
-    showDemoTools?: boolean;
     /** Id of the active nav item. Uncontrolled if `onNavigate` is not handled. */
     defaultActive?: string;
     onNavigate?: (id: string) => void;
@@ -180,7 +188,6 @@ export const DASHBOARD_NAV: DashboardNavGroup[] = [
                 label: "User Management",
                 icon: UserRoundCog,
             },
-            { id: "demo-tools", label: "Demo Workspace", icon: Settings },
             { id: "calendar", label: "Calendar", icon: Calendar },
             { id: "bookings", label: "Bookings", icon: CalendarDays },
             {
@@ -601,7 +608,6 @@ export function AppDashboardShell({
     user = { name: "Hammad Hanif", email: "Hammad@ceasiun.app" },
     nav = DASHBOARD_NAV,
     showUserManagement = false,
-    showDemoTools = false,
     defaultActive = "overview",
     onNavigate,
     orders = DASHBOARD_ORDERS,
@@ -619,9 +625,6 @@ export function AppDashboardShell({
     const pathname = usePathname();
     const isDashboardHomeRoute =
         pathname === "/dashboard" || pathname === "/dashboard/";
-    const isDemoAdminRoute = Boolean(
-        pathname?.startsWith("/dashboard/admin-demo"),
-    );
     const isCalendarRoute = Boolean(pathname?.includes("/dashboard/calendar"));
     const isBookingsRoute = Boolean(
         pathname?.startsWith("/dashboard/bookings"),
@@ -642,13 +645,19 @@ export function AppDashboardShell({
               ? "wa-pipeline"
               : pathname?.startsWith("/dashboard/customer-operations/broadcast")
                 ? "wa-broadcast"
-                : pathname?.startsWith("/dashboard/customer-operations/automation")
+                : pathname?.startsWith(
+                        "/dashboard/customer-operations/automation",
+                    )
                   ? "wa-automation"
                   : pathname?.startsWith("/dashboard/customer-operations/flow")
                     ? "wa-flow"
-                    : pathname?.startsWith("/dashboard/customer-operations/agent")
+                    : pathname?.startsWith(
+                            "/dashboard/customer-operations/agent",
+                        )
                       ? "wa-agent"
-                      : pathname?.startsWith("/dashboard/customer-operations/settings")
+                      : pathname?.startsWith(
+                              "/dashboard/customer-operations/settings",
+                          )
                         ? "wa-settings"
                         : "";
     const isUserManagementRoute = Boolean(
@@ -682,9 +691,7 @@ export function AppDashboardShell({
     const visibleNav = nav.map((group) => ({
         ...group,
         items: group.items.filter(
-            (item) =>
-                (item.id !== "user-management" || showUserManagement) &&
-                (item.id !== "demo-tools" || showDemoTools),
+            (item) => item.id !== "user-management" || showUserManagement,
         ),
     }));
 
@@ -695,27 +702,31 @@ export function AppDashboardShell({
 
     const [collapsed, setCollapsed] = useState(defaultCollapsed);
     const [drawerOpen, setDrawerOpen] = useState(false);
+    const [signOutOpen, setSignOutOpen] = useState(false);
+    const [signOutStatus, setSignOutStatus] = useState<
+        "confirm" | "signing-out" | "signed-out" | "error"
+    >("confirm");
+    const [signOutError, setSignOutError] = useState("");
+    const signOutInFlight = useRef(false);
     const [active, setActive] = useState(
         isDashboardHomeRoute
             ? "overview"
-            : pathname?.startsWith("/dashboard/admin-demo")
-              ? "demo-tools"
-              : pathname?.includes("/dashboard/user-management")
-                ? "user-management"
-                : isInquiriesRoute
-                  ? "inquiries"
-                  : isLeadsRoute
-                    ? "leads"
-                    : isClientsRoute
-                      ? "clients"
-                      : isProjectsRoute
-                        ? projectNavId
-                        : isCalendarRoute
-                          ? "calendar"
-                          : isChatRoute
-                            ? "chat"
-                            : isCustomerOperationsRoute
-                              ? customerOperationId
+            : pathname?.includes("/dashboard/user-management")
+              ? "user-management"
+              : isInquiriesRoute
+                ? "inquiries"
+                : isLeadsRoute
+                  ? "leads"
+                  : isClientsRoute
+                    ? "clients"
+                    : isProjectsRoute
+                      ? projectNavId
+                      : isCalendarRoute
+                        ? "calendar"
+                        : isChatRoute
+                          ? "chat"
+                          : isCustomerOperationsRoute
+                            ? customerOperationId
                             : isPaymentVouchersRoute
                               ? "payment-vouchers"
                               : isReceiptsRoute
@@ -738,8 +749,6 @@ export function AppDashboardShell({
     useEffect(() => {
         if (pathname?.includes("/dashboard/user-management")) {
             setActive("user-management");
-        } else if (pathname?.startsWith("/dashboard/admin-demo")) {
-            setActive("demo-tools");
         } else if (pathname?.startsWith("/dashboard/inquiries")) {
             setActive("inquiries");
         } else if (pathname?.startsWith("/dashboard/leads")) {
@@ -790,10 +799,8 @@ export function AppDashboardShell({
                     .flatMap((group) => group.items)
                     .find((item) => item.id === customerOperationId)?.label ??
                 "Customer Operations")
-            : isUserManagementRoute
-              ? "User Management"
-              : pathname?.startsWith("/dashboard/admin-demo")
-                ? "Demo Workspace"
+              : isUserManagementRoute
+                ? "User Management"
                 : isInquiriesRoute
                   ? "Inquiries"
                   : isLeadsRoute
@@ -860,8 +867,6 @@ export function AppDashboardShell({
             router.push("/dashboard/payment-vouchers");
         } else if (id === "clients") {
             router.push("/dashboard/clients");
-        } else if (id === "demo-tools") {
-            router.push("/dashboard/admin-demo");
         } else if (id.startsWith("p-")) {
             router.push(
                 `/dashboard/projects/${id === "p-create" ? "create" : id === "p-progress" ? "in-progress" : id === "p-active" ? "active" : "archived"}`,
@@ -887,24 +892,57 @@ export function AppDashboardShell({
         }
     };
 
+    const openSignOutDialog = () => {
+        setDrawerOpen(false);
+        setSignOutError("");
+        setSignOutStatus("confirm");
+        setSignOutOpen(true);
+    };
+
+    const handleSignOutDialogChange = (open: boolean) => {
+        if (
+            !open &&
+            (signOutStatus === "signing-out" || signOutStatus === "signed-out")
+        )
+            return;
+        setSignOutOpen(open);
+        if (!open) {
+            setSignOutStatus("confirm");
+            setSignOutError("");
+        }
+    };
+
     const handleSignOut = async () => {
+        if (signOutInFlight.current) return;
+        signOutInFlight.current = true;
+        setSignOutStatus("signing-out");
+        setSignOutError("");
         try {
             await fetch("/api/team/wacrm/session", {
                 method: "DELETE",
                 cache: "no-store",
             }).catch(() => undefined);
-            if (demoAuthConfig.enabled) {
-                const response = await fetch("/api/demo-auth/logout", {
-                    method: "POST",
-                });
-                if (!response.ok) throw new Error("Sign-out failed.");
-            } else {
-                await authClient.signOut();
+            const result = await authClient.signOut();
+            if (result.error) {
+                throw new Error(
+                    "The authentication session could not be revoked.",
+                );
             }
-            localStorage.removeItem("ceasiun_active_user");
-            router.replace("/auth");
-        } catch {
-            window.alert("Sign out could not be completed. Please try again.");
+            try {
+                localStorage.removeItem("ceasiun_active_user");
+            } catch {
+                // The server-side session is already revoked; local storage is only a UI cache.
+            }
+            setSignOutStatus("signed-out");
+            window.setTimeout(() => window.location.replace("/auth"), 800);
+        } catch (error) {
+            signOutInFlight.current = false;
+            setSignOutError(
+                error instanceof Error
+                    ? error.message
+                    : "Sign out could not be completed. Please try again.",
+            );
+            setSignOutStatus("error");
         }
     };
 
@@ -936,7 +974,7 @@ export function AppDashboardShell({
             nav={visibleNav}
             active={active}
             onNavigate={navigate}
-            onSignOut={handleSignOut}
+            onSignOut={openSignOutDialog}
             onToggleCollapsed={() => setCollapsed((v) => !v)}
             onClose={() => setDrawerOpen(false)}
         />
@@ -1082,7 +1120,6 @@ export function AppDashboardShell({
                         className={cn(
                             "mx-auto flex w-full max-w-[1280px] flex-col gap-4 px-3 pb-10 pt-5 @3xl:gap-5 @3xl:px-6 @3xl:pt-6 flex-1",
                             (isDashboardHomeRoute ||
-                                isDemoAdminRoute ||
                                 isChatRoute ||
                                 isCustomerOperationsRoute ||
                                 isInvoiceRoute ||
@@ -1098,7 +1135,6 @@ export function AppDashboardShell({
                         )}
                     >
                         {(isDashboardHomeRoute ||
-                            isDemoAdminRoute ||
                             isCalendarRoute ||
                             isChatRoute ||
                             isCustomerOperationsRoute ||
@@ -1181,6 +1217,115 @@ export function AppDashboardShell({
                     {sidebar("drawer")}
                 </BlockDrawer>
             )}
+            <Dialog open={signOutOpen} onOpenChange={handleSignOutDialogChange}>
+                <DialogContent
+                    overlayClassName="bg-black/50 backdrop-blur-md"
+                    className="max-w-[420px] gap-0 overflow-hidden rounded-2xl border border-white/10 bg-[#0c1112] p-0 text-white shadow-[0_30px_100px_rgba(0,0,0,.62)] [&>button]:right-4 [&>button]:top-4 [&>button]:rounded-lg [&>button]:p-1.5 [&>button]:text-white/45 [&>button]:hover:bg-white/[.06] [&>button]:hover:text-white [&>button]:focus:ring-white/20"
+                >
+                    <div className="h-1 w-full bg-gradient-to-r from-transparent via-red-400/70 to-transparent" />
+                    <div className="p-6 sm:p-7">
+                        <DialogHeader className="items-center text-center sm:text-center">
+                            <span
+                                className={cn(
+                                    "mb-2 grid size-14 place-items-center rounded-2xl border",
+                                    signOutStatus === "signed-out"
+                                        ? "border-emerald-300/20 bg-emerald-300/[.08] text-emerald-200"
+                                        : signOutStatus === "error"
+                                          ? "border-amber-300/20 bg-amber-300/[.08] text-amber-200"
+                                          : "border-red-300/20 bg-red-300/[.08] text-red-200",
+                                )}
+                            >
+                                {signOutStatus === "signed-out" ? (
+                                    <Check size={23} />
+                                ) : signOutStatus === "signing-out" ? (
+                                    <LoaderCircle
+                                        size={23}
+                                        className="animate-spin"
+                                    />
+                                ) : (
+                                    <LogOut size={22} />
+                                )}
+                            </span>
+                            <p className="mb-1 font-mono text-[9px] font-medium uppercase tracking-[.22em] text-white/35">
+                                CEASIUN WORKSPACE
+                            </p>
+                            <DialogTitle className="text-center text-[21px] font-medium tracking-[-.035em] text-white sm:text-center">
+                                {signOutStatus === "signing-out"
+                                    ? "Signing you out"
+                                    : signOutStatus === "signed-out"
+                                      ? "You’re signed out"
+                                      : signOutStatus === "error"
+                                        ? "Sign out didn’t finish"
+                                        : "Sign out of your workspace?"}
+                            </DialogTitle>
+                            <DialogDescription className="mt-2 max-w-[310px] text-center text-[12px] leading-5 text-white/50 sm:text-center">
+                                {signOutStatus === "signing-out"
+                                    ? "Securely closing your session and clearing workspace access…"
+                                    : signOutStatus === "signed-out"
+                                      ? "Your session has been closed. Returning you to sign in…"
+                                      : signOutStatus === "error"
+                                        ? signOutError
+                                        : "You’ll need to sign in again to access your dashboard. Your current session will be securely closed."}
+                            </DialogDescription>
+                        </DialogHeader>
+
+                        {signOutStatus === "error" && (
+                            <p
+                                role="alert"
+                                className="mt-5 rounded-xl border border-amber-300/15 bg-amber-300/[.05] px-3.5 py-3 text-[11px] leading-5 text-amber-100/85"
+                            >
+                                Your workspace is still open. You can safely
+                                retry or cancel this action.
+                            </p>
+                        )}
+
+                        {signOutStatus === "signing-out" && (
+                            <div
+                                className="mt-6 h-1 overflow-hidden rounded-full bg-white/[.07]"
+                                aria-hidden="true"
+                            >
+                                <span className="block h-full w-[38%] animate-[signout-progress_1.2s_ease-in-out_infinite] rounded-full bg-gradient-to-r from-transparent via-red-200 to-transparent" />
+                            </div>
+                        )}
+
+                        {signOutStatus === "signed-out" && (
+                            <div
+                                className="mt-5 h-1 overflow-hidden rounded-full bg-white/[.07]"
+                                aria-hidden="true"
+                            >
+                                <span className="block h-full w-full origin-left animate-[signout-complete_.8s_ease-out_forwards] rounded-full bg-emerald-300/80" />
+                            </div>
+                        )}
+
+                        {(signOutStatus === "confirm" ||
+                            signOutStatus === "error") && (
+                            <DialogFooter className="mt-7 grid grid-cols-2 gap-2.5 sm:space-x-0">
+                                <Button
+                                    type="button"
+                                    variant="outline"
+                                    onClick={() =>
+                                        handleSignOutDialogChange(false)
+                                    }
+                                    className="h-11 rounded-xl border-white/10 bg-white/[.035] text-[12px] text-white/75 hover:bg-white/[.08] hover:text-white"
+                                >
+                                    Cancel
+                                </Button>
+                                <Button
+                                    type="button"
+                                    variant="destructive"
+                                    onClick={handleSignOut}
+                                    className="h-11 rounded-xl border border-red-300/20 bg-red-500/90 text-[12px] shadow-[0_8px_24px_rgba(239,68,68,.15)] hover:bg-red-400"
+                                >
+                                    <LogOut size={15} />
+                                    {signOutStatus === "error"
+                                        ? "Try again"
+                                        : "Sign out"}
+                                </Button>
+                            </DialogFooter>
+                        )}
+                    </div>
+                </DialogContent>
+            </Dialog>
             {region}
         </div>
     );
@@ -1242,7 +1387,6 @@ function SidebarNavItemRow({
             return `/dashboard/customer-operations/${destinations[id]}`;
         }
         if (id === "user-management") return "/dashboard/user-management";
-        if (id === "demo-tools") return "/dashboard/admin-demo";
         if (id === "invoice") return "/dashboard/invoice";
         if (id === "quotation") return "/dashboard/quotation";
         if (id === "receipts") return "/dashboard/receipts";
@@ -1323,12 +1467,12 @@ function SidebarNavItemRow({
                 aria-current={isDirectActive ? "page" : undefined}
                 title={collapsed ? item.label : undefined}
                 className={cn(
-                    "group relative flex h-9 items-center gap-2.5 rounded-[2px] text-[13.5px] transition-colors duration-150 cursor-pointer select-none",
+                    "group relative flex h-9 items-center gap-2.5 rounded-lg text-[13.5px] transition-all duration-200 cursor-pointer select-none",
                     collapsed ? "justify-center px-0" : "px-2.5",
                     level > 0 && !collapsed && "pl-6 text-[12.5px] h-8",
                     isDirectActive
                         ? "bg-[var(--bjork-surface)] font-medium text-[color:var(--bjork-text)] shadow-[var(--bjork-shadow-soft),0_0_0_1px_var(--bjork-border)]"
-                        : "text-[color:var(--bjork-text-medium)] hover:bg-[var(--bjork-surface-hover)] hover:text-[color:var(--bjork-text)]",
+                        : "text-[color:var(--bjork-text-medium)] hover:translate-x-0.5 hover:bg-[var(--bjork-surface-hover)] hover:text-[color:var(--bjork-text)]",
                     focusRing,
                 )}
             >
@@ -1576,7 +1720,7 @@ function WorkspaceMark() {
     return (
         <span
             aria-hidden="true"
-            className="relative grid size-8 shrink-0 place-items-center overflow-hidden rounded-[2px] bg-[#00e5bf] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_1px_2px_rgba(0,0,0,0.2)]"
+            className="relative grid size-8 shrink-0 place-items-center overflow-hidden rounded-[10px] bg-[#00e5bf] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_1px_2px_rgba(0,0,0,0.2)]"
         >
             <img
                 className="size-[19px]"

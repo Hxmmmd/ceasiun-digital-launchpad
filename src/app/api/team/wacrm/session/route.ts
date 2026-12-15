@@ -1,10 +1,13 @@
 import { NextResponse } from "next/server";
 import { resolveWacrmTeamIdentity, WacrmTeamIdentityError } from "@/lib/wacrm-team-identity.server";
 import { checkRateLimit, rateLimitResponse } from "@wacrm/lib/rate-limit";
+import { isAuthEnabled } from "@/lib/auth-maintenance";
 
 const PRIVATE_HEADERS = { "Cache-Control": "private, no-store" };
 
 export async function POST(request: Request) {
+  if (!isAuthEnabled)
+    return NextResponse.json({ error: "Authentication is temporarily unavailable." }, { status: 503 });
   try {
     const identity = await resolveWacrmTeamIdentity(request.headers);
     const limit = checkRateLimit(`wacrm-session:${identity.teamUserId}`, { limit: 60, windowMs: 60_000 });

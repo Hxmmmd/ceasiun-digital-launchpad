@@ -1,5 +1,6 @@
 import React from "react";
 import { NextRequest, NextResponse } from "next/server";
+import { isAuthEnabled } from "@/lib/auth-maintenance";
 import { z } from "zod";
 import { ceasiunLogoDataUrl } from "@/lib/ceasiun-logo";
 import { DocumentPdf } from "@/app/(dashboards)/dashboard/documents/DocumentPdf";
@@ -180,6 +181,8 @@ export async function POST(
     request: NextRequest,
     context: RouteContext<"/api/team-documents/[kind]">,
 ) {
+    if (!isAuthEnabled)
+        return NextResponse.json({ error: "Authentication is temporarily unavailable." }, { status: 503 });
     const { kind } = await context.params;
     if (kind !== "receipt" && kind !== "voucher")
         return NextResponse.json(

@@ -1,4 +1,4 @@
-"use client";
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
     ArrowLeft,
@@ -10,7 +10,22 @@ import {
 import { Layout, CTA, meta } from "@/components/site";
 import { Button } from "@/components/ui/button";
 import { services } from "@/data/site-data";
-import { useParams } from "next/navigation";
+
+type Props = { params: Promise<{ slug: string; subslug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+    const { slug, subslug } = await params;
+    const service = services.find((s) => s.slug === slug);
+    const item = service?.items.find(
+        (i) => i.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") === subslug,
+    );
+    if (!service || !item) return { title: "Service — Ceasiun" };
+    return {
+        title: `${item} — ${service.title} | Ceasiun`,
+        description: `${item} by Ceasiun. ${service.description}`,
+        alternates: { canonical: `/services/${slug}/${subslug}` },
+    };
+}
 
 const slugify = (value: string) =>
     value
@@ -169,8 +184,8 @@ const fallbackCopy = {
     ],
 };
 
-export default function RoutePage() {
-    const { slug, subslug } = useParams<{ slug: string; subslug: string }>();
+export default async function RoutePage({ params }: Props) {
+    const { slug, subslug } = await params;
     const service = services.find((entry) => entry.slug === slug);
     const item = service?.items.find((entry) => slugify(entry) === subslug);
     if (!service || !item) return null;

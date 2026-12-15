@@ -6,13 +6,13 @@ import {
     encryptPrivateValue,
 } from "@/lib/private-user-data";
 import {
-    ACCOUNT_ROLES,
+    ACCOUNT_TYPES,
     getUserManagementActor,
     isProtectedSuperAdmin,
 } from "@/lib/team-user-management";
 
 const updateSchema = z.object({
-    role: z.enum(ACCOUNT_ROLES).optional(),
+    accountType: z.enum(ACCOUNT_TYPES).optional(),
     isActive: z.boolean().optional(),
     firstName: z.string().trim().min(1).max(100).optional(),
     lastName: z.string().trim().max(100).optional().or(z.literal("")),
@@ -51,39 +51,7 @@ const updateSchema = z.object({
         .optional()
         .or(z.literal("")),
     identityDocumentIssueDate: z.string().optional().or(z.literal("")),
-    adminSpecialization: z.string().max(200).optional().or(z.literal("")),
-    customAdminSpecialization: z.string().max(200).optional().or(z.literal("")),
-    adminDesignation: z.string().max(200).optional().or(z.literal("")),
-    managerDepartment: z.string().max(200).optional().or(z.literal("")),
-    managementArea: z.string().max(200).optional().or(z.literal("")),
-    managerDesignation: z.string().max(200).optional().or(z.literal("")),
-    reportingManagerId: z.string().optional().or(z.literal("")),
-    employeeCategory: z.string().max(200).optional().or(z.literal("")),
-    customEmployeeCategory: z.string().max(200).optional().or(z.literal("")),
-    employeeDesignation: z.string().max(200).optional().or(z.literal("")),
-    joiningDate: z.string().optional().or(z.literal("")),
-    resumeLink: z
-        .string()
-        .url()
-        .refine((value) =>
-            ["http:", "https:"].includes(new URL(value).protocol),
-        )
-        .optional()
-        .or(z.literal("")),
-    portfolioLink: z
-        .string()
-        .url()
-        .refine((value) =>
-            ["http:", "https:"].includes(new URL(value).protocol),
-        )
-        .optional()
-        .or(z.literal("")),
     notes: z.string().max(2000).optional().or(z.literal("")),
-    organizationId: z.string().optional(),
-    clientPortalRole: z.enum(["Client Admin", "Client Member"]).optional(),
-    clientJobTitle: z.string().max(200).optional().or(z.literal("")),
-    clientDepartment: z.string().max(200).optional().or(z.literal("")),
-    clientNotes: z.string().max(2000).optional().or(z.literal("")),
 });
 
 type Context = { params: Promise<{ userId: string }> };
@@ -101,6 +69,7 @@ export async function GET(_request: NextRequest, { params }: Context) {
             email: true,
             phone: true,
             role: true,
+            isBootstrapAdmin: true,
             isActive: true,
             image: true,
             createdAt: true,
@@ -161,7 +130,9 @@ export async function PATCH(request: NextRequest, { params }: Context) {
             email: true,
             name: true,
             role: true,
+            isBootstrapAdmin: true,
             isActive: true,
+            clientMembership: { select: { userId: true } },
             profile: { select: { firstName: true, lastName: true } },
         },
     });
@@ -182,19 +153,13 @@ export async function PATCH(request: NextRequest, { params }: Context) {
             { status: 400 },
         );
     const data = parsed.data;
-    const role = data.role ?? target.role;
-    if (role === "Client" && !data.organizationId) {
-        const membership = await prisma.clientMembership.findUnique({
-            where: { userId },
-            select: { id: true },
-        });
-        if (!membership)
-            return NextResponse.json(
-                { error: "A client account needs an organization." },
-                { status: 400 },
-            );
-    }
-
+    if (data.accountType === "Client" && !target.clientMembership)
+        return NextResponse.json(
+            {
+                error: "Create or link a client organization before assigning Client access.",
+            },
+            { status: 400 },
+        );
     try {
         await prisma.$transaction(async (tx) => {
             const profileData = Object.fromEntries(
@@ -222,23 +187,6 @@ export async function PATCH(request: NextRequest, { params }: Context) {
                         : data.identityDocumentIssueDate === ""
                           ? null
                           : undefined,
-                    adminSpecialization: data.adminSpecialization,
-                    customAdminSpecialization: data.customAdminSpecialization,
-                    adminDesignation: data.adminDesignation,
-                    managerDepartment: data.managerDepartment,
-                    managementArea: data.managementArea,
-                    managerDesignation: data.managerDesignation,
-                    reportingManagerId: data.reportingManagerId,
-                    employeeCategory: data.employeeCategory,
-                    customEmployeeCategory: data.customEmployeeCategory,
-                    employeeDesignation: data.employeeDesignation,
-                    joiningDate: data.joiningDate
-                        ? new Date(data.joiningDate)
-                        : data.joiningDate === ""
-                          ? null
-                          : undefined,
-                    resumeLink: data.resumeLink,
-                    portfolioLink: data.portfolioLink,
                     notes: data.notes,
                 }).filter(([, value]) => value !== undefined),
             );
@@ -250,7 +198,16 @@ export async function PATCH(request: NextRequest, { params }: Context) {
                     ...(data.isActive !== undefined
                         ? { isActive: data.isActive }
                         : {}),
-                    ...(data.role ? { role: data.role } : {}),
+                    ...(data.accountType !== undefined
+                        ? {
+                              role:
+                                  data.accountType === "Admin"
+                                      ? "admin"
+                                      : data.accountType === "Client"
+                                        ? "client"
+                                        : "user",
+                          }
+                        : {}),
                     ...(data.firstName !== undefined ||
                     data.lastName !== undefined
                         ? {
@@ -290,46 +247,6 @@ export async function PATCH(request: NextRequest, { params }: Context) {
                         : undefined,
                 },
             });
-            if (role === "Client") {
-                const membership = await tx.clientMembership.findUnique({
-                    where: { userId },
-                });
-                if (membership)
-                    await tx.clientMembership.update({
-                        where: { userId },
-                        data: {
-                            ...(data.organizationId
-                                ? { organizationId: data.organizationId }
-                                : {}),
-                            ...(data.clientPortalRole
-                                ? { portalRole: data.clientPortalRole }
-                                : {}),
-                            ...(data.clientJobTitle !== undefined
-                                ? { jobTitle: data.clientJobTitle || null }
-                                : {}),
-                            ...(data.clientDepartment !== undefined
-                                ? { department: data.clientDepartment || null }
-                                : {}),
-                            ...(data.clientNotes !== undefined
-                                ? { notes: data.clientNotes || null }
-                                : {}),
-                        },
-                    });
-                else if (data.organizationId)
-                    await tx.clientMembership.create({
-                        data: {
-                            userId,
-                            organizationId: data.organizationId,
-                            portalRole:
-                                data.clientPortalRole || "Client Member",
-                            jobTitle: data.clientJobTitle || null,
-                            department: data.clientDepartment || null,
-                            notes: data.clientNotes || null,
-                        },
-                    });
-            } else if (target.role === "Client") {
-                await tx.clientMembership.deleteMany({ where: { userId } });
-            }
             if (data.isActive === false)
                 await tx.session.deleteMany({ where: { userId } });
             await tx.userAuditLog.create({
@@ -341,7 +258,7 @@ export async function PATCH(request: NextRequest, { params }: Context) {
                             ? "account.disabled"
                             : data.isActive === true
                               ? "account.enabled"
-                              : data.role
+                              : data.accountType
                                 ? "account.role_updated"
                                 : "account.updated",
                     summary:
@@ -349,8 +266,8 @@ export async function PATCH(request: NextRequest, { params }: Context) {
                             ? "Disabled account."
                             : data.isActive === true
                               ? "Enabled account."
-                              : data.role
-                                ? `Changed account role to ${data.role}.`
+                              : data.accountType
+                                ? `Changed account type to ${data.accountType}.`
                                 : "Updated account profile.",
                 },
             });

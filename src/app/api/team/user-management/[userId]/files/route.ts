@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { encryptPrivateBytes } from "@/lib/private-user-data";
+import {
+    deletePrivateUserFile,
+    storePrivateUserFile,
+} from "@/lib/private-user-files.server";
 import {
     getUserManagementActor,
     isProtectedSuperAdmin,
@@ -21,7 +24,7 @@ export async function POST(request: NextRequest, { params }: Context) {
     const { userId } = await params;
     const user = await prisma.user.findUnique({
         where: { id: userId },
-        select: { id: true, email: true, role: true },
+        select: { id: true, email: true, isBootstrapAdmin: true },
     });
     if (!user)
         return NextResponse.json({ error: "User not found." }, { status: 404 });
@@ -75,37 +78,61 @@ export async function POST(request: NextRequest, { params }: Context) {
             );
         const safeName =
             file.name.replace(/[\r\n"\\/]/g, "_").slice(0, 120) || "document";
-        const result = await prisma.$transaction(async (tx) => {
-            await tx.privateUserFile.deleteMany({ where: { userId, kind } });
-            const saved = await tx.privateUserFile.create({
-                data: {
-                    userId,
-                    kind,
-                    fileName: safeName,
-                    contentType: file.type,
-                    sizeBytes: file.size,
-                    contents: encryptPrivateBytes(bytes),
-                },
-                select: {
-                    id: true,
-                    kind: true,
-                    fileName: true,
-                    contentType: true,
-                    sizeBytes: true,
-                    createdAt: true,
-                },
-            });
-            await tx.userAuditLog.create({
-                data: {
-                    actorId: actor.id,
-                    targetUserId: userId,
-                    action: "account.file_updated",
-                    summary: `Updated private ${kind === "identityFront" || kind === "identityBack" ? "identity document" : kind === "resumeFile" ? "resume file" : "profile photo"}.`,
-                },
-            });
-            return saved;
+        const objectKey = await storePrivateUserFile({
+            userId,
+            kind,
+            bytes,
+            contentType: file.type,
         });
-        return NextResponse.json({ file: result }, { status: 201 });
+        let oldObjectKey: string | null = null;
+        try {
+            const result = await prisma.$transaction(async (tx) => {
+                const previous = await tx.privateUserFile.findFirst({
+                    where: { userId, kind },
+                    select: { objectKey: true },
+                });
+                oldObjectKey = previous?.objectKey ?? null;
+                await tx.privateUserFile.deleteMany({
+                    where: { userId, kind },
+                });
+                const saved = await tx.privateUserFile.create({
+                    data: {
+                        userId,
+                        kind,
+                        fileName: safeName,
+                        contentType: file.type,
+                        sizeBytes: file.size,
+                        contents: null,
+                        objectKey,
+                    },
+                    select: {
+                        id: true,
+                        kind: true,
+                        fileName: true,
+                        contentType: true,
+                        sizeBytes: true,
+                        createdAt: true,
+                    },
+                });
+                await tx.userAuditLog.create({
+                    data: {
+                        actorId: actor.id,
+                        targetUserId: userId,
+                        action: "account.file_updated",
+                        summary: `Updated private ${kind === "identityFront" || kind === "identityBack" ? "identity document" : kind === "resumeFile" ? "resume file" : "profile photo"}.`,
+                    },
+                });
+                return saved;
+            });
+            if (oldObjectKey)
+                await deletePrivateUserFile(oldObjectKey).catch(
+                    () => undefined,
+                );
+            return NextResponse.json({ file: result }, { status: 201 });
+        } catch (error) {
+            await deletePrivateUserFile(objectKey).catch(() => undefined);
+            throw error;
+        }
     } catch {
         return NextResponse.json(
             { error: "Unable to store the private file securely." },

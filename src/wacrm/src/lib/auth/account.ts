@@ -34,6 +34,7 @@ import {
 import { hasMinRole, type AccountRole } from "./roles";
 import { getT } from "@wacrm/lib/i18n/translate";
 import type { createWacrmPrismaDataClient } from "@/lib/wacrm-prisma-data.server";
+import { isAuthEnabled } from "@/lib/auth-maintenance";
 
 const t = getT("LibErrors.auth");
 
@@ -43,6 +44,14 @@ const t = getT("LibErrors.auth");
 // Custom classes so API routes can map a single `catch` to the
 // right HTTP status without sprinkling 401/403 strings everywhere.
 // ------------------------------------------------------------
+
+export class ServiceUnavailableError extends Error {
+  readonly status = 503 as const;
+  constructor(message = "Authentication is temporarily unavailable.") {
+    super(message);
+    this.name = "ServiceUnavailableError";
+  }
+}
 
 export class UnauthorizedError extends Error {
   readonly status = 401 as const;
@@ -73,6 +82,9 @@ export class ForbiddenError extends Error {
  * server internals out of the wire.
  */
 export function toErrorResponse(err: unknown): NextResponse {
+  if (err instanceof ServiceUnavailableError) {
+    return NextResponse.json({ error: err.message }, { status: 503 });
+  }
   if (err instanceof UnauthorizedError || err instanceof ForbiddenError) {
     return NextResponse.json({ error: err.message }, { status: err.status });
   }
@@ -113,6 +125,7 @@ export interface AccountContext {
  * minimum-role check — it's a thin wrapper over this.
  */
 export async function getCurrentAccount(): Promise<AccountContext> {
+  if (!isAuthEnabled) throw new ServiceUnavailableError();
   let teamClient: Awaited<ReturnType<typeof createWacrmTeamClient>>;
   try {
     teamClient = await createWacrmTeamClient();

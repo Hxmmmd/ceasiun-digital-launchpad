@@ -1431,7 +1431,7 @@ export function TestimonialGlobe({
                   <div className="flex items-baseline gap-1">
                     <dt className="order-2">average</dt>
                     <dd className="order-1 m-0 inline-flex items-center gap-1 font-semibold tabular-nums text-foreground">
-                      <StarIcon className="size-3.5 self-center text-chart-4" />
+                      <StarIcon className="size-3.5 self-center text-[#00e5bf]" />
                       {avg}
                     </dd>
                   </div>

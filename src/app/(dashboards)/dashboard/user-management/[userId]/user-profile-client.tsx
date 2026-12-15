@@ -18,7 +18,10 @@ import {
     UserRoundX,
     X,
 } from "lucide-react";
-import { ACCOUNT_ROLES } from "@/lib/team-user-management-constants";
+import {
+    ACCOUNT_TYPES,
+    BUSINESS_ROLE_OPTIONS,
+} from "@/lib/team-user-management-constants";
 
 type FileInfo = {
     id: string;
@@ -129,7 +132,13 @@ export default function UserProfileClient({ userId }: { userId: string }) {
                 ...fields,
                 email: result.email,
                 phone: result.phone || "",
-                role: result.role || "Employee",
+                accountType:
+                    result.role === "admin"
+                        ? "Admin"
+                        : result.role === "client"
+                          ? "Client"
+                          : "Regular User",
+                businessRole: result.clientMembership ? "Client" : "",
                 isActive: String(result.isActive),
                 organizationId: result.clientMembership?.organization.id || "",
                 clientPortalRole:
@@ -172,8 +181,23 @@ export default function UserProfileClient({ userId }: { userId: string }) {
                     method: "PATCH",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
-                        ...form,
+                        accountType: form.accountType,
                         isActive: form.isActive === "true",
+                        firstName: form.firstName,
+                        lastName: form.lastName,
+                        email: form.email,
+                        phone: form.phone,
+                        addressLine: form.addressLine,
+                        postalCode: form.postalCode,
+                        city: form.city,
+                        stateProvince: form.stateProvince,
+                        country: form.country,
+                        dateOfBirth: form.dateOfBirth,
+                        identityDocumentType: form.identityDocumentType,
+                        identityDocumentNumber: form.identityDocumentNumber,
+                        identityDocumentIssueDate:
+                            form.identityDocumentIssueDate,
+                        notes: form.notes,
                     }),
                 },
             );
@@ -322,7 +346,10 @@ export default function UserProfileClient({ userId }: { userId: string }) {
 
     return (
         <main className="um-page">
-            <Link className="um-text-link" href="/dashboard/user-management/search">
+            <Link
+                className="um-text-link"
+                href="/dashboard/user-management/search"
+            >
                 <ArrowLeft size={15} /> Back to directory
             </Link>
             <header className="um-profile-header">
@@ -441,21 +468,42 @@ export default function UserProfileClient({ userId }: { userId: string }) {
                     {editing && !account.protected ? (
                         <div className="um-profile-fields">
                             <label className="um-field">
-                                <span>Account type</span>
+                                <span>Account category</span>
                                 <PremiumSelect
-                                    value={form.role}
+                                    value={form.accountType}
                                     onChange={(event) =>
                                         setForm((current) => ({
                                             ...current,
-                                            role: event.target.value,
+                                            accountType: event.target.value,
                                         }))
                                     }
                                 >
-                                    {ACCOUNT_ROLES.map((role) => (
+                                    {ACCOUNT_TYPES.map((type) => (
+                                        <option key={type}>{type}</option>
+                                    ))}
+                                </PremiumSelect>
+                            </label>
+                            <label className="um-field">
+                                <span>Business role (UI only)</span>
+                                <PremiumSelect
+                                    value={form.businessRole}
+                                    onChange={(event) =>
+                                        setForm((current) => ({
+                                            ...current,
+                                            businessRole: event.target.value,
+                                        }))
+                                    }
+                                >
+                                    <option value="">Choose a role</option>
+                                    {BUSINESS_ROLE_OPTIONS.map((role) => (
                                         <option key={role}>{role}</option>
                                     ))}
                                 </PremiumSelect>
                             </label>
+                            <p className="um-muted">
+                                Business-role choices are shown for planning and
+                                do not grant access or save as account roles.
+                            </p>
                             {field("email", "Email address", "email")}
                             {field("phone", "Phone number", "tel")}
                             <label className="um-checkbox">
@@ -477,8 +525,14 @@ export default function UserProfileClient({ userId }: { userId: string }) {
                     ) : (
                         <div className="um-detail-list">
                             <p>
-                                <span>Account type</span>
-                                <b>{account.role || "Unassigned"}</b>
+                                <span>Account category</span>
+                                <b>
+                                    {account.role === "admin"
+                                        ? "Admin"
+                                        : account.role === "client"
+                                          ? "Client"
+                                          : "Regular User"}
+                                </b>
                             </p>
                             <p>
                                 <span>Email</span>
@@ -577,7 +631,7 @@ export default function UserProfileClient({ userId }: { userId: string }) {
                     </div>
                     {editing && !account.protected ? (
                         <div className="um-profile-fields">
-                            {(account.role === "Admin"
+                            {(form.businessRole === "Admin"
                                 ? [
                                       [
                                           "adminSpecialization",
@@ -589,7 +643,7 @@ export default function UserProfileClient({ userId }: { userId: string }) {
                                       ],
                                       ["adminDesignation", "Designation"],
                                   ]
-                                : account.role === "Manager"
+                                : form.businessRole === "Manager"
                                   ? [
                                         ["managerDepartment", "Department"],
                                         ["managementArea", "Management area"],
@@ -599,7 +653,7 @@ export default function UserProfileClient({ userId }: { userId: string }) {
                                             "Reporting manager ID",
                                         ],
                                     ]
-                                  : account.role === "Employee"
+                                  : form.businessRole === "Employee"
                                     ? [
                                           [
                                               "employeeCategory",
@@ -774,7 +828,9 @@ export default function UserProfileClient({ userId }: { userId: string }) {
                         </div>
                         <Building2 size={17} />
                     </div>
-                    {editing && !account.protected && form.role === "Client" ? (
+                    {editing &&
+                    !account.protected &&
+                    form.businessRole === "Client" ? (
                         <div className="um-profile-fields">
                             <label className="um-field">
                                 <span>Organization</span>

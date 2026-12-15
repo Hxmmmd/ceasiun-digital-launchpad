@@ -1,0 +1,78 @@
+name: Customer Operations workers
+
+on:
+    schedule:
+        - cron: "1-59/5 * * * *"
+    workflow_dispatch:
+
+permissions: {}
+
+jobs:
+    whatsapp-broadcasts:
+        name: Process due WhatsApp broadcasts
+        runs-on: ubuntu-latest
+        timeout-minutes: 7
+        concurrency:
+            group: crm-whatsapp-broadcast-worker
+            cancel-in-progress: false
+        steps:
+            - name: Call the scheduled broadcast worker
+              env:
+                  CRM_BASE_URL: ${{ vars.CRM_BASE_URL }}
+                  AUTOMATION_CRON_SECRET: ${{ secrets.AUTOMATION_CRON_SECRET }}
+              run: |
+                  set -eu
+                  if [ -z "${CRM_BASE_URL:-}" ] || [ -z "${AUTOMATION_CRON_SECRET:-}" ]; then
+                    echo "::notice::Set the CRM_BASE_URL repository variable and AUTOMATION_CRON_SECRET repository secret to enable scheduled CRM workers."
+                    exit 0
+                  fi
+                  base_url="${CRM_BASE_URL%/}"
+                  curl --fail-with-body --silent --show-error --max-time 360 \
+                    -H "x-cron-secret: ${AUTOMATION_CRON_SECRET}" \
+                    "${base_url}/crm/api/whatsapp/broadcast/cron"
+
+    automations:
+        name: Resume automations and due follow-ups
+        runs-on: ubuntu-latest
+        timeout-minutes: 3
+        concurrency:
+            group: crm-automation-worker
+            cancel-in-progress: false
+        steps:
+            - name: Call the automation worker
+              env:
+                  CRM_BASE_URL: ${{ vars.CRM_BASE_URL }}
+                  AUTOMATION_CRON_SECRET: ${{ secrets.AUTOMATION_CRON_SECRET }}
+              run: |
+                  set -eu
+                  if [ -z "${CRM_BASE_URL:-}" ] || [ -z "${AUTOMATION_CRON_SECRET:-}" ]; then
+                    echo "::notice::Set the CRM_BASE_URL repository variable and AUTOMATION_CRON_SECRET repository secret to enable scheduled CRM workers."
+                    exit 0
+                  fi
+                  base_url="${CRM_BASE_URL%/}"
+                  curl --fail-with-body --silent --show-error --max-time 120 \
+                    -H "x-cron-secret: ${AUTOMATION_CRON_SECRET}" \
+                    "${base_url}/crm/api/automations/cron"
+
+    meta-webhooks:
+        name: Process Meta webhook queue
+        runs-on: ubuntu-latest
+        timeout-minutes: 3
+        concurrency:
+            group: crm-meta-webhook-worker
+            cancel-in-progress: false
+        steps:
+            - name: Call the Meta webhook worker
+              env:
+                  CRM_BASE_URL: ${{ vars.CRM_BASE_URL }}
+                  AUTOMATION_CRON_SECRET: ${{ secrets.AUTOMATION_CRON_SECRET }}
+              run: |
+                  set -eu
+                  if [ -z "${CRM_BASE_URL:-}" ] || [ -z "${AUTOMATION_CRON_SECRET:-}" ]; then
+                    echo "::notice::Set the CRM_BASE_URL repository variable and AUTOMATION_CRON_SECRET repository secret to enable scheduled CRM workers."
+                    exit 0
+                  fi
+                  base_url="${CRM_BASE_URL%/}"
+                  curl --fail-with-body --silent --show-error --max-time 120 \
+                    -H "x-cron-secret: ${AUTOMATION_CRON_SECRET}" \
+                    "${base_url}/crm/api/meta/webhooks/cron"

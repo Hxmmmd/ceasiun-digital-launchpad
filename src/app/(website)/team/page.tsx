@@ -18,7 +18,9 @@ export const metadata: Metadata = {
     title: "Our Team — Ceasiun",
     description:
         "The specialists behind Ceasiun — 21 people across 9 connected digital practices.",
+    alternates: { canonical: "/team" },
 };
+
 
 const practices = [
     {

@@ -8,13 +8,23 @@ import {
     MessageSquare,
     Target,
 } from "lucide-react";
+import { TestimonialGlobe } from "@/components/ui/testimonial-globe";
+import { CEASIUN_GLOBE_REVIEWS } from "@/data/globe-testimonials";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "About Ceasiun",
+    title: "About Ceasiun — Digital Agency & Technology Partner",
     description:
-        "Ceasiun helps businesses go digital and grow through connected engineering, marketing, automation, and managed operations.",
+        "Ceasiun helps businesses go digital and grow through connected engineering, marketing, automation, and managed operations. Learn about our team, values, and approach.",
+    alternates: { canonical: "/about" },
+    openGraph: {
+        title: "About Ceasiun — Digital Agency",
+        description: "Connected digital services for ambitious businesses. Learn how Ceasiun approaches engineering, marketing, and operations.",
+        url: "/about",
+        type: "website",
+    },
 };
+
 
 const values = [
     {
@@ -52,9 +62,7 @@ export default function AboutPage() {
                         <em>long-term accountability.</em>
                     </h1>
                     <p className="about-hero-copy">
-                        Ceasiun helps businesses go digital and grow through
-                        connected engineering, marketing, automation, and
-                        managed operations.
+                        Ceasiun helps businesses achieve their digital and commercial objectives through technology development, marketing execution, creative services, and ongoing strategic support — combining everything most businesses need under one team.
                     </p>
                     <div className="about-hero-actions">
                         <Link
@@ -95,18 +103,52 @@ export default function AboutPage() {
                             infrastructure.
                         </p>
                         <p>
-                            Our growth is driven by a simple model: understand
-                            the client's real business challenge, assemble the
-                            right specialist capabilities, and maintain clear
-                            accountability through execution and post-launch
-                            support.
+                            Our approach is straightforward: understand the client's real business challenge before recommending anything, assemble the right capabilities across technology, marketing, and creative disciplines, execute with clear accountability, and support what we deliver. We follow this model across every engagement.
                         </p>
                         <p>
-                            We do not add services because they are popular. We
-                            add them because we find the same gap appearing
-                            across clients, and because we can staff that gap
-                            with people who know what they are doing.
+                            We do not add services because they are popular. We add them because we find the same gap appearing across clients, and because we can staff that gap with people who know what they are doing.
                         </p>
+                    </div>
+                </div>
+            </section>
+
+            {/* ── Capability areas ──────────────────────────────────────────────── */}
+            <section className="new-section">
+                <div className="shell">
+                    <div className="section-intro compact" style={{ marginBottom: "2.5rem" }}>
+                        <p className="eyebrow">What we do</p>
+                        <h2>Three disciplines. <em>One team.</em></h2>
+                        <p>Clients can engage us across any combination of these areas depending on their requirements.</p>
+                    </div>
+                    <div className="about-values-grid">
+                        {[
+                            {
+                                icon: Layers,
+                                label: "Technology & Digital Products",
+                                body: "Website development, mobile applications, custom business software, e-commerce platforms, AI & automation, managed technology services, and cybersecurity.",
+                            },
+                            {
+                                icon: Target,
+                                label: "Marketing & Customer Acquisition",
+                                body: "Digital marketing, Google Ads, Meta advertising, social media management, campaign management, SEO, and performance marketing.",
+                            },
+                            {
+                                icon: MessageSquare,
+                                label: "Branding & Creative Design",
+                                body: "Brand identity development, logo design, visual systems, graphic design, marketing materials, and brand guidelines.",
+                            },
+                        ].map((area) => {
+                            const Icon = area.icon;
+                            return (
+                                <article key={area.label} className="about-value-card">
+                                    <span className="about-value-icon" aria-hidden="true">
+                                        <Icon size={20} strokeWidth={1.7} />
+                                    </span>
+                                    <h3>{area.label}</h3>
+                                    <p>{area.body}</p>
+                                </article>
+                            );
+                        })}
                     </div>
                 </div>
             </section>
@@ -241,6 +283,23 @@ export default function AboutPage() {
                         </div>
                     </div>
                 </div>
+            </section>
+
+            {/* ── Client Testimonials ───────────────────────────────────────── */}
+            <section className="new-section w-full overflow-hidden py-12">
+                <TestimonialGlobe
+                    items={CEASIUN_GLOBE_REVIEWS}
+                    eyebrow="Words our clients say"
+                    heading="What our clients say?"
+                    caption="Verified client reviews from growing businesses, SaaS brands, and technology groups worldwide."
+                    autoplay
+                    interval={3500}
+                    action={
+                        <Link href="/start-project" className="button button-primary">
+                            Start a project <ArrowUpRight size={16} />
+                        </Link>
+                    }
+                />
             </section>
 
             <CTA />

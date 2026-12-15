@@ -1,4 +1,4 @@
-"use client";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Check, CheckCircle2, Sparkles } from "lucide-react";
 import { Layout, CTA, meta } from "@/components/site";
@@ -6,7 +6,25 @@ import { samples, services } from "@/data/site-data";
 import { Button } from "@/components/ui/button";
 import ShapeGrid from "@/components/External/ShapeGrid";
 import LogoLoop from "@/components/External/LogoLoop";
-import { useParams } from "next/navigation";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+    const { slug } = await params;
+    const service = services.find((s) => s.slug === slug);
+    if (!service) return { title: "Service — Ceasiun" };
+    return {
+        title: `${service.title} Services — Ceasiun`,
+        description: service.description,
+        alternates: { canonical: `/services/${slug}` },
+        openGraph: {
+            title: `${service.title} Services — Ceasiun`,
+            description: service.description,
+            url: `/services/${slug}`,
+            type: "website",
+        },
+    };
+}
 
 import {
     SiReact,
@@ -460,8 +478,8 @@ const serviceLogosMap: Record<string, any[]> = {
     "app-development": appDevelopmentTechLogos,
 };
 
-export default function RoutePage() {
-    const { slug } = useParams<{ slug: string }>();
+export default async function RoutePage({ params }: Props) {
+    const { slug } = await params;
     const service = services.find((item) => item.slug === slug);
 
     if (!service) {
@@ -489,6 +507,34 @@ export default function RoutePage() {
 
     return (
         <Layout>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: JSON.stringify({
+                        "@context": "https://schema.org",
+                        "@type": "Service",
+                        name: `${service.title} Services`,
+                        description: service.description,
+                        provider: { "@type": "Organization", name: "Ceasiun", url: "https://ceasiun.com" },
+                        url: `https://ceasiun.com/services/${service.slug}`,
+                        areaServed: { "@type": "Country", name: "Pakistan" },
+                    }).replace(/</g, "\\u003c"),
+                }}
+            />
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: JSON.stringify({
+                        "@context": "https://schema.org",
+                        "@type": "BreadcrumbList",
+                        itemListElement: [
+                            { "@type": "ListItem", position: 1, name: "Home", item: "https://ceasiun.com" },
+                            { "@type": "ListItem", position: 2, name: "Services", item: "https://ceasiun.com/services" },
+                            { "@type": "ListItem", position: 3, name: service.title, item: `https://ceasiun.com/services/${service.slug}` },
+                        ],
+                    }).replace(/</g, "\\u003c"),
+                }}
+            />
             {/* Service Detail Intro Hero */}
             <section className="service-detail-hero">
                 <ShapeGrid

@@ -198,49 +198,6 @@ test("the shared dashboard renders connected demo records", async ({
     ).toBeVisible();
 });
 
-test("demo administrator can see and reset the local workspace", async ({
-    page,
-}) => {
-    await page.goto("/dashboard/admin-demo");
-    await expect(
-        page.getByRole("heading", { name: "Demo workspace" }),
-    ).toBeVisible();
-    await expect(page.getByText("Local development file")).toBeVisible();
-    await expect(page.getByLabel("Test as another employee")).toBeVisible();
-});
-
-test("demo administrator explains when local demo controls are disabled", async ({
-    page,
-}) => {
-    await page.route("**/api/team/demo", async (route) =>
-        route.fulfill({
-            status: 200,
-            contentType: "application/json",
-            body: JSON.stringify({ mode: "database", demoEnabled: false }),
-        }),
-    );
-
-    await page.goto("/dashboard/admin-demo");
-    await expect(
-        page.getByRole("heading", { name: "Demo workspace" }),
-    ).toBeVisible();
-    await expect(
-        page.getByText(
-            "Demo controls are disabled while the workspace is using database mode.",
-        ),
-    ).toBeVisible();
-    await expect(page.getByText("Current demo user")).toHaveCount(0);
-});
-
-test("team sidebar opens the demo workspace", async ({ page }) => {
-    await page.goto("/dashboard");
-    await page.getByRole("link", { name: "Demo Workspace" }).click();
-    await expect(page).toHaveURL(/\/dashboard\/admin-demo$/);
-    await expect(
-        page.getByRole("heading", { name: "Demo workspace" }),
-    ).toBeVisible();
-});
-
 test("inquiries workspace renders demo inquiry dates", async ({ page }) => {
     await page.goto("/dashboard/inquiries");
     await expect(page.getByText("Total inquiries")).toBeVisible();

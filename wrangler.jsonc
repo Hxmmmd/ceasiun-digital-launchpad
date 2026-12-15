@@ -2,11 +2,33 @@
     "$schema": "./node_modules/wrangler/config-schema.json",
     "name": "ceasiun",
     "main": ".open-next/worker.js",
-    "upload_source_maps": true,
+    // Keep OpenNext's dynamically imported server handler as a separate module.
+    // Bundling it into the entry point makes Worker startup exceed Cloudflare's limit.
+    "no_bundle": true,
+    "find_additional_modules": true,
+    "rules": [
+        {
+            "type": "ESModule",
+            "globs": [
+                "cloudflare/**/*.js",
+                "cloudflare/**/*.mjs",
+                ".build/**/*.js",
+                "middleware/**/*.mjs",
+                "server-functions/default/handler.mjs",
+            ],
+            "fallthrough": true,
+        },
+    ],
+    "upload_source_maps": false,
     "compatibility_date": "2026-11-25",
     "compatibility_flags": ["nodejs_compat"],
     "vars": {
         "PDF_BROWSER_PROVIDER": "cloudflare",
+        // Set to "true" to enable authentication (login, dashboard, all private APIs).
+        // Default false = maintenance mode — nobody can log in or access private routes.
+        "NEXT_PUBLIC_AUTH_ENABLED": "true",
+        "RESEND_AUTH_TEMPLATE_ID": "verification-code-1",
+        "RESEND_RESET_TEMPLATE_ID": "ceasiun-password-reset-1",
     },
     "browser": {
         "binding": "BROWSER",
@@ -15,6 +37,12 @@
         "directory": ".open-next/assets",
         "binding": "ASSETS",
     },
+    "r2_buckets": [
+        {
+            "binding": "CEASIUN_PRIVATE_FILES",
+            "bucket_name": "ceasiun-private-user-files",
+        },
+    ],
     "observability": {
         "enabled": true,
     },

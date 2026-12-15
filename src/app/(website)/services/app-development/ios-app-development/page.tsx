@@ -5,10 +5,12 @@ import { Layout, CTA } from "@/components/site";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "iOS App Development | Ceasiun",
+  title: "iOS App Development — Ceasiun",
   description:
     "End-to-end iOS app development for iPhone and iPad by Ceasiun. From design and development to App Store launch using React Native.",
+    alternates: { canonical: "/services/app-development/ios-app-development" },
 };
+
 
 const capabilities = [
   {

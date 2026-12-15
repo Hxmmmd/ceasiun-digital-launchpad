@@ -5,7 +5,9 @@ import { CTA, Layout, PageIntro } from "@/components/site";
 export const metadata: Metadata = {
   title: "Products — Ceasiun",
   description: "Digital products by Ceasiun — focused tools built around recurring industry problems in invoicing, project management, and digital operations.",
+    alternates: { canonical: "/products" },
 };
+
 import { Button } from "@/components/ui/button";
 import { products } from "@/data/products";
 

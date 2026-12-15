@@ -301,12 +301,15 @@ function ProcessNode({
   return (
     <div className={wrapperClass}>
       <div
+        role="button"
+        tabIndex={0}
         className={`timeline-node ${isActive ? "is-active" : ""}`}
         onMouseEnter={onHoverStart}
         onMouseLeave={onHoverEnd}
         onFocus={onHoverStart}
         onBlur={onHoverEnd}
         onClick={onToggle}
+        onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onToggle(); } }}
         aria-haspopup="dialog"
         aria-expanded={isActive}
         aria-label={`Stage ${stage.step}: ${stage.title}. Click to view details.`}
@@ -398,7 +401,7 @@ export default function ProcessTimeline() {
           1. Desktop Layout (Single Row: 6 Stages with 5 Connectors: >= 1024px)
           Discussion → Planning → Execute → Review → Delivery → Support
           ==================================================================== */}
-      <div className="timeline-desktop" role="list">
+      <div className="timeline-desktop" role="group">
         {processStages.map((stage, index) => {
           const isLast = index === processStages.length - 1;
           const isActive = activeStageId === stage.id;
@@ -437,7 +440,7 @@ export default function ProcessTimeline() {
           Down: Review (04) ↓ Delivery (05) on left
           Row 3: Delivery (05) → Support (06)
           ==================================================================== */}
-      <div className="timeline-tablet" role="list">
+      <div className="timeline-tablet" role="group">
         {/* Row 1: Discussion (01) → Planning (02) */}
         <div className="timeline-tablet-row">
           <ProcessNode
@@ -539,7 +542,7 @@ export default function ProcessTimeline() {
           3. Mobile Layout (Vertical Timeline Stack: <= 640px)
           Discussion ↓ Planning ↓ Execute ↓ Review ↓ Delivery ↓ Support
           ==================================================================== */}
-      <div className="timeline-mobile" role="list">
+      <div className="timeline-mobile" role="group">
         <div className="timeline-tablet-row">
           <ProcessNode
             stage={processStages[0]}

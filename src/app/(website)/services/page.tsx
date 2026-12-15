@@ -2,14 +2,16 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { CTA, Layout } from "@/components/site";
 import { samples } from "@/data/site-data";
-import { InteractiveServiceExplorer } from "@/components/page-components/InteractiveServiceExplorer";
+import { ServiceExplorer } from "@/components/page-components/ServiceExplorer";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
     title: "Services — Ceasiun",
     description:
         "Ten specialist practices, connected around the outcomes your business needs.",
+    alternates: { canonical: "/services" },
 };
+
 
 export default function ServicesPage() {
     return (
@@ -24,16 +26,15 @@ export default function ServicesPage() {
                         <em>fragmentation.</em>
                     </h1>
                     <p className="about-hero-copy">
-                        Ten specialist practices, connected around the outcomes
-                        your business needs. Select a service to explore it.
+                        Technology development, digital marketing, branding, creative design, AI automation, and managed services — all under one team, coordinated around your business objectives.
                     </p>
                 </div>
             </section>
 
-            {/* ── Service explorer ──────────────────────────────────────────────── */}
+            {/* ── Service cards ─────────────────────────────────────────────────── */}
             <section className="new-section">
                 <div className="shell">
-                    <InteractiveServiceExplorer />
+                    <ServiceExplorer />
                 </div>
             </section>
 

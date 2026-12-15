@@ -3,6 +3,10 @@ import { prisma } from "@/lib/prisma";
 import { getUserManagementActor } from "@/lib/team-user-management";
 import { decryptPrivateBytes } from "@/lib/private-user-data";
 import { isProtectedSuperAdmin } from "@/lib/team-user-management";
+import {
+    deletePrivateUserFile,
+    readPrivateUserFile,
+} from "@/lib/private-user-files.server";
 
 type Context = { params: Promise<{ userId: string; fileId: string }> };
 
@@ -16,7 +20,16 @@ export async function GET(_request: NextRequest, { params }: Context) {
     });
     if (!file)
         return NextResponse.json({ error: "File not found." }, { status: 404 });
-    const contents = decryptPrivateBytes(file.contents);
+    const contents = file.objectKey
+        ? await readPrivateUserFile(file.objectKey)
+        : file.contents
+          ? decryptPrivateBytes(file.contents)
+          : null;
+    if (!contents)
+        return NextResponse.json(
+            { error: "File contents not found." },
+            { status: 404 },
+        );
     return new NextResponse(contents, {
         headers: {
             "Content-Type": file.contentType,
@@ -35,7 +48,7 @@ export async function DELETE(_request: NextRequest, { params }: Context) {
     const { userId, fileId } = await params;
     const target = await prisma.user.findUnique({
         where: { id: userId },
-        select: { id: true, email: true, role: true },
+        select: { id: true, email: true, isBootstrapAdmin: true },
     });
     if (!target)
         return NextResponse.json({ error: "User not found." }, { status: 404 });
@@ -48,7 +61,7 @@ export async function DELETE(_request: NextRequest, { params }: Context) {
         );
     const file = await prisma.privateUserFile.findFirst({
         where: { id: fileId, userId },
-        select: { id: true, kind: true },
+        select: { id: true, kind: true, objectKey: true },
     });
     if (!file)
         return NextResponse.json({ error: "File not found." }, { status: 404 });
@@ -63,5 +76,7 @@ export async function DELETE(_request: NextRequest, { params }: Context) {
             },
         }),
     ]);
+    if (file.objectKey)
+        await deletePrivateUserFile(file.objectKey).catch(() => undefined);
     return NextResponse.json({ ok: true });
 }

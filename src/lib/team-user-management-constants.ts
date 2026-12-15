@@ -1,4 +1,8 @@
-export const ACCOUNT_ROLES = [
+export const ACCOUNT_TYPES = ["Admin", "Regular User", "Client"] as const;
+export type AccountType = (typeof ACCOUNT_TYPES)[number];
+
+// UI choices only. These are not persisted as auth roles or permissions.
+export const BUSINESS_ROLE_OPTIONS = [
     "Admin",
     "Manager",
     "Sales Representative",

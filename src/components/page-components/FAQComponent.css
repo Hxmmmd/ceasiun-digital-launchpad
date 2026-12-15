@@ -34,7 +34,7 @@
 }
 
 .faq-header h2 {
-    max-width: 8ch;
+    max-width: 12ch;
     margin: 1rem 0 0;
     font: 650 clamp(2rem, 4vw, 3.7rem)/.96 var(--font-display);
     letter-spacing: -.06em;

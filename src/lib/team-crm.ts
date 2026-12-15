@@ -2,8 +2,7 @@ import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import auth from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { getDemoActor } from "@/lib/demo-actor";
-import { isDemoMode } from "@/lib/business-data-mode";
+import { isAuthEnabled } from "@/lib/auth-maintenance";
 
 export type CrmActor = {
     id: string;
@@ -16,14 +15,8 @@ export async function getCrmActor(): Promise<
     | { actor: CrmActor; response?: never }
     | { actor?: never; response: NextResponse }
 > {
-    if (isDemoMode()) {
-        const demo = await getDemoActor();
-        if (!demo) return { response: NextResponse.json({ error: "Demo actor unavailable." }, { status: 503 }) };
-        const allowed = ["Super Admin", "Admin", "Manager", "Sales Representative"];
-        if (!allowed.includes(demo.role)) return { response: NextResponse.json({ error: "You do not have access to the CRM." }, { status: 403 }) };
-        const canManageTeam = ["Super Admin", "Admin", "Manager"].includes(demo.role);
-        return { actor: { id: demo.id, role: demo.role, canManageTeam, canManageAssignments: canManageTeam } };
-    }
+    if (!isAuthEnabled)
+        return { response: NextResponse.json({ error: "Authentication is temporarily unavailable." }, { status: 503 }) };
     const session = await auth.api.getSession({ headers: await headers() });
     if (!session) {
         return {
@@ -35,9 +28,19 @@ export async function getCrmActor(): Promise<
     }
     const user = await prisma.user.findUnique({
         where: { id: session.user.id },
-        select: { id: true, role: true, isActive: true },
+        select: {
+            id: true,
+            role: true,
+            isActive: true,
+            mustChangePassword: true,
+            twoFactorEnabled: true,
+        },
     });
-    if (!user?.isActive) {
+    if (
+        !user?.isActive ||
+        user.mustChangePassword ||
+        !user.twoFactorEnabled
+    ) {
         return {
             response: NextResponse.json(
                 { error: "Your account cannot access the CRM." },
@@ -45,12 +48,8 @@ export async function getCrmActor(): Promise<
             ),
         };
     }
-    const role = user.role || "";
-    if (
-        !["Super Admin", "Admin", "Manager", "Sales Representative"].includes(
-            role,
-        )
-    ) {
+    const role = user.role || "user";
+    if (role !== "admin") {
         return {
             response: NextResponse.json(
                 { error: "You do not have access to the CRM." },
@@ -58,7 +57,7 @@ export async function getCrmActor(): Promise<
             ),
         };
     }
-    const canManageTeam = ["Super Admin", "Admin", "Manager"].includes(role);
+    const canManageTeam = true;
     return {
         actor: {
             id: user.id,

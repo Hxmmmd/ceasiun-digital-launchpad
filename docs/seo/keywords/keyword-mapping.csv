@@ -1,0 +1,31 @@
+page_url,page_type,primary_keyword,secondary_keywords,meta_title_target,h1_target,content_status
+/,homepage,digital agency Pakistan,"web development company Pakistan,mobile app development Pakistan","Ceasiun — Digital Agency & Technology Partner, Pakistan","We build digital products that grow your business",exists
+/services/web-development,service,web development company Pakistan,"custom website design Pakistan,website development services","Web Development Services Pakistan — Ceasiun","Web Development Services",exists
+/services/app-development,service,mobile app development company Pakistan,"React Native development,iOS Android app","Mobile App Development Pakistan — Ceasiun","Mobile App Development",exists
+/services/app-development/ios-app-development,service-sub,iOS app development company,"iOS development services Pakistan","iOS App Development Services — Ceasiun","iOS App Development",exists
+/services/app-development/android-development,service-sub,Android app development Pakistan,"Android development services","Android App Development Services — Ceasiun","Android App Development",exists
+/services/web-development/shopify-ecommerce-development,service-sub,Shopify development Pakistan,"Shopify store setup,e-commerce development","Shopify E-commerce Development Pakistan — Ceasiun","Shopify E-commerce Development",exists
+/services/automation,service,AI automation services,"business process automation,AI agents","AI & Automation Services Pakistan — Ceasiun","AI & Automation Services",exists
+/services/security,service,cybersecurity services small business,"website security Pakistan,cyber protection","Cybersecurity Services Pakistan — Ceasiun","Cyber Security Services",exists
+/services/managed,service,managed IT services provider,"DevOps consulting Pakistan,IT outsourcing","Managed IT Services Pakistan — Ceasiun","Managed IT Services",exists
+/services/branding,service,branding agency Pakistan,"logo design Pakistan,brand identity","Branding Agency Pakistan — Ceasiun","Branding Services",exists
+/services/design,service,graphic design agency Pakistan,"UI UX design,web design","Graphic Design Agency Pakistan — Ceasiun","Design Services",exists
+/services/marketing,service,digital marketing agency Pakistan,"SEO services,paid advertising Pakistan","Digital Marketing Agency Pakistan — Ceasiun","Digital Marketing Services",exists
+/services/social,service,social media management agency Pakistan,"social media marketing Pakistan","Social Media Management Pakistan — Ceasiun","Social Media Management",exists
+/blog,blog-index,digital agency blog Pakistan,"web development blog,tech insights","Insights & Resources — Ceasiun Blog","Insights & Resources",exists
+/blog/custom-website-vs-website-builder,blog,custom website vs website builder,"WordPress vs Squarespace,website platform comparison","Custom Website vs Website Builder: Which Is Right for Your Business? — Ceasiun","Custom Website vs Website Builder",exists
+/blog/why-your-business-website-isnt-generating-leads,blog,why website not generating leads,"website lead generation,conversion optimisation","Why Your Business Website Isn't Generating Leads — Ceasiun","Why Your Business Website Isn't Generating Leads",exists
+/blog/how-to-choose-a-web-development-company,blog,how to choose web development company,"hire web developer Pakistan,web development vetting","How to Choose a Web Development Company — Ceasiun","How to Choose a Web Development Company",exists
+/blog/how-much-does-mobile-app-development-cost,blog,how much does mobile app development cost,"app development pricing Pakistan,app build budget","How Much Does Mobile App Development Cost in 2025? — Ceasiun","How Much Does Mobile App Development Cost?",exists
+/blog/what-is-react-native-business-guide,blog,what is React Native,"React Native vs native app,cross-platform app","What Is React Native? A Business Owner's Guide — Ceasiun","What Is React Native?",exists
+/blog/react-native-vs-flutter-business-comparison,blog,React Native vs Flutter,"cross-platform framework comparison,app development framework","React Native vs Flutter: Which Should Your Business Choose? — Ceasiun","React Native vs Flutter",exists
+/blog/which-business-processes-should-you-automate-first,blog,which business processes to automate,"business automation priorities,workflow automation","Which Business Processes Should You Automate First? — Ceasiun","Which Business Processes Should You Automate First?",exists
+/blog/what-are-ai-agents-business-guide,blog,what are AI agents,"AI agents for business,AI automation guide","What Are AI Agents? A Business Owner's Guide — Ceasiun","What Are AI Agents?",exists
+/blog/how-to-protect-your-business-website-from-cyber-attacks,blog,how to protect business website cyber attacks,"website security checklist,cyber attack prevention","How to Protect Your Business Website from Cyber Attacks — Ceasiun","How to Protect Your Business Website from Cyber Attacks",exists
+/blog/what-is-managed-it-services,blog,what is managed IT services,"managed services provider,IT outsourcing guide","What Is Managed IT Services? — Ceasiun","What Is Managed IT Services?",exists
+/blog/what-is-devops-explained,blog,what is DevOps,"DevOps for business,CI/CD explained","What Is DevOps? Plain-English Explanation — Ceasiun","What Is DevOps?",exists
+/blog/managed-it-services-vs-in-house-it-team,blog,managed IT services vs in-house IT,"outsource IT vs hire IT,IT team comparison","Managed IT Services vs In-House IT Team — Ceasiun","Managed IT Services vs In-House IT Team",exists
+/blog/brand-identity-vs-logo-design,blog,brand identity vs logo design,"brand vs logo difference,branding guide","Brand Identity vs Logo Design: What's the Difference? — Ceasiun","Brand Identity vs Logo Design",exists
+/about,about,about Ceasiun digital agency,"Ceasiun team,Pakistan digital agency","About Ceasiun — Digital Agency Pakistan","About Ceasiun",exists
+/contact,contact,contact digital agency Pakistan,"hire digital agency,get a quote Pakistan","Contact Ceasiun — Start Your Project","Contact Us",exists
+/work,portfolio,digital agency portfolio Pakistan,"web design portfolio,app development portfolio","Our Work — Ceasiun Digital Projects","Our Work",exists

@@ -16,7 +16,9 @@ export const metadata: Metadata = {
     title: "Careers — Ceasiun",
     description:
         "Join the Ceasiun team. We're building a connected digital agency where specialists do serious work with people who care about details.",
+    alternates: { canonical: "/careers" },
 };
+
 
 const values = [
     {
@@ -57,8 +59,8 @@ const hiringSteps = [
     {
         icon: Layers,
         step: "03",
-        label: "Work sample",
-        desc: "A small, paid task relevant to the role.",
+        label: "Assessment",
+        desc: "A short, relevant task or discussion based on the role you're applying for.",
     },
     {
         icon: CheckCircle2,

@@ -46,6 +46,16 @@ export type JobApplication = {
     resumeDataUrl: string;
     coverLetter: string;
     internalNotes: string;
+    // Affiliate-specific fields
+    country?: string;
+    city?: string;
+    outreachArea?: string;
+    experienceLevel?: string;
+    businessTypes?: string[];
+    serviceComfort?: string[];
+    acquisitionStrategy?: string;
+    motivation?: string;
+    additionalInfo?: string;
 };
 
 export const INQUIRY_STORAGE_KEY = "ceasiun_contact_submissions";

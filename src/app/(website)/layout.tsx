@@ -1,7 +1,14 @@
+import { ChatWidget } from "@/components/chatbot/ChatWidget";
+
 export default function WebsiteLayout({
-  children,
+    children,
 }: {
-  children: React.ReactNode;
+    children: React.ReactNode;
 }) {
-  return <>{children}</>;
+    return (
+        <>
+            {children}
+            <ChatWidget />
+        </>
+    );
 }

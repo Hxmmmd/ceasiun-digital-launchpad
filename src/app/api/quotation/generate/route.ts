@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isAuthEnabled } from "@/lib/auth-maintenance";
 import React from "react";
 import { ceasiunLogoDataUrl } from "@/lib/ceasiun-logo";
 import { QuotationDocument } from "@/app/(dashboards)/dashboard/quotation/QuotationDocument";
@@ -15,6 +16,8 @@ export const runtime = "nodejs";
 export const maxDuration = 60;
 
 export async function POST(req: NextRequest) {
+    if (!isAuthEnabled)
+        return NextResponse.json({ error: "Authentication is temporarily unavailable." }, { status: 503 });
     const parsed = await parseJsonBody(req, QuotationSchema);
     if (!parsed.ok) return parsed.response;
     const quote = parsed.data as Quotation;

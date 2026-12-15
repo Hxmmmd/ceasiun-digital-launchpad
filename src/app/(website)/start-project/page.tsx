@@ -2,7 +2,7 @@
 import "./start-project.css";
 import { createPortal } from "react-dom";
 import { PremiumSelect } from "@/components/ui/premium-select";
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import {
     ArrowLeft,
@@ -2389,7 +2389,7 @@ const contactContent = {
 const WA_HELP_MESSAGE =
     "Hi Ceasiun, I'm interested in your services, but I'm not sure which solution would be right for my business. I'd like some guidance.";
 
-export default function StartProjectPage() {
+function StartProjectPageInner() {
     const searchParams = useSearchParams();
     const search = { service: searchParams.get("service") ?? "" };
     const [submitted, setSubmitted] = useState(false);
@@ -2493,5 +2493,13 @@ export default function StartProjectPage() {
                 ))}
             </section>
         </Layout>
+    );
+}
+
+export default function StartProjectPage() {
+    return (
+        <Suspense>
+            <StartProjectPageInner />
+        </Suspense>
     );
 }

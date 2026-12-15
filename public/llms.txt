@@ -1,0 +1,57 @@
+# Ceasiun
+
+> Ceasiun is a full-service digital agency and technology partner helping traditional businesses, startups, and established companies build, improve, automate, and grow their digital operations.
+
+## About
+
+Ceasiun provides end-to-end digital services across web development, mobile app development, AI automation, cybersecurity, branding, social media management, and managed IT services. We work with businesses internationally, with roots in Pakistan.
+
+## Services
+
+- **Website Development**: Custom websites, web applications, e-commerce platforms, and ongoing website management. Stack: Next.js, React, WordPress, Shopify.
+- **Mobile App Development**: iOS and Android apps using React Native for cross-platform development, as well as native development.
+- **AI Automation**: Custom AI agents, chatbots, workflow automation, CRM integrations, and AI-powered business tools.
+- **Cyber Security**: Penetration testing, vulnerability assessments, WAF setup, security monitoring, and incident response.
+- **Branding**: Brand strategy, visual identity, logo design, typography systems, and brand guidelines.
+- **Social Media Management**: Content strategy, content creation, publishing, inbox management, and paid campaigns.
+- **Digital Marketing**: SEO, Google Ads, Meta Ads, lead generation, and marketing analytics.
+- **Managed IT Services**: DevOps, system administration, network administration, cloud infrastructure, and infrastructure management.
+
+## Key Pages
+
+- Homepage: https://ceasiun.com
+- Services overview: https://ceasiun.com/services
+- Web Development: https://ceasiun.com/services/web-development
+- App Development: https://ceasiun.com/services/app-development
+- AI Automation: https://ceasiun.com/services/automation
+- Cyber Security: https://ceasiun.com/services/security
+- Branding: https://ceasiun.com/services/branding
+- Managed IT: https://ceasiun.com/services/managed
+- Blog / Insights: https://ceasiun.com/blog
+- Contact: https://ceasiun.com/contact
+- Start a Project: https://ceasiun.com/start-project
+
+## Blog Topics
+
+The Ceasiun blog publishes practical articles across:
+- Web development and website strategy
+- Mobile app development and cross-platform development
+- AI automation and business process automation
+- Cybersecurity for small and medium businesses
+- Branding and brand identity
+- Managed IT services and DevOps
+- Digital marketing and social media
+
+## Target Customers
+
+- Small and medium businesses needing digital infrastructure
+- Startups building their first digital product
+- Traditional businesses transitioning to digital operations
+- Growing companies needing scalable technology and automation
+- Businesses seeking a reliable technology partner for ongoing operations
+
+## Contact
+
+Website: https://ceasiun.com
+Start a project: https://ceasiun.com/start-project
+Contact form: https://ceasiun.com/contact

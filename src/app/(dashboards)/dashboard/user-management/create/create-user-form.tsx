@@ -5,6 +5,7 @@ import { DatePickerInput } from "@/components/ui/date-picker-input";
 import {
     useEffect,
     useMemo,
+    useRef,
     useState,
     type FormEvent,
     type ReactNode,
@@ -21,16 +22,24 @@ import {
     ShieldCheck,
 } from "lucide-react";
 import {
-    ACCOUNT_ROLES,
+    ACCOUNT_TYPES,
+    BUSINESS_ROLE_OPTIONS,
     ADMIN_SPECIALIZATIONS,
     EMPLOYEE_CATEGORIES,
 } from "@/lib/team-user-management-constants";
+import { PasswordRequirements } from "@/components/auth/PasswordRequirements";
+import {
+    isPasswordPolicySatisfied,
+    PASSWORD_MAX_LENGTH,
+    PASSWORD_MIN_LENGTH,
+    PASSWORD_POLICY_ERROR,
+} from "@/lib/password-policy";
 
 const steps = [
     "Personal",
     "Contact & address",
     "Identity",
-    "Account type",
+    "Account & role",
     "Professional",
     "Security",
     "Review",
@@ -57,7 +66,10 @@ type Uploads = {
 };
 
 const initial: Values = {
-    role: "Employee",
+    accountType: "Regular User",
+    primaryRole: "TEAM",
+    teamDesignation: "",
+    businessRole: "Employee",
     firstName: "",
     lastName: "",
     email: "",
@@ -88,13 +100,15 @@ const initial: Values = {
     organizationId: "",
     newOrganizationName: "",
     organizationWebsite: "",
-    clientPortalRole: "Client Member",
+    clientPortalRole: "CLIENT_MEMBER",
+    clientProjectIds: "",
     clientJobTitle: "",
     clientDepartment: "",
     clientNotes: "",
     password: "",
     confirmPassword: "",
     isActive: "true",
+    verifyEmailIndependently: "false",
 };
 
 function Field({
@@ -125,6 +139,8 @@ function TextField({
     type = "text",
     placeholder,
     autoComplete,
+    minLength,
+    maxLength,
 }: {
     label: string;
     value: string;
@@ -133,6 +149,8 @@ function TextField({
     type?: string;
     placeholder?: string;
     autoComplete?: string;
+    minLength?: number;
+    maxLength?: number;
 }) {
     return (
         <Field label={label} required={required}>
@@ -152,6 +170,8 @@ function TextField({
                     onChange={(event) => onChange(event.target.value)}
                     placeholder={placeholder}
                     autoComplete={autoComplete}
+                    minLength={minLength}
+                    maxLength={maxLength}
                 />
             )}
         </Field>
@@ -201,24 +221,55 @@ export default function CreateUserForm() {
     const [organizations, setOrganizations] = useState<
         { id: string; name: string }[]
     >([]);
+    const [organizationProjects, setOrganizationProjects] = useState<
+        { id: string; name: string }[]
+    >([]);
     const [creatingOrganization, setCreatingOrganization] = useState(false);
+    const [pendingVerification, setPendingVerification] = useState<{
+        id: string;
+        email: string;
+    } | null>(null);
+    const [verificationCode, setVerificationCode] = useState("");
+    const [verifyingEmail, setVerifyingEmail] = useState(false);
+    const [verificationCooldown, setVerificationCooldown] = useState(0);
+    const requestInFlight = useRef(false);
 
     const set = (key: string, value: string) =>
         setValues((previous) => ({ ...previous, [key]: value }));
     useEffect(() => {
-        if (values.role !== "Client") return;
-        const timer = setTimeout(() => {
-            fetch(
-                `/api/team/user-management?organizations=1&q=${encodeURIComponent(orgQuery)}`,
-                { cache: "no-store" },
-            )
-                .then((response) =>
-                    response.ok ? response.json() : { organizations: [] },
-                )
-                .then((result) => setOrganizations(result.organizations));
-        }, 250);
+        if (verificationCooldown <= 0) return;
+        const timer = setTimeout(
+            () => setVerificationCooldown((value) => value - 1),
+            1000,
+        );
         return () => clearTimeout(timer);
-    }, [values.role, orgQuery]);
+    }, [verificationCooldown]);
+
+    useEffect(() => {
+        if (
+            values.primaryRole !== "CLIENT" ||
+            !values.organizationId ||
+            creatingOrganization
+        ) {
+            setOrganizationProjects([]);
+            return;
+        }
+        let active = true;
+        void fetch(
+            `/api/team/user-management?projectsForOrg=${encodeURIComponent(values.organizationId)}`,
+            { cache: "no-store" },
+        )
+            .then((response) => response.json())
+            .then((data) => {
+                if (active) setOrganizationProjects(data.projects || []);
+            })
+            .catch(() => {
+                if (active) setOrganizationProjects([]);
+            });
+        return () => {
+            active = false;
+        };
+    }, [values.primaryRole, values.organizationId, creatingOrganization]);
 
     const stepsAllowed = useMemo(() => furthest, [furthest]);
     function validateCurrentStep() {
@@ -226,8 +277,8 @@ export default function CreateUserForm() {
             0: ["firstName"],
             1: ["email", "phone", "addressLine", "city", "country"],
             2: [],
-            3: ["role"],
-            4: values.role === "Employee" ? ["employeeCategory"] : [],
+            3: ["primaryRole"],
+            4: [],
             5: ["password", "confirmPassword"],
             6: [],
         };
@@ -236,6 +287,20 @@ export default function CreateUserForm() {
         );
         if (missing)
             return `Please complete ${missing.replace(/([A-Z])/g, " $1").toLowerCase()}.`;
+        if (
+            step === 3 &&
+            values.primaryRole === "TEAM" &&
+            !values.teamDesignation
+        )
+            return "Select a team designation.";
+        if (
+            step === 3 &&
+            values.primaryRole === "CLIENT" &&
+            !creatingOrganization &&
+            organizationProjects.length > 0 &&
+            !values.clientProjectIds
+        )
+            return "Select at least one project for this client account.";
         if (
             step === 1 &&
             (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email) ||
@@ -246,29 +311,16 @@ export default function CreateUserForm() {
             return "Enter a valid email address and international phone number, including the country code.";
         if (
             step === 4 &&
-            values.role === "Admin" &&
-            values.adminSpecialization === "Custom" &&
-            !values.customAdminSpecialization.trim()
+            values.accountType === "Client" &&
+            (creatingOrganization
+                ? !values.newOrganizationName.trim()
+                : !values.organizationId)
         )
-            return "Enter the custom administrative specialization.";
-        if (
-            step === 4 &&
-            values.role === "Client" &&
-            !values.organizationId &&
-            !values.newOrganizationName.trim()
-        )
-            return "Choose an existing organization or add a new one.";
-        if (
-            step === 4 &&
-            values.role === "Employee" &&
-            values.employeeCategory === "Other / Custom" &&
-            !values.customEmployeeCategory.trim()
-        )
-            return "Enter the custom employee category.";
+            return "Choose an existing client organization or enter a new organization name.";
         if (step === 5 && values.password !== values.confirmPassword)
             return "The passwords do not match.";
-        if (step === 5 && values.password.length < 12)
-            return "Use at least 12 characters for the initial password.";
+        if (step === 5 && !isPasswordPolicySatisfied(values.password))
+            return PASSWORD_POLICY_ERROR;
         return "";
     }
 
@@ -286,11 +338,13 @@ export default function CreateUserForm() {
 
     async function submit(event: FormEvent) {
         event.preventDefault();
+        if (requestInFlight.current) return;
         const message = validateCurrentStep();
         if (message) {
             setError(message);
             return;
         }
+        requestInFlight.current = true;
         setSaving(true);
         setError("");
         const profile = Object.fromEntries(
@@ -312,6 +366,16 @@ export default function CreateUserForm() {
                 throw new Error(
                     result.error || "Could not create the account.",
                 );
+            if (result.emailVerificationRequired) {
+                setPendingVerification({
+                    id: result.id,
+                    email: values.email.trim().toLowerCase(),
+                });
+                setVerificationCooldown(30);
+                requestInFlight.current = false;
+                setSaving(false);
+                return;
+            }
             router.push(`/dashboard/user-management/${result.id}`);
         } catch (reason) {
             setError(
@@ -319,7 +383,77 @@ export default function CreateUserForm() {
                     ? reason.message
                     : "Could not create the account.",
             );
+            requestInFlight.current = false;
             setSaving(false);
+        }
+    }
+
+    async function verifyCreatedEmail(event: FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+        if (!pendingVerification || requestInFlight.current) return;
+        requestInFlight.current = true;
+        setVerifyingEmail(true);
+        setError("");
+        try {
+            const response = await fetch(
+                "/api/team/user-management/verify-email",
+                {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        email: pendingVerification.email,
+                        otp: verificationCode,
+                    }),
+                },
+            );
+            const result = await response.json();
+            if (!response.ok)
+                throw new Error(result.error || "Could not verify this email.");
+            router.push(`/dashboard/user-management/${pendingVerification.id}`);
+        } catch (cause) {
+            setError(
+                cause instanceof Error
+                    ? cause.message
+                    : "Could not verify this email.",
+            );
+        } finally {
+            requestInFlight.current = false;
+            setVerifyingEmail(false);
+        }
+    }
+
+    async function resendCreatedEmailCode() {
+        if (
+            !pendingVerification ||
+            verificationCooldown > 0 ||
+            requestInFlight.current
+        )
+            return;
+        requestInFlight.current = true;
+        setError("");
+        setVerifyingEmail(true);
+        try {
+            const response = await fetch(
+                "/api/team/user-management/resend-verification",
+                {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ userId: pendingVerification.id }),
+                },
+            );
+            const result = await response.json();
+            if (!response.ok)
+                throw new Error(result.error || "Could not resend the code.");
+            setVerificationCooldown(30);
+        } catch (cause) {
+            setError(
+                cause instanceof Error
+                    ? cause.message
+                    : "Could not resend the code.",
+            );
+        } finally {
+            requestInFlight.current = false;
+            setVerifyingEmail(false);
         }
     }
 
@@ -345,6 +479,77 @@ export default function CreateUserForm() {
             </span>
         </Field>
     );
+
+    if (pendingVerification)
+        return (
+            <main className="um-page">
+                <div className="um-page-head">
+                    <div>
+                        <p className="um-eyebrow">EMAIL OWNERSHIP</p>
+                        <h1>Verify this email address</h1>
+                        <p className="um-subtitle">
+                            A six-digit code was sent to{" "}
+                            {pendingVerification.email}. Ask the client for the
+                            code, then enter it here. The code expires in five
+                            minutes.
+                        </p>
+                    </div>
+                </div>
+                <form className="um-form-panel" onSubmit={verifyCreatedEmail}>
+                    <div className="um-form-grid">
+                        <Field label="Verification code" required>
+                            <input
+                                inputMode="numeric"
+                                autoComplete="one-time-code"
+                                maxLength={6}
+                                pattern="[0-9]{6}"
+                                value={verificationCode}
+                                onChange={(event) =>
+                                    setVerificationCode(
+                                        event.target.value
+                                            .replace(/\D/g, "")
+                                            .slice(0, 6),
+                                    )
+                                }
+                                required
+                            />
+                        </Field>
+                    </div>
+                    {error && (
+                        <div className="um-error" role="alert">
+                            {error}
+                        </div>
+                    )}
+                    <footer className="um-form-footer">
+                        <button
+                            type="button"
+                            className="um-button um-button-quiet"
+                            onClick={resendCreatedEmailCode}
+                            disabled={
+                                verifyingEmail || verificationCooldown > 0
+                            }
+                        >
+                            {verificationCooldown > 0
+                                ? `Resend code in ${verificationCooldown}s`
+                                : "Resend code"}
+                        </button>
+                        <span>
+                            The account remains unverified until the code is
+                            accepted.
+                        </span>
+                        <button
+                            className="um-button um-button-primary"
+                            disabled={
+                                verifyingEmail || verificationCode.length !== 6
+                            }
+                        >
+                            {verifyingEmail ? "Verifying…" : "Verify email"}
+                            <Check size={16} />
+                        </button>
+                    </footer>
+                </form>
+            </main>
+        );
 
     return (
         <main className="um-page">
@@ -558,24 +763,110 @@ export default function CreateUserForm() {
                     {step === 3 && (
                         <div className="um-form-grid">
                             <SelectField
-                                label="Account type"
-                                value={values.role}
-                                onChange={(v) => {
-                                    set("role", v);
-                                    set("organizationId", "");
+                                label="Primary application role"
+                                value={values.primaryRole}
+                                onChange={(value) => {
+                                    set("primaryRole", value);
+                                    set(
+                                        "accountType",
+                                        value === "CLIENT"
+                                            ? "Client"
+                                            : "Regular User",
+                                    );
+                                    if (value !== "TEAM")
+                                        set("teamDesignation", "");
+                                    if (value !== "CLIENT")
+                                        set("organizationId", "");
                                 }}
-                                options={ACCOUNT_ROLES}
+                                options={[
+                                    "TEAM",
+                                    "CLIENT",
+                                    "AFFILIATE_MARKETER",
+                                ]}
                                 required
                             />
+                            {values.primaryRole === "TEAM" && (
+                                <SelectField
+                                    label="Team designation"
+                                    value={values.teamDesignation}
+                                    onChange={(value) =>
+                                        set("teamDesignation", value)
+                                    }
+                                    options={[
+                                        "MANAGER",
+                                        "GRAPHIC_DESIGNER",
+                                        "WEB_DEVELOPER",
+                                        "MARKETER",
+                                        "SEO_SPECIALIST",
+                                    ]}
+                                    required
+                                />
+                            )}
+                            {values.primaryRole === "CLIENT" && (
+                                <SelectField
+                                    label="Client project role"
+                                    value={values.clientPortalRole}
+                                    onChange={(value) =>
+                                        set("clientPortalRole", value)
+                                    }
+                                    options={["CLIENT_ADMIN", "CLIENT_MEMBER"]}
+                                    required
+                                />
+                            )}
+                            <SelectField
+                                label="Account type"
+                                value={values.accountType}
+                                onChange={(v) => {
+                                    set("accountType", v);
+                                    set(
+                                        "businessRole",
+                                        v === "Client"
+                                            ? "Client"
+                                            : values.businessRole === "Client"
+                                              ? "Employee"
+                                              : values.businessRole,
+                                    );
+                                    set("organizationId", "");
+                                }}
+                                options={ACCOUNT_TYPES.filter(
+                                    (type) => type !== "Admin",
+                                )}
+                                required
+                            />
+                            {values.primaryRole === "CLIENT" ? (
+                                <div className="um-info-card">
+                                    <ShieldCheck size={18} />
+                                    <div>
+                                        <b>Client account access</b>
+                                        <p>
+                                            This account is limited to its
+                                            linked client workspace. It has no
+                                            team or admin permissions.
+                                        </p>
+                                    </div>
+                                </div>
+                            ) : (
+                                <SelectField
+                                    label="Business role (UI only)"
+                                    value={values.businessRole}
+                                    onChange={(v) => {
+                                        set("businessRole", v);
+                                        set("organizationId", "");
+                                    }}
+                                    options={BUSINESS_ROLE_OPTIONS}
+                                    required
+                                />
+                            )}
+                            {/* Legacy account categorization remains visible for compatibility. */}
                             <div className="um-info-card">
                                 <ShieldCheck size={18} />
                                 <div>
-                                    <b>Global account type</b>
+                                    <b>Business roles are display-only</b>
                                     <p>
-                                        This controls Ceasiun account category.
-                                        Client portal roles are assigned
-                                        separately and only apply within a
-                                        selected client organization.
+                                        Admin, Regular User, and Client are
+                                        account categories. Other business-role
+                                        choices remain labels and grant no
+                                        access.
                                     </p>
                                 </div>
                             </div>
@@ -584,7 +875,7 @@ export default function CreateUserForm() {
 
                     {step === 4 && (
                         <div className="um-form-grid">
-                            {values.role === "Admin" && (
+                            {values.businessRole === "Admin" && (
                                 <>
                                     <SelectField
                                         label="Administrative specialization (optional)"
@@ -619,7 +910,7 @@ export default function CreateUserForm() {
                                     />
                                 </>
                             )}
-                            {values.role === "Manager" && (
+                            {values.businessRole === "Manager" && (
                                 <>
                                     <TextField
                                         label="Department"
@@ -651,7 +942,7 @@ export default function CreateUserForm() {
                                     />
                                 </>
                             )}
-                            {values.role === "Employee" && (
+                            {values.businessRole === "Employee" && (
                                 <>
                                     <SelectField
                                         label="Employee category"
@@ -712,7 +1003,7 @@ export default function CreateUserForm() {
                                     )}
                                 </>
                             )}
-                            {values.role === "Client" && (
+                            {values.accountType === "Client" && (
                                 <>
                                     <Field label="Search client organization">
                                         <div className="um-search-input">
@@ -752,6 +1043,68 @@ export default function CreateUserForm() {
                                             ))}
                                         </PremiumSelect>
                                     </Field>
+                                    {values.organizationId &&
+                                        organizationProjects.length > 0 && (
+                                            <Field label="Assign client to projects">
+                                                <div className="space-y-2 rounded-lg border border-white/10 p-3">
+                                                    {organizationProjects.map(
+                                                        (project) => {
+                                                            const selected =
+                                                                values.clientProjectIds
+                                                                    .split(",")
+                                                                    .filter(
+                                                                        Boolean,
+                                                                    );
+                                                            return (
+                                                                <label
+                                                                    key={
+                                                                        project.id
+                                                                    }
+                                                                    className="flex items-center gap-2 text-sm"
+                                                                >
+                                                                    <input
+                                                                        type="checkbox"
+                                                                        checked={selected.includes(
+                                                                            project.id,
+                                                                        )}
+                                                                        onChange={(
+                                                                            event,
+                                                                        ) => {
+                                                                            const next =
+                                                                                event
+                                                                                    .target
+                                                                                    .checked
+                                                                                    ? [
+                                                                                          ...selected,
+                                                                                          project.id,
+                                                                                      ]
+                                                                                    : selected.filter(
+                                                                                          (
+                                                                                              id,
+                                                                                          ) =>
+                                                                                              id !==
+                                                                                              project.id,
+                                                                                      );
+                                                                            set(
+                                                                                "clientProjectIds",
+                                                                                next.join(
+                                                                                    ",",
+                                                                                ),
+                                                                            );
+                                                                        }}
+                                                                    />
+                                                                    <span>
+                                                                        {
+                                                                            project.name
+                                                                        }
+                                                                    </span>
+                                                                </label>
+                                                            );
+                                                        },
+                                                    )}
+                                                </div>
+                                            </Field>
+                                        )}
                                     <label className="um-checkbox">
                                         <input
                                             type="checkbox"
@@ -798,18 +1151,16 @@ export default function CreateUserForm() {
                                             />
                                         </>
                                     )}
-                                    <SelectField
-                                        label="Client portal role"
-                                        value={values.clientPortalRole}
-                                        onChange={(v) =>
-                                            set("clientPortalRole", v)
-                                        }
-                                        options={[
-                                            "Client Admin",
-                                            "Client Member",
-                                        ]}
-                                        required
-                                    />
+                                    <div className="um-info-card">
+                                        <ShieldCheck size={18} />
+                                        <div>
+                                            <b>Client role</b>
+                                            <p>
+                                                Client accounts receive the same
+                                                restricted portal access.
+                                            </p>
+                                        </div>
+                                    </div>
                                     <TextField
                                         label="Job title"
                                         value={values.clientJobTitle}
@@ -840,10 +1191,11 @@ export default function CreateUserForm() {
                                     </div>
                                 </>
                             )}
-                            {(values.role === "Admin" ||
-                                values.role === "Manager" ||
-                                values.role === "Employee" ||
-                                values.role === "Affiliate Marketer") && (
+                            {(values.businessRole === "Admin" ||
+                                values.businessRole === "Manager" ||
+                                values.businessRole === "Employee" ||
+                                values.businessRole ===
+                                    "Affiliate Marketer") && (
                                 <div className="um-span-two">
                                     <Field label="Additional notes">
                                         <textarea
@@ -868,6 +1220,8 @@ export default function CreateUserForm() {
                                 onChange={(v) => set("password", v)}
                                 required
                                 autoComplete="new-password"
+                                minLength={PASSWORD_MIN_LENGTH}
+                                maxLength={PASSWORD_MAX_LENGTH}
                             />
                             <TextField
                                 label="Confirm password"
@@ -876,7 +1230,10 @@ export default function CreateUserForm() {
                                 onChange={(v) => set("confirmPassword", v)}
                                 required
                                 autoComplete="new-password"
+                                minLength={PASSWORD_MIN_LENGTH}
+                                maxLength={PASSWORD_MAX_LENGTH}
                             />
+                            <PasswordRequirements password={values.password} />
                             <Field label="Initial account status" required>
                                 <PremiumSelect
                                     value={values.isActive}
@@ -891,18 +1248,47 @@ export default function CreateUserForm() {
                             <div className="um-security-note">
                                 <LockKeyhole size={17} />
                                 <p>
-                                    Use at least 12 characters. Passwords are
-                                    processed by Better Auth, stored as a secure
-                                    hash, and never included in API responses.
+                                    Passwords are processed by Better Auth,
+                                    stored as a secure hash, and never included
+                                    in API responses.
                                 </p>
                             </div>
+                            <label
+                                className="um-security-note"
+                                style={{ cursor: "pointer" }}
+                            >
+                                <input
+                                    type="checkbox"
+                                    checked={
+                                        values.verifyEmailIndependently ===
+                                        "true"
+                                    }
+                                    onChange={(event) =>
+                                        set(
+                                            "verifyEmailIndependently",
+                                            event.target.checked
+                                                ? "true"
+                                                : "false",
+                                        )
+                                    }
+                                />
+                                <span>
+                                    <b>
+                                        I have independently verified this email
+                                        address.
+                                    </b>
+                                    <br />
+                                    Otherwise, an expiring verification code
+                                    will be sent and must be entered below.
+                                </span>
+                            </label>
                         </div>
                     )}
 
                     {step === 6 && (
                         <div className="um-review-grid">
                             {[
-                                ["Account", values.role],
+                                ["Account", values.businessRole],
                                 [
                                     "Name",
                                     [values.firstName, values.lastName]
@@ -943,8 +1329,8 @@ export default function CreateUserForm() {
                                 ],
                                 [
                                     "Client portal role",
-                                    values.role === "Client"
-                                        ? values.clientPortalRole
+                                    values.accountType === "Client"
+                                        ? "Client"
                                         : "—",
                                 ],
                                 [

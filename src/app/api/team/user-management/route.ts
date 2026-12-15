@@ -1,33 +1,28 @@
 import { NextRequest, NextResponse } from "next/server";
+import { randomBytes } from "node:crypto";
+import { isAuthEnabled } from "@/lib/auth-maintenance";
 import { z } from "zod";
 import auth from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { encryptPrivateValue } from "@/lib/private-user-data";
 import {
-    encryptPrivateBytes,
-    encryptPrivateValue,
-} from "@/lib/private-user-data";
+    deletePrivateUserFile,
+    storePrivateUserFile,
+} from "@/lib/private-user-files.server";
 import {
-    ACCOUNT_ROLES,
-    ADMIN_SPECIALIZATIONS,
-    EMPLOYEE_CATEGORIES,
+    ACCOUNT_TYPES,
     getUserManagementActor,
     isProtectedSuperAdmin,
     normalizeOrganizationName,
 } from "@/lib/team-user-management";
+import {
+    isPasswordPolicySatisfied,
+    PASSWORD_POLICY_ERROR,
+} from "@/lib/password-policy";
 
 export const runtime = "nodejs";
 
 const optionalText = z.string().trim().max(2000).optional().or(z.literal(""));
-const optionalUrl = z
-    .string()
-    .trim()
-    .url()
-    .refine(
-        (value) => ["http:", "https:"].includes(new URL(value).protocol),
-        "Use an http or https URL.",
-    )
-    .optional()
-    .or(z.literal(""));
 const dateField = z
     .string()
     .regex(/^\d{4}-\d{2}-\d{2}$/)
@@ -35,7 +30,33 @@ const dateField = z
     .optional()
     .or(z.literal(""));
 const createSchema = z.object({
-    role: z.enum(ACCOUNT_ROLES),
+    accountType: z.enum(ACCOUNT_TYPES).default("Regular User"),
+    primaryRole: z.enum(["TEAM", "CLIENT", "AFFILIATE_MARKETER"]),
+    teamDesignation: z
+        .enum([
+            "MANAGER",
+            "GRAPHIC_DESIGNER",
+            "WEB_DEVELOPER",
+            "MARKETER",
+            "SEO_SPECIALIST",
+        ])
+        .optional()
+        .or(z.literal("")),
+    clientPortalRole: z.enum(["CLIENT_ADMIN", "CLIENT_MEMBER"]).optional(),
+    clientProjectIds: z.preprocess(
+        (value) =>
+            typeof value === "string"
+                ? value
+                      .split(",")
+                      .map((part) => part.trim())
+                      .filter(Boolean)
+                : value,
+        z.array(z.string().uuid()).max(100).default([]),
+    ),
+    verifyEmailIndependently: z
+        .enum(["true", "false"])
+        .optional()
+        .default("false"),
     isActive: z.enum(["true", "false"]).optional().default("true"),
     firstName: z.string().trim().min(1).max(100),
     lastName: z.string().trim().max(100).optional().or(z.literal("")),
@@ -50,7 +71,9 @@ const createSchema = z.object({
             const digits = value.replace(/\D/g, "");
             return digits.length >= 8 && digits.length <= 15;
         }, "Enter a valid international phone number."),
-    password: z.string().min(12).max(128),
+    password: z
+        .string()
+        .refine(isPasswordPolicySatisfied, PASSWORD_POLICY_ERROR),
     dateOfBirth: dateField,
     addressLine: z.string().trim().min(1).max(500),
     postalCode: z.string().trim().max(40).optional().or(z.literal("")),
@@ -73,32 +96,44 @@ const createSchema = z.object({
         .optional()
         .or(z.literal("")),
     identityDocumentIssueDate: dateField,
-    adminSpecialization: z.enum(ADMIN_SPECIALIZATIONS).optional(),
+    notes: optionalText,
+    organizationId: z.string().uuid().optional().or(z.literal("")),
+    newOrganizationName: z
+        .string()
+        .trim()
+        .min(2)
+        .max(160)
+        .optional()
+        .or(z.literal("")),
+    organizationWebsite: z
+        .string()
+        .trim()
+        .url()
+        .max(2048)
+        .optional()
+        .or(z.literal("")),
+    clientJobTitle: z.string().trim().max(160).optional().or(z.literal("")),
+    clientDepartment: z.string().trim().max(160).optional().or(z.literal("")),
+    clientNotes: optionalText,
+    adminSpecialization: optionalText,
     customAdminSpecialization: optionalText,
     adminDesignation: optionalText,
     managerDepartment: optionalText,
     managementArea: optionalText,
     managerDesignation: optionalText,
-    reportingManagerId: z.string().optional().or(z.literal("")),
-    employeeCategory: z.enum(EMPLOYEE_CATEGORIES).optional(),
+    reportingManagerId: z.string().uuid().optional().or(z.literal("")),
+    employeeCategory: optionalText,
     customEmployeeCategory: optionalText,
     employeeDesignation: optionalText,
     joiningDate: dateField,
-    resumeLink: optionalUrl,
-    portfolioLink: optionalUrl,
-    notes: optionalText,
-    organizationId: z.string().optional().or(z.literal("")),
-    newOrganizationName: z
+    resumeLink: z.string().trim().url().max(2048).optional().or(z.literal("")),
+    portfolioLink: z
         .string()
         .trim()
-        .max(200)
+        .url()
+        .max(2048)
         .optional()
         .or(z.literal("")),
-    organizationWebsite: optionalUrl,
-    clientPortalRole: z.enum(["Client Admin", "Client Member"]).optional(),
-    clientJobTitle: optionalText,
-    clientDepartment: optionalText,
-    clientNotes: optionalText,
 });
 
 async function validatePrivateFile(
@@ -134,11 +169,46 @@ async function validatePrivateFile(
             value.name.replace(/[\r\n"\\/]/g, "_").slice(0, 120) || "document",
         contentType: value.type,
         sizeBytes: value.size,
-        contents: encryptPrivateBytes(contents),
+        bytes: contents,
     };
 }
 
+async function enableNewUserOtp(
+    userId: string,
+    password: string,
+    adminId: string,
+    requestHeaders: Headers,
+) {
+    const impersonation = await auth.api.impersonateUser({
+        body: { userId },
+        headers: requestHeaders,
+        returnHeaders: true,
+    });
+    const cookie = impersonation.headers
+        .getSetCookie()
+        .map((value) => value.split(";", 1)[0])
+        .join("; ");
+    if (!cookie)
+        throw new Error("Could not start secure OTP setup for this account.");
+
+    try {
+        await auth.api.enableTwoFactor({
+            body: { password, method: "otp" },
+            headers: new Headers({ cookie }),
+        });
+    } finally {
+        await prisma.session.deleteMany({
+            where: { userId, impersonatedBy: adminId },
+        });
+    }
+}
+
 export async function GET(request: NextRequest) {
+    if (!isAuthEnabled)
+        return NextResponse.json(
+            { error: "Authentication is temporarily unavailable." },
+            { status: 503 },
+        );
     const actor = await getUserManagementActor();
     if (!actor)
         return NextResponse.json({ error: "Not found" }, { status: 404 });
@@ -155,6 +225,21 @@ export async function GET(request: NextRequest) {
             select: { id: true, name: true },
         });
         return NextResponse.json({ organizations });
+    }
+    const projectsForOrg = url.searchParams.get("projectsForOrg");
+    if (projectsForOrg) {
+        const projects = await prisma.teamProject.findMany({
+            where: {
+                OR: [
+                    { organizationId: projectsForOrg },
+                    { clientAccount: { organizationId: projectsForOrg } },
+                ],
+            },
+            select: { id: true, name: true },
+            orderBy: { name: "asc" },
+            take: 100,
+        });
+        return NextResponse.json({ projects });
     }
 
     const page = Math.max(
@@ -180,12 +265,16 @@ export async function GET(request: NextRequest) {
         : "createdAt";
     const direction =
         url.searchParams.get("direction") === "asc" ? "asc" : "desc";
+    const accountRoleFilter =
+        role === "Admin" || role === "admin"
+            ? "admin"
+            : role === "Client" || role === "client"
+              ? "client"
+              : role === "Regular User" || role === "user"
+                ? "user"
+                : undefined;
     const where = {
-        ...(role &&
-        (ACCOUNT_ROLES.includes(role as (typeof ACCOUNT_ROLES)[number]) ||
-            role === "Super Admin")
-            ? { role }
-            : {}),
+        ...(accountRoleFilter ? { role: accountRoleFilter } : {}),
         ...(status === "active"
             ? { isActive: true }
             : status === "disabled"
@@ -253,6 +342,7 @@ export async function GET(request: NextRequest) {
                 email: true,
                 phone: true,
                 role: true,
+                isBootstrapAdmin: true,
                 isActive: true,
                 createdAt: true,
                 image: true,
@@ -324,11 +414,21 @@ export async function GET(request: NextRequest) {
             },
         }),
     ]);
+    const [superAdminCount, clientAccountCount] = await Promise.all([
+        prisma.user.count({ where: { isBootstrapAdmin: true } }),
+        prisma.clientMembership.count(),
+    ]);
     const countForRole = (name: string) =>
         roleCounts.find((item) => item.role === name)?._count._all || 0;
     return NextResponse.json({
         users: users.map((user) => ({
             ...user,
+            role:
+                user.role === "admin"
+                    ? "Admin"
+                    : user.role === "client"
+                      ? "Client"
+                      : "Regular User",
             profilePhotoId: user.privateFiles[0]?.id || null,
         })),
         pagination: {
@@ -339,19 +439,28 @@ export async function GET(request: NextRequest) {
         },
         stats: {
             totalUsers,
-            superAdmins: roleCounts
-                .filter((item) => item.role === "Super Admin")
-                .reduce((n, item) => n + item._count._all, 0),
-            administrators: countForRole("Admin"),
-            managers: countForRole("Manager"),
-            employees: countForRole("Employee"),
-            affiliateMarketers: countForRole("Affiliate Marketer"),
-            clients: countForRole("Client"),
+            superAdmins: superAdminCount,
+            administrators: Math.max(
+                0,
+                countForRole("admin") - superAdminCount,
+            ),
+            regularUsers: countForRole("user"),
+            managers: 0,
+            employees: 0,
+            affiliateMarketers: 0,
+            clients: Math.max(countForRole("client"), clientAccountCount),
             activeUsers: activeCount,
             disabledUsers: disabledCount,
         },
         roleCounts: roleCounts.map(({ role, _count }) => ({
-            role: role || "Unassigned",
+            role:
+                role === "admin"
+                    ? "Admin"
+                    : role === "client"
+                      ? "Client"
+                      : role === "user"
+                        ? "Regular User"
+                        : "Unassigned",
             count: _count._all,
         })),
         departments: departments.map((item) => ({
@@ -369,11 +478,17 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+    if (!isAuthEnabled)
+        return NextResponse.json(
+            { error: "Authentication is temporarily unavailable." },
+            { status: 503 },
+        );
     const actor = await getUserManagementActor();
     if (!actor)
         return NextResponse.json({ error: "Not found" }, { status: 404 });
 
     let authUserId: string | undefined;
+    const uploadedObjectKeys: string[] = [];
     try {
         const form = await request.formData();
         const raw = form.get("profile");
@@ -392,39 +507,34 @@ export async function POST(request: NextRequest) {
                 { status: 400 },
             );
         const data = parsed.data;
-        if (data.role === "Employee" && !data.employeeCategory)
+        if (data.primaryRole === "TEAM" && !data.teamDesignation)
             return NextResponse.json(
-                { error: "Choose an employee category." },
+                { error: "Select a team designation." },
+                { status: 400 },
+            );
+        if (data.primaryRole === "CLIENT" && data.accountType !== "Client")
+            return NextResponse.json(
+                { error: "Client accounts must use the Client account type." },
+                { status: 400 },
+            );
+        if (data.primaryRole !== "CLIENT" && data.accountType === "Client")
+            return NextResponse.json(
+                {
+                    error: "Only CLIENT accounts may use the Client account type.",
+                },
                 { status: 400 },
             );
         if (
-            data.role === "Admin" &&
-            data.adminSpecialization === "Custom" &&
-            !data.customAdminSpecialization?.trim()
+            data.accountType === "Client" &&
+            Boolean(data.organizationId) ===
+                Boolean(data.newOrganizationName?.trim())
         )
             return NextResponse.json(
-                { error: "Enter the custom administrative specialization." },
+                {
+                    error: "Choose one existing organization or enter a new organization name.",
+                },
                 { status: 400 },
             );
-        if (
-            data.role === "Employee" &&
-            data.employeeCategory === "Other / Custom" &&
-            !data.customEmployeeCategory?.trim()
-        )
-            return NextResponse.json(
-                { error: "Enter the custom employee category." },
-                { status: 400 },
-            );
-        if (
-            data.role === "Client" &&
-            !data.organizationId &&
-            !data.newOrganizationName?.trim()
-        )
-            return NextResponse.json(
-                { error: "Select or add a client organization." },
-                { status: 400 },
-            );
-
         const files = (
             await Promise.all([
                 validatePrivateFile(form, "profilePhoto", [
@@ -448,29 +558,34 @@ export async function POST(request: NextRequest) {
             ])
         ).filter((file): file is NonNullable<typeof file> => !!file);
 
-        const account = await auth.api.signUpEmail({
+        const account = await auth.api.createUser({
             body: {
                 name: [data.firstName, data.lastName].filter(Boolean).join(" "),
                 email: data.email.toLowerCase(),
                 password: data.password,
+                role: "user",
             },
+            headers: request.headers,
         });
         authUserId = account.user.id;
-
-        const organizationId =
-            data.role === "Client"
-                ? data.organizationId || undefined
-                : undefined;
-        if (organizationId) {
-            const organization = await prisma.clientOrganization.findUnique({
-                where: { id: organizationId },
-                select: { id: true },
-            });
-            if (!organization)
-                throw new Error(
-                    "The selected client organization no longer exists.",
-                );
-        }
+        await enableNewUserOtp(
+            account.user.id,
+            data.password,
+            actor.id,
+            request.headers,
+        );
+        const storedFiles = await Promise.all(
+            files.map(async ({ bytes, ...file }) => {
+                const objectKey = await storePrivateUserFile({
+                    userId: account.user.id,
+                    kind: file.kind,
+                    bytes,
+                    contentType: file.contentType,
+                });
+                uploadedObjectKeys.push(objectKey);
+                return { ...file, objectKey, contents: null };
+            }),
+        );
 
         const created = await prisma.$transaction(async (tx) => {
             const user = await tx.user.update({
@@ -481,27 +596,18 @@ export async function POST(request: NextRequest) {
                         .join(" "),
                     email: data.email.toLowerCase(),
                     phone: data.phone,
-                    role: data.role,
+                    role: data.primaryRole === "CLIENT" ? "client" : "user",
+                    primaryRole: data.primaryRole,
+                    teamDesignation:
+                        data.primaryRole === "TEAM"
+                            ? data.teamDesignation || null
+                            : null,
                     isActive: data.isActive !== "false",
+                    emailVerified: data.verifyEmailIndependently === "true",
+                    mustChangePassword: true,
+                    twoFactorEnabled: true,
                 },
             });
-            let finalOrganizationId = organizationId;
-            if (
-                data.role === "Client" &&
-                !finalOrganizationId &&
-                data.newOrganizationName
-            ) {
-                const organization = await tx.clientOrganization.create({
-                    data: {
-                        name: data.newOrganizationName,
-                        normalizedName: normalizeOrganizationName(
-                            data.newOrganizationName,
-                        ),
-                        website: data.organizationWebsite || null,
-                    },
-                });
-                finalOrganizationId = organization.id;
-            }
             await tx.userProfile.create({
                 data: {
                     userId: user.id,
@@ -522,46 +628,17 @@ export async function POST(request: NextRequest) {
                     identityDocumentIssueDate: data.identityDocumentIssueDate
                         ? new Date(data.identityDocumentIssueDate)
                         : null,
-                    adminSpecialization:
-                        data.role === "Admin"
-                            ? data.adminSpecialization || null
-                            : null,
+                    adminSpecialization: data.adminSpecialization || null,
                     customAdminSpecialization:
-                        data.role === "Admin"
-                            ? data.customAdminSpecialization || null
-                            : null,
-                    adminDesignation:
-                        data.role === "Admin"
-                            ? data.adminDesignation || null
-                            : null,
-                    managerDepartment:
-                        data.role === "Manager"
-                            ? data.managerDepartment || null
-                            : null,
-                    managementArea:
-                        data.role === "Manager"
-                            ? data.managementArea || null
-                            : null,
-                    managerDesignation:
-                        data.role === "Manager"
-                            ? data.managerDesignation || null
-                            : null,
-                    reportingManagerId:
-                        data.role === "Manager"
-                            ? data.reportingManagerId || null
-                            : null,
-                    employeeCategory:
-                        data.role === "Employee"
-                            ? data.employeeCategory || null
-                            : null,
-                    customEmployeeCategory:
-                        data.role === "Employee"
-                            ? data.customEmployeeCategory || null
-                            : null,
-                    employeeDesignation:
-                        data.role === "Employee"
-                            ? data.employeeDesignation || null
-                            : null,
+                        data.customAdminSpecialization || null,
+                    adminDesignation: data.adminDesignation || null,
+                    managerDepartment: data.managerDepartment || null,
+                    managementArea: data.managementArea || null,
+                    managerDesignation: data.managerDesignation || null,
+                    reportingManagerId: data.reportingManagerId || null,
+                    employeeCategory: data.employeeCategory || null,
+                    customEmployeeCategory: data.customEmployeeCategory || null,
+                    employeeDesignation: data.employeeDesignation || null,
                     joiningDate: data.joiningDate
                         ? new Date(data.joiningDate)
                         : null,
@@ -570,15 +647,71 @@ export async function POST(request: NextRequest) {
                     notes: data.notes || null,
                 },
             });
-            if (data.role === "Client" && finalOrganizationId) {
+            if (data.accountType === "Client") {
+                const organization = data.organizationId
+                    ? await tx.clientOrganization.findUnique({
+                          where: { id: data.organizationId },
+                          select: { id: true },
+                      })
+                    : await tx.clientOrganization.create({
+                          data: {
+                              name: data.newOrganizationName!.trim(),
+                              normalizedName: normalizeOrganizationName(
+                                  data.newOrganizationName!,
+                              ),
+                              website: data.organizationWebsite || null,
+                          },
+                          select: { id: true },
+                      });
+                if (!organization)
+                    throw new Error(
+                        "The selected client organization was not found.",
+                    );
                 await tx.clientMembership.create({
                     data: {
                         userId: user.id,
-                        organizationId: finalOrganizationId,
-                        portalRole: data.clientPortalRole || "Client Member",
+                        organizationId: organization.id,
+                        portalRole: data.clientPortalRole || "CLIENT_MEMBER",
                         jobTitle: data.clientJobTitle || null,
                         department: data.clientDepartment || null,
                         notes: data.clientNotes || null,
+                    },
+                });
+                if (data.clientProjectIds.length) {
+                    const projects = await tx.teamProject.findMany({
+                        where: {
+                            id: { in: data.clientProjectIds },
+                            OR: [
+                                { organizationId: organization.id },
+                                {
+                                    clientAccount: {
+                                        organizationId: organization.id,
+                                    },
+                                },
+                            ],
+                        },
+                        select: { id: true },
+                    });
+                    if (projects.length !== new Set(data.clientProjectIds).size)
+                        throw new Error(
+                            "Choose only projects belonging to the selected client organization.",
+                        );
+                    await tx.projectClientMembership.createMany({
+                        data: projects.map((project) => ({
+                            projectId: project.id,
+                            userId: user.id,
+                            membershipRole:
+                                data.clientPortalRole || "CLIENT_MEMBER",
+                            assignedById: actor.id,
+                        })),
+                    });
+                }
+            }
+            if (data.primaryRole === "AFFILIATE_MARKETER") {
+                await tx.affiliateProfile.create({
+                    data: {
+                        userId: user.id,
+                        code: `CZN-${randomBytes(4).toString("hex").toUpperCase()}`,
                     },
                 });
             }
@@ -586,20 +719,43 @@ export async function POST(request: NextRequest) {
                 await tx.session.deleteMany({ where: { userId: user.id } });
             if (files.length)
                 await tx.privateUserFile.createMany({
-                    data: files.map((file) => ({ ...file, userId: user.id })),
+                    data: storedFiles.map((file) => ({
+                        ...file,
+                        userId: user.id,
+                    })),
                 });
             await tx.userAuditLog.create({
                 data: {
                     actorId: actor.id,
                     targetUserId: user.id,
                     action: "account.created",
-                    summary: `Created ${data.role} account.`,
+                    summary: `Created ${data.accountType} account.`,
                 },
             });
             return { id: user.id };
         });
-        return NextResponse.json(created, { status: 201 });
+        if (data.verifyEmailIndependently !== "true") {
+            await auth.api.sendVerificationOTP({
+                body: {
+                    email: data.email.toLowerCase(),
+                    type: "email-verification",
+                },
+            });
+        }
+        return NextResponse.json(
+            {
+                ...created,
+                emailVerificationRequired:
+                    data.verifyEmailIndependently !== "true",
+            },
+            { status: 201 },
+        );
     } catch (error) {
+        await Promise.all(
+            uploadedObjectKeys.map((key) =>
+                deletePrivateUserFile(key).catch(() => undefined),
+            ),
+        );
         if (authUserId)
             await prisma.user
                 .delete({ where: { id: authUserId } })

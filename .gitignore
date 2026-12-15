@@ -1,16 +1,12 @@
-# Logs
+# Logs and build outputs
 .next
-.open-next
-graphify-out
-.codex
-.cache
-.github
-scripts
-prisma
-docs
-rough
-public
+.open-next/
+.cache/
+*.tsbuildinfo
+
 .env
+.env.*
+!.env.example
 .freebuff
 logs
 *.log
@@ -31,6 +27,7 @@ dist-ssr
 
 # Wrangler / Cloudflare
 .wrangler/
+.wrangler-user-config/
 .dev.vars
 
 # Editor directories and files
@@ -46,7 +43,10 @@ dist-ssr
 
 /generated/prisma
 
-/generated/prisma
+# Playwright / test artifacts
+test-results/
+playwright-report/
+localhost-audit/
 
 # Local-only demo business data
 .data/

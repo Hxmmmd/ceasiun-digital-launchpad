@@ -4,53 +4,55 @@ import { CTA, Layout, PageIntro, meta } from "@/components/site";
 export const metadata: Metadata = {
   title: "Our Process — Ceasiun",
   description: "Ceasiun's eight-step delivery process — from initial discussion through to post-launch support. Clear milestones, no surprises.",
+    alternates: { canonical: "/process" },
 };
 
+
 const processContent = {
-  eyebrow: "Delivery Process",
-  title: "Clarity at every stage.",
-  copy: "A disciplined eight-step method keeps strategy, craft, and execution moving seamlessly in the same direction.",
+  eyebrow: "How We Work",
+  title: "From understanding your requirements to delivering results.",
+  copy: "We follow a structured process across every engagement — beginning with a clear understanding of your business and objectives, then recommending the right approach, executing across the relevant disciplines, and supporting what we deliver.",
   steps: [
     {
       title: "Discussion",
-      description: "Clarifying business goals, project requirements, expectations, scope, and key challenges.",
+      description: "We start by understanding your business, your situation, and what you are trying to achieve — before recommending anything.",
     },
     {
       title: "Discovery",
-      description: "Understand the business, user needs, technical constraints, and strategic opportunities.",
+      description: "We examine the business context, user needs, technical environment, and any constraints that should shape the solution.",
     },
     {
       title: "Planning",
-      description: "Define clear priorities, target outcomes, project milestones, and team responsibilities.",
+      description: "We define the approach, deliverables, timeline, milestones, and responsibilities — so both sides know exactly what is happening and when.",
     },
     {
       title: "Contract",
-      description: "Confirming responsibilities, project terms, milestones, payment structure, and contractual commitments.",
+      description: "We confirm the agreed scope, payment structure, milestones, and terms in writing — giving both parties a clear and committed starting point.",
     },
     {
       title: "Execute",
-      description: "Transforming the approved plan into design, development, implementation, and measurable deliverables.",
+      description: "We deliver the work — whether that is design, development, marketing execution, creative production, or any combination of disciplines agreed in the plan.",
     },
     {
       title: "Review",
-      description: "Validating the work, addressing feedback, resolving issues, and refining the final outcome.",
+      description: "You review deliverables, provide feedback, and we address any changes within the agreed scope — ensuring the outcome matches the brief.",
     },
     {
       title: "Delivery",
-      description: "Completing final checks, preparing handover, and delivering the approved solution and project assets.",
+      description: "We complete final quality checks, hand over all assets and access credentials, and ensure everything is ready for use.",
     },
     {
       title: "Support",
-      description: "Maintaining the delivered solution, resolving post-launch issues, and supporting ongoing improvements.",
+      description: "Where included in the engagement, we continue to support, monitor, and improve what has been delivered — keeping it performing over time.",
     },
   ],
-  engagementTitle: "Two engagement models built for flexibility.",
+  engagementTitle: "Two ways to work with us.",
   projectLabel: "Project-Based",
   projectCopy: "Discovery → Proposal → Contract → Execution → Review → Delivery",
-  projectDesc: "Fixed scope, fixed budget. Suited for well-defined builds: websites, apps, identity systems, or marketing campaigns with a clear end state.",
+  projectDesc: "A defined scope with a clear outcome. Suited for websites, applications, brand identities, software builds, or campaigns with a fixed brief and end state.",
   retainerLabel: "Monthly Retainer",
   retainerCopy: "Discovery → Proposal → Contract → Onboard → Execute → Report → Renew",
-  retainerDesc: "Ongoing capacity. Suited for businesses that need a reliable technical or marketing partner month-to-month — DevOps, managed marketing, or continuous product development.",
+  retainerDesc: "Ongoing execution and support. Suited for businesses that need a reliable partner month-to-month — for marketing, managed technology, social media, or continuous development.",
   payment:
     "Payment: 30% advance required to initiate work, followed by milestone-based payments. We accept Easypaisa, JazzCash, bank transfer, Payoneer, Mastercard, and Visa.",
 };

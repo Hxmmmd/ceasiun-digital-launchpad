@@ -1,12 +1,15 @@
+export const dynamic = "force-dynamic";
 import "./styles.css";
 import "@/app/(dashboards)/crm/embedded-theme.css";
 import { AppDashboardShell } from "./DashboardShell";
 import { getUserManagementActor } from "@/lib/team-user-management";
 import { ClientManagementProvider } from "./clients/ClientManagementProvider";
-import { isDemoMode } from "@/lib/business-data-mode";
 import { redirect } from "next/navigation";
-import { hasDashboardAccess } from "@/lib/dashboard-auth.server";
-import { demoAuthConfig } from "@/lib/demo-auth-config";
+import {
+    getDashboardSession,
+    hasInternalDashboardRole,
+} from "@/lib/dashboard-auth.server";
+import { resolvePrimaryRole } from "@/lib/application-roles";
 
 export const metadata = {
     title: "Dashboard | Ceasiun",
@@ -18,23 +21,28 @@ export default async function DashboardLayout({
 }: {
     children: React.ReactNode;
 }) {
-    if (!(await hasDashboardAccess())) redirect("/auth");
+    const session = await getDashboardSession();
+    if (!session) redirect("/auth");
+    if (session.user.mustChangePassword && !session.user.isBootstrapAdmin)
+        redirect("/auth/change-password");
+    if (!session.user.twoFactorEnabled) redirect("/auth");
+    const primaryRole = resolvePrimaryRole(session.user);
+    if (primaryRole === "CLIENT" || session.user.role === "client")
+        redirect("/client-portal");
+    if (primaryRole === "AFFILIATE_MARKETER") redirect("/affiliate-dashboard");
+    if (
+        primaryRole !== "SUPER_ADMIN" &&
+        primaryRole !== "TEAM" &&
+        !hasInternalDashboardRole(session.user.role)
+    )
+        redirect("/auth");
     const userManagementActor = await getUserManagementActor();
 
     return (
         <div className="h-screen w-full bg-[var(--bjork-bg,#111111)] text-[color:var(--bjork-text,#ededed)]">
             <ClientManagementProvider>
                 <AppDashboardShell
-                    user={
-                        demoAuthConfig.enabled
-                            ? {
-                                  name: "Ceasiun Demo User",
-                                  email: demoAuthConfig.email,
-                              }
-                            : undefined
-                    }
                     showUserManagement={Boolean(userManagementActor)}
-                    showDemoTools={isDemoMode()}
                 >
                     {children}
                 </AppDashboardShell>

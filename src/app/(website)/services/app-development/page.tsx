@@ -6,10 +6,12 @@ import { Button } from "@/components/ui/button";
 import { Smartphone } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "App Development | Ceasiun",
+  title: "App Development — Ceasiun",
   description:
     "iOS and Android mobile app development by Ceasiun. We build cross-platform apps using React Native for the App Store and Google Play.",
+    alternates: { canonical: "/services/app-development" },
 };
+
 
 const subpages = [
   {

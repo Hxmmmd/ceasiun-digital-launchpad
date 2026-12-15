@@ -1,0 +1,1576 @@
+<!doctype html>
+<html lang="en-US">
+
+<head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+<script>
+  var _iub = _iub || [];
+  _iub.csConfiguration = {
+    floatingPreferencesButtonDisplay: "bottom-left"
+  };
+</script>
+<script async src="https://cdn.iubenda.com/cs/iubenda_cs.js"></script>
+
+<script type="text/javascript" src="https://embeds.iubenda.com/widgets/90d538a0-6db6-11ee-8bfc-5ad8d8c564c0.js"></script>
+
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="apple-touch-icon" sizes="180x180" href="/wp-content/themes/userpilot-inc/favicon/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/wp-content/themes/userpilot-inc/favicon/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/wp-content/themes/userpilot-inc/favicon/favicon-16x16.png">
+	<link rel="manifest" href="/wp-content/themes/userpilot-inc/favicon/site.webmanifest">
+	<meta name="msapplication-TileColor" content="#da532c">
+	<meta name="theme-color" content="#ffffff">
+
+
+
+	<link rel="preload" as="image" href="https://userpilot-website-assets.s3.us-west-2.amazonaws.com/wp-content/uploads/2023/10/30151323/Userpilot-logo-light.svg">
+
+	
+    
+
+		
+<!-- Microsoft Advertising UET tag tracking code. -->
+    <script>
+    (function(w,d,t,u,o){
+      var l=w[u]=w[u]||[],o,ts=(new Date()).getTime();
+      var n=d.createElement(t);
+      n.src="https://bat.bing.com/bat.js?t="+o.ti+"&q="+u;
+      n.async=1;
+      n.onload=n.onreadystatechange=function(){
+        var s=this.readyState;
+        s&&s!="loaded"&&s!="complete"||(o.q=w[u],w[u]=new UET(o),w[u].push("pageLoad"),n.onload=n.onreadystatechange=null)
+      };
+      var i=d.getElementsByTagName(t)[0];
+      i.parentNode.insertBefore(n,i);
+    })(window,document,"script","uetq",{ti:"187103691", enableAutoSpaTracking: true});
+    </script>
+<!-- end Microsoft Advertising UET tag tracking code. -->
+
+	
+
+	<meta name='robots' content='noindex, follow' />
+	<style>img:is([sizes="auto" i], [sizes^="auto," i]) { contain-intrinsic-size: 3000px 1500px }</style>
+	
+	<!-- This site is optimized with the Yoast SEO plugin v26.1.1 - https://yoast.com/wordpress/plugins/seo/ -->
+	<title>Page not found - Userpilot</title>
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:title" content="Page not found - Userpilot" />
+	<meta property="og:site_name" content="Userpilot" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://userpilot.com/#website","url":"https://userpilot.com/","name":"Userpilot","description":"Product Growth Platform","publisher":{"@id":"https://userpilot.com/#organization"},"potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://userpilot.com/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en-US"},{"@type":"Organization","@id":"https://userpilot.com/#organization","name":"Userpilot","url":"https://userpilot.com/","logo":{"@type":"ImageObject","inLanguage":"en-US","@id":"https://userpilot.com/#/schema/logo/image/","url":"https://userpilot-website-assets.s3.us-west-2.amazonaws.com/wp-content/uploads/2022/11/19122336/Dark-logo.svg","contentUrl":"https://userpilot-website-assets.s3.us-west-2.amazonaws.com/wp-content/uploads/2022/11/19122336/Dark-logo.svg","width":120,"height":29,"caption":"Userpilot"},"image":{"@id":"https://userpilot.com/#/schema/logo/image/"},"sameAs":["https://www.facebook.com/userpilot","https://x.com/teamuserpilot","https://www.linkedin.com/company/teamuserpilot/","https://www.youtube.com/@userpilot"]}]}</script>
+	<!-- / Yoast SEO plugin. -->
+
+
+<link rel='dns-prefetch' href='//plausible.io' />
+<link rel='dns-prefetch' href='//cdn.jsdelivr.net' />
+<link rel='dns-prefetch' href='//website-assets.userpilot.com' />
+<link href='https://website-assets.userpilot.com' rel='preconnect' />
+<link rel="alternate" type="application/rss+xml" title="Userpilot &raquo; Feed" href="https://userpilot.com/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Userpilot &raquo; Comments Feed" href="https://userpilot.com/comments/feed/" />
+<style id='wp-emoji-styles-inline-css'>
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+</style>
+<link rel='stylesheet' id='wp-block-library-css' href='https://userpilot.com/wp-includes/css/dist/block-library/style.min.css?ver=f724832e1fc49eea85dec97a03aabd30' media='all' />
+<style id='classic-theme-styles-inline-css'>
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+</style>
+<style id='safe-svg-svg-icon-style-inline-css'>
+.safe-svg-cover{text-align:center}.safe-svg-cover .safe-svg-inside{display:inline-block;max-width:100%}.safe-svg-cover svg{fill:currentColor;height:100%;max-height:100%;max-width:100%;width:100%}
+
+</style>
+<style id='global-styles-inline-css'>
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgba(6,147,227,1) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgba(252,185,0,1) 0%,rgba(255,105,0,1) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgba(255,105,0,1) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgba(255, 255, 255, 1), 6px 6px rgba(0, 0, 0, 1);--wp--preset--shadow--crisp: 6px 6px 0px rgba(0, 0, 0, 1);}:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}
+:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}
+:root :where(.wp-block-pullquote){font-size: 1.5em;line-height: 1.6;}
+</style>
+<link rel='stylesheet' id='userpilot-inc-style-css' href='https://userpilot.com/wp-content/themes/userpilot-inc/style.css?ver=2.2.9' media='all' />
+<link rel='stylesheet' id='swiper-bundle-css' href='https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css?ver=8' media='all' />
+<link rel='stylesheet' id='megamenu-css' href='https://userpilot.com/wp-content/themes/userpilot-inc/inc/megamenu/megamenu.css?ver=20' media='all' />
+<script defer data-domain='userpilot.com' data-api='https://plausible.io/api/event' data-cfasync='false' event-user_logged_in='no' src="https://plausible.io/js/plausible.outbound-links.file-downloads.tagged-events.pageview-props.js?ver=2.3.1" id="plausible-analytics-js"></script>
+<script id="plausible-analytics-js-after">
+window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }
+document.addEventListener('DOMContentLoaded', function () { plausible( '404', {"props":{"path":document.location.pathname}} ); });
+</script>
+<script id="plausible-form-submit-integration-js-extra">
+var plausible_analytics_i18n = {"form_completions":"WP Form Completions"};
+</script>
+<script src="https://userpilot.com/wp-content/plugins/plausible-analytics/assets/dist/js/plausible-form-submit-integration.js?ver=1758216398" id="plausible-form-submit-integration-js"></script>
+<script src="https://userpilot.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1" id="jquery-core-js"></script>
+<script src="https://userpilot.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1" id="jquery-migrate-js"></script>
+<link rel="https://api.w.org/" href="https://userpilot.com/wp-json/" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://userpilot.com/xmlrpc.php?rsd" />
+
+<meta name='plausible-analytics-version' content='2.3.1' />
+<meta name="generator" content="Elementor 3.32.4; features: e_font_icon_svg, additional_custom_breakpoints; settings: css_print_method-external, google_font-enabled, font_display-swap">
+			<style>
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload),
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload) * {
+					background-image: none !important;
+				}
+				@media screen and (max-height: 1024px) {
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+				@media screen and (max-height: 640px) {
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+			</style>
+			<script>
+document.addEventListener("DOMContentLoaded", function () {
+  
+  // Funkcija koja proverava da li je HubSpot spreman
+  function isHubSpotReady() {
+    return window.HubSpotConversations && 
+           window.HubSpotConversations.widget && 
+           typeof window.HubSpotConversations.widget.open === 'function';
+  }
+  
+  // Funkcija koja otvara HubSpot chat sa retry logikom
+  function openHubSpotChat() {
+    if (isHubSpotReady()) {
+      window.HubSpotConversations.widget.open();
+      return;
+    }
+    
+    let attempts = 0;
+    const maxAttempts = 20;
+    const interval = setInterval(function() {
+      attempts++;
+      
+      if (isHubSpotReady()) {
+        window.HubSpotConversations.widget.open();
+        clearInterval(interval);
+      } else if (attempts >= maxAttempts) {
+        console.warn('The HubSpot chat widget failed to load after 10 seconds');
+        clearInterval(interval);
+      }
+    }, 500);
+  }
+  
+  // Event listener za glavni chat kontejner
+  var wrapper = document.getElementById("chat-container");
+  if(wrapper){
+    wrapper.addEventListener("click", function(e){
+      e.preventDefault();
+      openHubSpotChat();
+    });
+  }
+  
+  // Event listener za Start Chat button
+  var chatButton = document.querySelector('.elementor-button-link[href="#"]');
+  if(chatButton){
+    chatButton.addEventListener("click", function(e){
+      e.preventDefault();
+      openHubSpotChat();
+    });
+  }
+});
+</script><link rel="icon" href="https://userpilot-website-assets.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/10/02091754/cropped-fav-web-userpilot-32x32.png" sizes="32x32" />
+<link rel="icon" href="https://userpilot-website-assets.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/10/02091754/cropped-fav-web-userpilot-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://userpilot-website-assets.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/10/02091754/cropped-fav-web-userpilot-180x180.png" />
+<meta name="msapplication-TileImage" content="https://userpilot-website-assets.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/10/02091754/cropped-fav-web-userpilot-270x270.png" />
+		<style id="wp-custom-css">
+			.webinar-portrait-card__photo img{
+	background: #E8E8FF;
+}
+
+
+	.page-template-template-user-feedback .pa-hero__accent {
+		display:block;
+	}
+.pa-meet-lia__img-wrap img{
+	max-width:100%;
+}
+/* integration pages section removal */
+.postid-3510 #sample-use-cases-second{
+	display:none;
+}
+.postid-3508 #sample-use-cases-second{
+	display:none;
+}
+.postid-3509 #sample-use-cases-second{
+	display:none;
+}
+
+.postid-3510 .section-cta-integration {
+	margin-top:60px;
+}
+
+.postid-3508 .section-cta-integration {
+	margin-top:60px;
+}
+.postid-3509 .section-cta-integration {
+	margin-top:60px;
+}
+/* integration pages */
+
+.get-a-demo-content.v5 .v5-testimonial .v5-quote{
+	color:#0E0841;
+}
+
+/* get a demo page  */
+#form_submit_button_3{
+	   font-weight: 500;
+    font-size: 16px;
+}
+
+@media(max-width:512px){
+	#form_submit_button_3{
+		background: linear-gradient(to right, #6765E8, #4F4CEF, #4F4CEF, #6765E8);
+	}
+}
+/* get a demo page btn fix  */
+/* temporary menu fix  */
+#secondary-menu{
+	    justify-content: flex-end;
+    gap: 20px;
+}
+
+@media (max-width: 480px) {
+    .hero-content span {
+        padding:0px;
+      
+    }
+
+    span.info-gray {
+        padding: 0 15px;
+    }
+
+
+}
+@media (max-width: 819px) {
+	.hero-anim-mobile-bg{
+	position: absolute;
+}
+		.hide-on-mobile{
+		display:none!important;
+	}
+}
+
+
+/* Default: Hide the button on larger screens */
+li.mobile-button.menu-item {
+  display: none!important;
+}
+
+/* Show on screens 991px and below */
+@media (max-width: 991px) {
+  li.mobile-button.menu-item {
+    display: block!important; /* or inline-block / flex, depending on your layout */
+  }
+	.as-main-navigation-middle li a, .main-navigation-middle li a{
+		color:#0E0841;
+	}
+}
+
+
+
+.swiper-slide {
+  height: auto;
+}
+.swiper-wrapper {
+  align-items: center;
+}
+/* list get a demo  */
+
+@media (min-width: 1280px){
+	.get-a-demo-content.v5 .v5-benefits li{
+font-size:18px;
+}
+
+}
+
+.v5-testimonial .author-testimonial strong{
+	font-size:15px;
+}
+
+/* end list  */
+.feature-plan-card-growth .feature-plan-badge{
+	font-family: Inter;
+}
+
+button.userpilot-ai-tab{
+	position:relative;
+}
+.active.userpilot-ai-tab span{
+	position:absolute;
+	top:-35px;
+	width:100%;
+	left:0;
+	font-size:13px;
+	background-color:#6765E8;
+	border-radius:15px;
+	padding:5px;
+	color: #fff;
+	opacity:0.9!important;
+}
+
+.non-active.userpilot-ai-tab span{
+	position:absolute;
+	top:-35px;
+	width:100%;
+	left:0;
+	font-size:13px;
+	background-color:#6765E8;
+	border-radius:15px;
+	padding:5px;
+	color: #fff;
+	opacity:0.3;
+}
+
+
+.email-product-menu {
+	background-color:#6765E8;
+	font-size:10px;
+	padding: 2px;
+	border-radius: 2px;
+	margin-left:3px;
+	text-transform:uppercase;
+}
+
+/* slight color change for get a demo page */
+.page-template-template-get-a-demo .primary-pink{
+	color:#6765E8;
+}
+body.page-template-template-get-a-demo{
+background-color: #15142E;
+}
+
+.page-template-template-get-a-demo .gradient-back,
+.page-template-template-get-a-demo .graident-right-side {
+  display: none;
+}
+
+
+
+#roi-center-hero h1 {     
+		max-width: 650px; 
+}
+#userpilot-testimonial-g2-25 {
+    color: #252530;
+    padding: 1.5rem;
+    border: solid #cacaca 1px;
+    background-color: #fff;
+}
+
+#userpilot-testimonial-g2-25 .testimonial-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+#userpilot-testimonial-g2-25 .user-info {
+    margin-left: 15px;
+}
+
+#userpilot-testimonial-g2-25 .user-name {
+    color: #252530;
+    margin: 0;
+}
+
+#userpilot-testimonial-g2-25 .user-meta {
+    color: #828282;
+    margin: 0;
+}
+
+#userpilot-testimonial-g2-25 .star-rating img {
+    display: block;
+}
+
+#userpilot-testimonial-g2-25 .testimonial-headline {
+    color: #252530;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+#userpilot-testimonial-g2-25 .testimonial-question {
+    color: #252530;
+    margin-bottom: 12px;
+    font-size: 18px;
+
+}
+
+#userpilot-testimonial-g2-25 .testimonial-text {
+    color: #505059;
+    margin-bottom: 15px;
+    font-size: 16px;
+    font-weight: normal;
+}
+
+#userpilot-testimonial-g2-25 .user-image {
+    max-width: 80px;
+    margin-right: 10px;
+}
+
+
+.card-body-line-1 .row-section, .card-body-line-2 .row-section, .card-body-line-3 .row-section{
+	  background: #02020d;
+    font-weight: 600;
+	font-size:18px
+}
+
+#enterprise-logos::after{
+background: linear-gradient(to left, rgb(21 20 46 / 10%), rgb(21 20 46))!important;
+    @media (max-width: 768px){
+        height: 130px;
+    }
+    @media (max-width: 480px){
+          top: 0px;
+          height: 230px;
+          top: -100px;
+    }
+  }
+  #enterprise-logos::before{
+
+    background: linear-gradient(to right, rgb(21 20 46 / 10%), rgb(21 20 46))!important;
+    @media (max-width: 768px){
+        height: 130px;
+    }
+    @media (max-width: 480px){
+          top: 0px;
+          height: 230px;
+          top: -100px;
+    }
+  }
+
+.btn-green{ 
+ border-radius: 8px;
+ border: 1px solid #1CBC97;
+ background: #1CBC97;
+ color: #fff;
+ padding: 13px 20px;
+	font-size:16px;
+	font-weight:700;
+	    font-family: "Eudoxus Sans", system-ui, sans-serif;
+display: inline-flex;
+}
+
+@media (max-width: 1440px) {
+    .hero-content {
+        padding-top:0;
+        padding-bottom: 0;
+        margin-bottom: 20px
+    }
+}
+
+/* Default: Hide the button on larger screens */
+li.demo-mobile-button.menu-item {
+  display: none!important;
+}
+
+/* Show on screens 991px and below */
+@media (max-width: 991px) {
+  li.demo-mobile-button.menu-item {
+    display: block!important; 
+  }
+}
+
+
+/* form style */
+.mega-menu-featured img{
+	max-width: 360px;
+    height: 100%;
+}
+.featured-col-left{
+	z-index:200;
+}
+ont-weight:400!important;
+}
+/* hero active tab color change */
+.userpilot-preview-button.active{
+	color:#fff;
+}
+.userpilot-preview-button.active svg{
+	fill:#fff;
+}
+.userpilot-preview-button.active::after{
+	border-bottom: 4px solid #6765E8;
+}
+/* end hero color */
+/* button change to all blue */
+/* hero */
+
+#gform_submit_button_2{
+	background-image: linear-gradient(to right, #6765E8, #4F4CEF, #4C49E9, #6765E8);
+	font-weight:600;
+
+}
+#gform_submit_button_2:hover{
+		   box-shadow: 0 5px 15px rgba(81, 78, 238, .4);
+}
+/* end hero */
+#hero-product-pages .btn{
+	background-image: linear-gradient(to right, #6765E8, #4F4CEF, #4C49E9, #6765E8);
+	border: 1px solid #6765E8;
+}
+
+#hero-product-pages .btn:hover {
+    box-shadow: 0 5px 15px rgba(81, 78, 238, .4);
+}
+
+#hero-solution-pages .btn{
+	background-image: linear-gradient(to right, #6765E8, #4F4CEF, #4C49E9, #6765E8);
+	border: 1px solid #6765E8;
+}
+
+#hero-solution-pages .btn:hover {
+    box-shadow: 0 5px 15px rgba(81, 78, 238, .4);
+}
+/* end button change blue */
+/* video width userfeedback page */
+.page-template-template-user-feedback video {
+    max-width: 100%;
+}
+/* video width product page */
+.page-template-template-product-engagement video {
+    max-width: 100%;
+}
+/* mixpanel hide  */
+.postid-3508 .btn-green{
+	display:none;
+}
+
+.postid-3508 .section-cta-integration{
+	display:none;
+}
+/* end mixpanel hide buttons */
+
+
+
+
+
+/* integration fix */
+.section-cta-integration {
+    padding: 45px 35px !important;
+}
+.post-type-archive-integration .hero-content h1{
+	max-width:760px;
+}
+@media (max-width: 580px){
+	.post-type-archive-integration .hero-content{
+	padding-left: 15px;
+	padding-right: 15px;
+}
+}
+
+/* end integration */
+
+.page-template-template-get-a-demo .site-footer{
+display:none;
+}
+.product-self-service-support .hero-graphic-product {
+	text-align:left!important;
+}
+.main-footer-info{
+	overflow:hidden;
+}
+/*  Pricing */
+#pricing-models .modal-plan-growth .plan-price{
+	margin-bottom:20px;
+}
+#pricing-models .modal-box .inner{
+	min-height: 560px;
+}
+@media(max-width:768px){
+	#pricing-models .modal-box .inner{
+	min-height: 100%;
+}
+}
+/* end Pricing */
+#onboarding-lottie{
+	position: relative;
+	bottom: 60px;
+}
+#userfeedback{
+	position: relative;
+	bottom: 60px;
+}
+#form_3 input.input_container::placeholder{
+	padding:0px;
+}
+#field_2_1 .gfield_label{
+	display:none!important;
+}
+
+#field_2_1 .gfield_required{
+	display:none!important;
+}
+.main-navigation ul.sub-menu .menu-item__icon{
+	margin-top: 2px;
+}
+
+.skip-link{
+	display:none!important;
+}
+.footer-area-one .wp-block-image{
+	margin-left: 0px;
+}
+
+div#userpilot-preview{
+	min-height:150px;
+}
+
+.preload-preview{
+	max-width:850px;
+	width: 100%;
+}
+
+/* thank you page */
+.hero-video-thank-you{
+	position:relative;
+	bottom: 60px;
+}
+@media (max-width: 768px){
+	.hero-video-thank-you{
+		display:block!important;
+	}
+ .hero-video-thank-you iframe{
+		height: 200px;
+	}
+	.hero-video-thank-you{
+		bottom: -30px;
+	}
+	.section-1-thank-you-page{
+		padding: 10px;
+	}
+	.column-reverse{
+		flex-direction: column-reverse;
+	}
+	.section-1-thank-you-page .img-wrapper img{
+		padding: 20px 5px 5px 5px;
+	}
+}
+.watch-demo{
+	font-size: 42px;
+}
+.unlimited-trial{
+	font-size: 12px;
+    display: block;
+    margin-top: 15px;
+    color: #f8f8f8;
+    font-weight: 300;
+}
+
+.section-1-thank-you-page h1.headline-dark {
+	text-align: center;
+}
+.headline-thank-you-section p {
+	 text-align: center;
+	 max-width: 780px;
+	 margin: 0 auto;
+}
+ .headline-thank-you-section {
+	 margin-bottom: 60px;
+}
+ ul.results {
+	 margin: 0px;
+	 padding: 0px;
+	 padding-left: 20px;
+	 margin-bottom: 30px;
+	 list-style: none;
+	 font-weight: 400;
+	 font-size: 15px;
+	 color: #58585b;
+}
+ ul.results li:before {
+	 content: "•";
+	 color: #5553b7;
+	 font-weight: bold;
+	 display: inline-block;
+	 width: 1em;
+	 margin-left: -1em;
+}
+ ul.results span {
+	 display: block;
+	 font-weight: 600;
+	 margin-left: -20px;
+	 margin-bottom: 10px;
+}
+ 
+/* end thank you */
+
+/* roles UX pages */
+
+ @media (max-width: 480px) {
+	 #hero-section-role-ux {
+		 margin-bottom: 60px;
+	}
+}
+ #hero-section-role-ux .no-card {
+	 font-size: 12px;
+	 display: block;
+	 margin-top: 15px;
+	 color: #f8f8f8;
+	 font-weight: 300;
+}
+ #hero-section-role-ux .hero-content {
+	 margin-bottom: 0px;
+}
+
+.page-template-template-roles-product-marketing p,
+.page-template-template-roles-product-management p,
+.page-template-template-roles-product-growth p,
+.page-template-template-roles-ux-design p {
+	font-size: 15px;
+	color: #fff;
+}
+/* .userpilot-customers-number p {
+	font-size: 22px;
+} */
+
+.page-template-template-roles-ux-design p.home-text-gray,
+.page-template-template-roles-product-management p.home-text-gray,
+.page-template-template-roles-product-growth p.home-text-gray,
+.page-template-template-roles-product-marketing p.home-text-gray {
+	font-size: 18px;
+	font-weight: 300;
+	color: #58585b;
+}
+ @media (max-width: 1440px) {
+	 .page-template-template-roles-ux-design,.page-template-template-roles-product-growth, .page-template-template-roles-product-marketing p.home-text-gray {
+		 font-size: 15px;
+	}
+}
+ #product-growth-platform {
+	 position: relative;
+}
+ #product-growth-platform h2 {
+	 text-align: center;
+	 width: 100%;
+	 margin-bottom: 60px;
+}
+ @media (max-width: 480px) {
+	 #product-growth-platform h2 {
+		 margin-bottom: 30px;
+	}
+}
+ #product-growth-platform h5 {
+	 margin-bottom: 15px;
+}
+ #product-growth-platform img {
+	 margin-bottom: 25px;
+}
+ #product-growth-platform p {
+	 margin: 0;
+}
+ #product-growth-platform .role-box {
+	 text-align: center;
+}
+ #product-growth-platform .role-box.border-right {
+	 border-right: 1px solid #25252b;
+}
+ #product-growth-platform .role-box a:hover {
+	 background-color: rgba(28, 188, 151, 0.05);
+}
+ #product-growth-platform .role-box a {
+	 display: block;
+	 width: 100%;
+	 height: 100%;
+	 border-radius: 10px;
+	 padding: 15px 35px;
+}
+ #product-growth-platform .role-box a:hover {
+	 background-color: rgba(238, 96, 133, 0.05);
+}
+ .btn-simple {
+	 padding: 0;
+	 border: none;
+	 color: #6765e8;
+	 background-image: transparent;
+	 transition: 0.5s;
+	 text-decoration: none;
+	 position: relative;
+	 font-weight: 500;
+	 font-size: 16px;
+	 transition: all 0.4s ease-in-out;
+}
+ .btn-simple.arrow::after {
+	 display: inline-block;
+	 font-family: "Font Awesome 5 Free";
+	 font-weight: 900;
+	 content: "\f061";
+	 margin-left: 8px;
+	 transition: all 0.5s ease-in-out;
+	 left: 0;
+}
+ .btn-simple.arrow:hover::after {
+	 position: relative;
+	 left: 5px;
+	 transition: all 0.5s ease-in-out;
+}
+ #roles-solutions {
+	 position: relative;
+}
+#roles-solutions .row{
+	justify-content: center
+} 
+ #roles-solutions h2 {
+	 width: 100%;
+	 text-align: center;
+	 margin-bottom: 60px;
+}
+ #roles-solutions h5 {
+	 margin-bottom: 15px;
+}
+ #roles-solutions .solution-box {
+	 margin-bottom: 30px;
+	 padding: 15px 25px;
+	 border: 1px solid #25252b;
+	 max-width: 28%;
+	 margin: 5px 10px;
+}
+ #roles-solutions .role-box {
+	 margin-bottom: 60px;
+}
+ #roles-solutions .role-box a {
+	 display: block;
+	 width: 100%;
+	 height: 100%;
+	 text-align: center;
+	 border-radius: 10px;
+	 padding: 15px 35px;
+}
+ #roles-solutions .role-box a:hover {
+	 background-color: rgba(28, 188, 151, 0.05);
+}
+ #roles-solutions img {
+	 margin-bottom: 25px;
+}
+ #roles-solutions .border-right {
+	 border-right: 1px solid #25252b;
+}
+ #roles-solutions::before, #roles-solutions::after {
+	 content: "";
+	 position: absolute;
+	 top: 30%;
+	 display: block;
+	 width: 903px;
+	 height: 1489px;
+	 background-size: cover;
+	 background-repeat: no-repeat;
+	 background-position: center center;
+	 z-index: -1;
+	 -webkit-transform: translateY(-50%);
+	 transform: translateY(-50%);
+	 overflow: hidden !important;
+}
+ #roles-solutions::before {
+	 right: 0;
+	 background-image: url(/wp-content/uploads/2022/08/Red-side-shade.png);
+}
+ #roles-solutions::after {
+	 left: 0;
+	 background-image: url(/wp-content/uploads/2022/08/Blue-side-shade.png);
+}
+ .section-5-roles .container {
+	 margin-bottom: 60px;
+}
+ .section-4-roles {
+	 padding-top: 120px;
+}
+ 
+
+
+@media only screen and (max-width: 768px) {
+  div#section-1::after,
+  div#section-2::after,
+  div#section-3::after,
+  div#section-4::after,
+  div#section-5::after,
+  div#section-1::before,
+  div#section-2::before,
+  div#section-3::before,
+  div#section-4::before,
+  div#section-5::before {
+    background-image: none !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .userpilot-customers-number {
+    height: auto !important;
+  }
+}
+
+@media (max-width: 991px) {
+	.page-template-template-product-data-sync .hero-graphic-product-mobile img{
+		display: none;
+	}
+}
+
+
+.page-id-2575 .footer-list.all-pages{
+     display: none;
+}
+/* Hide the .saas-benchmark-2024 class by default */
+.footer-list.saas-benchmark-2024 {
+    display: none;
+}
+
+/* Show the .saas-benchmark-2024 class only on the .page-id-2575 page */
+.page-id-2575 .footer-list.saas-benchmark-2024 {
+    display: block;
+}
+
+.post-password-required {
+	margin: 150px;
+}
+.mega-menu-featured .section-link { 
+/* color: #6765E8!important;  */
+font-size: 16px!important;
+}
+ 
+
+/* enterprice logos */
+
+#enterprise-logos{
+  height: 200px;
+  display: flex;
+  background: $primary-dark;
+  position: relative;
+  z-index: 555;
+  @media(max-width: 768px){
+      height: 130px;
+  }
+}
+#enterprise-logos::after{
+    content: '';
+    display: block;
+    height: 275px;
+    width: 25%;
+    position: absolute;
+    z-index: 805;
+    left: -1px;
+    top: -74px;
+    background: linear-gradient(to left, rgb(31 31 36 / 10%), rgb(28 28 32));
+    @media (max-width: 768px){
+        height: 130px;
+    }
+    @media (max-width: 480px){
+          top: 0px;
+          height: 230px;
+          top: -100px;
+    }
+  }
+  #enterprise-logos::before{
+    content: '';
+    display: block;
+    height: 275px;
+    width: 25%;
+    position: absolute;
+    z-index: 805;
+    right: -1px;
+    top: -74px;
+    background: linear-gradient(to right, rgb(31 31 36 / 10%), rgb(28 28 32));
+    @media (max-width: 768px){
+        height: 130px;
+    }
+    @media (max-width: 480px){
+          top: 0px;
+          height: 230px;
+          top: -100px;
+    }
+  }
+.page-template-template-enterprise #gform_2{
+	justify-content: flex-start;
+	margin: 0;
+	align-items: baseline;
+}
+.page-template-template-services #gform_2{
+	justify-content: flex-start;
+	margin: 0;
+	align-items: baseline;
+}
+
+@media (max-width: 580px){
+	.page-template-template-enterprise #gform_2{
+	justify-content: center;
+	}
+.page-template-template-services #gform_2{
+	justify-content: center;
+	}
+}
+		</style>
+		
+	
+	
+	
+
+</head>
+
+<body class="error404 wp-theme-userpilot-inc hfeed no-sidebar elementor-default elementor-kit-38">
+
+	<!-- Google Tag Manager (noscript) -->
+	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TNX7TTJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+	<!-- End Google Tag Manager (noscript) -->
+
+
+
+		<div id="page" class="site">
+		<a class="skip-link screen-reader-text" href="#primary">Skip to content</a>
+
+		<header id="masthead" class="site-header ">
+			<div id="head-wrap" class="head-wrap container clearHeader">
+				<div class="container">
+					<div class="row align-items-center">
+						<div class="col-xl-2 col-lg-2 col-md-2 col-2">
+							<div class="site-branding">
+								<!-- Light logo — shown on dark pages -->
+								<a href="/" class="custom-logo-link logo-light" rel="home" aria-current="page">
+									<img src="https://userpilot-website-assets.s3.us-west-2.amazonaws.com/wp-content/uploads/2023/10/30151323/Userpilot-logo-light.svg" width="120" height="29" alt="Userpilot">
+								</a>
+								<!-- Dark logo — shown on light pages (homepage) -->
+								<a href="/" class="custom-logo-link logo-dark" rel="home" aria-current="page">
+									<img src="https://userpilot.com/wp-content/uploads/2026/10/Userpilot-Logo-Brand.svg" width="120" height="29" alt="Userpilot">
+								</a>
+							</div><!-- .site-branding -->
+						</div>
+						<div class="col-xl-6 col-lg-7 col-md-6 col-7 as-main-navigation-middle">
+							
+							<nav id="main-menu" class="as-main-navigation main-menu">
+
+								<div class="menu-primary-menu-container">
+									<div class="mobile-top-line">
+										<a href="/" class="custom-logo-link mobile-logo" rel="home" aria-current="page"><img src="http://userpilot.com/wp-content/uploads/2026/04/userpilot-logo-2026-dark.svg" width="120" height="29" alt="Userpilot"></a>
+										<button class="mobile-close-btn"></button>
+									</div>
+
+									<ul id="primary-menu" class="menu"><li style="--menu-color-var: #6765e8;" class="main-product-menu menu-item megamenu-item menu-item-has-children"><a style="" >Platform</a><div class="sub-menu-wrapper"><div class="sub-menu__inner"><ul id="" class="sub-menu sub-menu--single sub-menu--center sub-menu--megamenu"><li class=" menu-item menu-item-has-children"><a href="#" target="_self"><span class="menu-item__icon"><img loading="lazy" width="18" height="18" src="https://userpilot.com/wp-content/uploads/2026/05/Analytics-userpilot-icon-1.svg" class="attachment-18x18 size-18x18" alt="" decoding="async" /></span><span class="menu-item__content"><span class="menu-item__content-title">Product</span><span class="menu-item__content-description"></span></span></a><ul id="" class="sub-menu"><li  class=" menu-item"><a style="" href="https://userpilot.com/product/user-engagement/" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">In-App Engagement</span><span class="menu-item__content-description">Onboard, guide, and activate users</span></span></a></li><li  class=" menu-item"><a style="" href="https://userpilot.com/product/product-analytics/" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">Product Analytics</span><span class="menu-item__content-description">Understand every user interaction</span></span></a></li><li  class=" menu-item"><a style="" href="https://userpilot.com/product/user-feedback/" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">User Feedback</span><span class="menu-item__content-description">Run surveys, collect NPS, get insights</span></span></a></li><li  class=" menu-item"><a style="" href="https://userpilot.com/product/session-replay/" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">Session Replay</span><span class="menu-item__content-description">Watch real user sessions</span></span></a></li><li  class=" menu-item"><a style="" href="https://userpilot.com/product/email/" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">Email</span><span class="menu-item__content-description">Send behavior-triggered emails</span></span></a></li><li  class=" menu-item"><a style="" href="https://userpilot.com/product/mobile/" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">Mobile</span><span class="menu-item__content-description">Engage users on mobile</span></span></a></li><li  class=" menu-item"><a style="" href="https://userpilot.com/product/workflows/" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">Workflows</span><span class="menu-item__content-description">Orchestrate multi-channel engagement</span></span></a></li></ul></li><li class=" menu-item menu-item-has-children"><a href="#" target="_self"><span class="menu-item__icon"><img loading="lazy" width="18" height="18" src="https://userpilot.com/wp-content/uploads/2026/05/userpilot-ai-agent-icon-1.svg" class="attachment-18x18 size-18x18" alt="" decoding="async" /></span><span class="menu-item__content"><span class="menu-item__content-title">AI</span><span class="menu-item__content-description"></span></span></a><ul id="" class="sub-menu"><li  class=" menu-item"><a style="" href="/ai/" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">Userpilot AI</span><span class="menu-item__content-description">AI across the Userpilot suite</span></span></a></li><li  class=" menu-item"><a style="" href="/ai/mcp-server/" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">Userpilot MCP</span><span class="menu-item__content-description">Connect Userpilot to your AI tools</span></span></a></li><li  class=" menu-item"><a style="" href="/ai/userpilot-ai-agent/" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">Lia</span><span class="menu-item__content-description">Your autonomous growth agent</span></span></a></li><li  class=" menu-item"><a style="" href="/ai/agent-analytics/" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">Agent Analytics</span><span class="menu-item__content-description">Measure your AI agents’ performance</span></span></a></li><li class="menu-subgroup-header menu-item menu-item-has-children"><a href="#" target="_self"><span class="menu-item__icon"><img loading="lazy" width="18" height="18" src="https://userpilot.com/wp-content/uploads/2026/05/userpilot-data-icon-1.svg" class="attachment-18x18 size-18x18" alt="" decoding="async" /></span><span class="menu-item__content"><span class="menu-item__content-title">Data</span><span class="menu-item__content-description"></span></span></a><ul id="" class="sub-menu"><li  class=" menu-item"><a style="" href="https://userpilot.com/ai/data-instrumentation/" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">AI Data Instrumentation</span><span class="menu-item__content-description">Let AI tag your features and events</span></span></a></li><li  class=" menu-item"><a style="" href="https://userpilot.com/product/data-sync/" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">Data Sync</span><span class="menu-item__content-description">Push data to your warehouse</span></span></a></li><li  class=" menu-item"><a style="" href="https://userpilot.com/integrations/" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">Integrations</span><span class="menu-item__content-description">Connect your entire tech stack</span></span></a></li></ul></li></ul></li>            <li class=" menu-item menu-item-has-featured-bg menu-item-has-featured">
+                            <a href="https://userpilot.com/ai/" target="_self">
+            
+            
+            <span class="menu-item__content">
+                <span class="menu-item__content-title">Ai</span>
+            </span>
+            </a>
+
+            <div class="mega-menu-featured mega-menu-featured--bg dark" style="background-image: url(https://userpilot-website-assets.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/05/27120944/ai-20-1.png);">
+                                    <img loading="lazy" width="280" height="322" src="https://userpilot-website-assets.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/05/27120944/ai-20-1.png" class="attachment-full size-full" alt="" decoding="async" srcset="https://userpilot-website-assets.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/05/27120944/ai-20-1.png 280w, https://userpilot-website-assets.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/05/27120944/ai-20-1-261x300.png 261w" sizes="(max-width: 280px) 100vw, 280px" />                                                    <p class="section-title">Userpilot AI: The AI That Analyzes, Advises &amp; Acts</p>
+                                                    <p class="section-content">Powered by product growth Agent Lia and MCP</p>
+                                                    <a href="https://userpilot.com/ai/" class="btn-secondary btn-ne section-link">
+                        Learn More                        <svg aria-hidden="true" xmlns="https://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 26 26" fill="none"><path d="M11.9774 16.2228L11.9774 7.09366L13.4771 7.09366L13.4777 16.2222L17.5002 12.1997L18.5609 13.2603L12.7273 19.094L6.89363 13.2603L7.95429 12.1997L11.9774 16.2228Z" fill="currentColor"/></svg>
+                    </a>
+                            </div>
+
+            </li>
+            </ul></div></div></li><li style="--menu-color-var: #6765e8;" class="main-solution-menu menu-item menu-item-has-children"><a style="" >Solutions</a><div class="sub-menu-wrapper"><div class="sub-menu__inner has-featured-2-cols-full"><ul id="" class="sub-menu sub-menu--single sub-menu--center has-featured-2-cols"><li class=" menu-item menu-item-has-children"><a href="#" target="_self"><span class="menu-item__icon"><img loading="lazy" width="18" height="18" src="https://userpilot.com/wp-content/uploads/2026/05/UseCases-icon-resources.svg" class="attachment-18x18 size-18x18" alt="" decoding="async" /></span><span class="menu-item__content"><span class="menu-item__content-title">Use Cases</span><span class="menu-item__content-description"></span></span></a><ul id="" class="sub-menu"><li  class="user-onboarding-menu-item menu-item"><a style="" href="https://userpilot.com/solutions/user-onboarding-software/" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">User Onboarding</span><span class="menu-item__content-description">Improve activation &#038; time-to-value</span></span></a></li><li  class=" menu-item"><a style="" href="https://userpilot.com/solutions/understand-user-behavior/" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">Understand User Behavior</span><span class="menu-item__content-description">Understand what users do and why</span></span></a></li><li  class=" menu-item"><a style="" href="https://userpilot.com/solutions/in-app-support/" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">In-app Support</span><span class="menu-item__content-description">Help users without leaving product</span></span></a></li><li  class=" menu-item"><a style="" href="https://userpilot.com/solutions/product-adoption-and-launches/" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">Product Adoption & Launches</span><span class="menu-item__content-description">Ensure your features get used</span></span></a></li></ul></li><li class=" menu-item menu-item-has-children"><a ><span class="menu-item__icon"><img loading="lazy" width="18" height="18" src="https://userpilot.com/wp-content/uploads/2026/05/teams-icon-userpilot.svg" class="attachment-18x18 size-18x18" alt="" decoding="async" /></span><span class="menu-item__content"><span class="menu-item__content-title">Teams</span><span class="menu-item__content-description"></span></span></a><ul id="" class="sub-menu"><li  class=" menu-item"><a style="" href="https://userpilot.com/role/product-management/" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">Product Management</span><span class="menu-item__content-description">Improve product adoption</span></span></a></li><li  class=" menu-item"><a style="" href="https://userpilot.com/role/ux-design/" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">UX & Design</span><span class="menu-item__content-description">Design better experiences</span></span></a></li><li  class=" menu-item"><a style="" href="https://userpilot.com/role/customer-success-support/" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">Customer Success & Support</span><span class="menu-item__content-description">Drive customer retention</span></span></a></li><li  class=" menu-item"><a style="" href="https://userpilot.com/role/product-marketing/" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">Product Marketing</span><span class="menu-item__content-description">Improve feature adoption</span></span></a></li><li  class=" menu-item"><a style="" href="https://userpilot.com/role/product-growth/" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">Growth</span><span class="menu-item__content-description">Optimize product funnels</span></span></a></li><li  class=" menu-item"><a style="" href="https://userpilot.com/role/marketing/" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">Marketing</span><span class="menu-item__content-description">Activate new users</span></span></a></li><li  class=" menu-item"><a style="" href="https://userpilot.com/role/engineering/" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">Engineering</span><span class="menu-item__content-description">Build guided product flows</span></span></a></li></ul></li>            <li class=" menu-item megamenu-item menu-item-has-featured-2-cols">
+
+                        <div class="mega-menu-featured-2-cols" 
+            style="background-image: url( https://userpilot-website-assets.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/05/11104351/Osano-case-study-userpilot.png); background-position: 0% 50%;">
+                <div class="featured-col-left">
+                                            <h3 class="section-title">Customer Stories</h3>
+                                                                <p class="section-content">Discover how teams like yours use Userpilot to improve user engagement and drive growth.</p>
+                                                                <a href="https://userpilot.com/customers/" class="btn">Hear their stories</a>
+                                    </div>
+                <img loading="lazy" width="685" height="532" src="https://userpilot-website-assets.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/05/11104351/Osano-case-study-userpilot.png" class="attachment-full size-full" alt="" decoding="async" srcset="https://userpilot-website-assets.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/05/11104351/Osano-case-study-userpilot.png 685w, https://userpilot-website-assets.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/05/11104351/Osano-case-study-userpilot-300x233.png 300w" sizes="(max-width: 685px) 100vw, 685px" />            </div>
+            
+            </li>
+            </ul></div></div></li><li  class=" menu-item"><a style="" href="https://userpilot.com/pricing/" target="_self">Pricing</a></li><li style="--menu-color-var: #6765e8;" class=" menu-item menu-item-has-children"><a style="" href="#" target="_self">Enterprise</a><div class="sub-menu-wrapper"><div class="sub-menu__inner"><ul id="" class="sub-menu sub-menu--single sub-menu--center"><li class=" menu-item menu-item-has-children"><a href="#" target="_self"><span class="menu-item__icon"><img loading="lazy" width="18" height="18" src="https://userpilot.com/wp-content/uploads/2026/05/userpilot-enterprise-icon.svg" class="attachment-18x18 size-18x18" alt="" decoding="async" /></span><span class="menu-item__content"><span class="menu-item__content-title">Scale & Security</span><span class="menu-item__content-description"></span></span></a><ul id="" class="sub-menu"><li  class=" menu-item"><a style="" href="https://userpilot.com/product/enterprise/" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">Userpilot for Enterprise</span><span class="menu-item__content-description">Built for large-scale teams</span></span></a></li><li  class=" menu-item"><a style="" href="https://userpilot.com/security/" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">Security</span><span class="menu-item__content-description">Enterprise-grade security</span></span></a></li><li  class=" menu-item"><a style="" href="https://userpilot.com/product/services/" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">Professional Services</span><span class="menu-item__content-description">Expert implementation and strategy</span></span></a></li><li  class=" menu-item"><a style="" href="/about/" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">About Userpilot</span><span class="menu-item__content-description">Learn more about Userpilot</span></span></a></li></ul></li></ul></div></div></li><li style="--menu-color-var: #6765e8;" class=" menu-item menu-item-has-children"><a style="" href="#" target="_self">Resources</a><div class="sub-menu-wrapper"><div class="sub-menu__inner"><ul id="" class="sub-menu sub-menu--single sub-menu--center"><li class=" menu-item menu-item-has-children"><a href="#" target="_self"><span class="menu-item__icon"><img loading="lazy" width="18" height="18" src="https://userpilot.com/wp-content/uploads/2026/05/learn-icon-svg.svg" class="attachment-18x18 size-18x18" alt="" decoding="async" /></span><span class="menu-item__content"><span class="menu-item__content-title">Resources</span><span class="menu-item__content-description"></span></span></a><ul id="" class="sub-menu"><li  class=" menu-item"><a style="" href="https://userpilot.com/blog/" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">Blog</span><span class="menu-item__content-description">Product adoption insights</span></span></a></li><li  class=" menu-item"><a style="" href="https://userpilot.com/customers/" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">Case Studies</span><span class="menu-item__content-description">How teams grow with Userpilot</span></span></a></li><li  class=" menu-item"><a style="" href="https://www.youtube.com/@userpilot" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">Youtube Channel</span><span class="menu-item__content-description">Explore product growth content</span></span></a></li><li  class=" menu-item"><a style="" href="https://userpilot.com/saas-product-metrics/" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">Benchmark Report</span><span class="menu-item__content-description">SaaS product metrics benchmarks</span></span></a></li></ul></li><li class=" menu-item menu-item-has-children"><a href="#" target="_self"><span class="menu-item__icon"><img loading="lazy" width="18" height="18" src="https://userpilot.com/wp-content/uploads/2026/05/product-userpilot-svg-menu.svg" class="attachment-18x18 size-18x18" alt="" decoding="async" /></span><span class="menu-item__content"><span class="menu-item__content-title">Product</span><span class="menu-item__content-description"></span></span></a><ul id="" class="sub-menu"><li  class=" menu-item"><a style="" href="https://docs.userpilot.com/" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">Knowledge Base</span><span class="menu-item__content-description">Start instantly creating product experiences</span></span></a></li><li  class=" menu-item"><a style="" href="https://pages.userpilot.com/userpilot-videos/" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">Getting Started Videos</span><span class="menu-item__content-description">Find out how we can help you save time</span></span></a></li><li  class=" menu-item"><a style="" href="https://userpilot.com/product-news/" target="_self"><span class="menu-item__content"><span class="menu-item__content-title">Product News</span><span class="menu-item__content-description">Latest product updates</span></span></a></li></ul></li></ul></div></div></li><li  class="hide-on-mobile menu-item"><a style="" href="https://run.userpilot.io/signup" target="_self">Free Trial</a></li><li  class="mobile-button menu-item"><a style="" href="https://userpilot.com/userpilot-demo/" target="_self">Get a Demo</a></li></ul>								</div>
+							</nav>
+						</div>
+						<div class="col-xl-4 col-lg-3 col-md-4 col-3 second-navigation-side">
+							<button class="menu-toggle" aria-controls="primary-menu" aria-expanded="false"><span></span></button>
+							<!-- <button class="menu-toggle" aria-controls="primary-menu" aria-expanded="false">Primary Menu</button> -->
+							<nav id="site-navigation" class="main-navigation">
+
+								<div class="menu-secondary-container"><ul id="secondary-menu" class="menu"><li id="menu-item-1274" class="log-in menu-item menu-item-type-custom menu-item-object-custom menu-item-1274"><a target="_blank" href="https://run.userpilot.io/login">Login</a></li>
+<li id="menu-item-1171" class="btn menu-item menu-item-type-custom menu-item-object-custom menu-item-1171"><a href="/userpilot-demo/">Get a Demo</a></li>
+</ul></div>							</nav><!-- #site-navigation -->
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</header><!-- #masthead -->
+ 	<main id="primary" class="site-main">
+
+ 		<section class="error-404 not-found">
+
+
+ 			<div class="page-content-404 dark-section">
+ 				<div class="404" style="max-width:767px;">
+ 					<!-- <img src="" alt=""> -->
+ 				</div>
+ 				<h1 class="medium">Oops - This Page Took a Wrong Turn</h1>
+ 				<p style="font-size:18px">Looks like the page you’re trying to reach doesn’t exist, somewhere between these dunes, the page disappeared.</p>
+ 				<div class="flex-column" >
+<a href="/" class="btn-secondary">Go back</a>&nbsp; <i style="margin:0px 20px;">or</i> &nbsp;<a href="/userpilot-demo/" class="btn">Get a Demo</a>
+				</div>
+				
+ 			</div><!-- .page-content -->
+ 		</section><!-- .error-404 -->
+
+ 	</main><!-- #main -->
+
+ 
+<footer id="colophon" class="site-footer dark-section">
+	<div class="site-info">
+
+		<div class="main-footer-info">
+			<div class="container">
+
+				<!-- Top bar: logo + tagline + CTA -->
+				<div class="footer-top">
+					<div class="footer-brand">
+						<a href="/" class="footer-logo-link">
+							<img loading="lazy" src="https://userpilot-website-assets.s3.us-west-2.amazonaws.com/wp-content/uploads/2023/10/30151323/Userpilot-logo-light.svg" width="130" height="32" alt="Userpilot" loading="lazy">
+						</a>
+						<p class="footer-tagline">Try Userpilot and Take Your Product Marketing to the Next Level</p>
+					</div>
+					<a href="/userpilot-demo/" class="btn">Get Started</a>
+				</div>
+
+				<!-- Main nav grid -->
+				<div class="row footer-nav-row">
+
+					<!-- Column 1: Platform + AI + Data -->
+					<div class="col-xl-2 col-lg-3 col-sm-6 col-12 footer-nav-col">
+
+						<div class="footer-nav-group">
+							<h4 class="footer-nav-heading">Platform</h4>
+							<ul class="footer-nav-list">
+								<li><a href="/product/product-analytics/">Product Analytics</a></li>
+								<li><a href="https://userpilot.com/product/user-engagement/">In-App Engagement</a></li>
+								<li><a href="/product/user-feedback/">User Feedback</a></li>
+								<li><a href="/product/session-replay/">Session Replay</a></li>
+								<li><a href="/product/workflows/">Workflows</a></li>
+								<li><a href="/product/email/">Email</a></li>
+								<li><a href="/product/mobile/">Mobile</a></li>
+								<li>
+								<a href="/pricing/" class="footer-nav-pill">
+									Pricing
+									<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 26 26" fill="none"><path d="M11.9774 16.2228L11.9774 7.09366L13.4771 7.09366L13.4777 16.2222L17.5002 12.1997L18.5609 13.2603L12.7273 19.094L6.89363 13.2603L7.95429 12.1997L11.9774 16.2228Z" fill="currentColor"/></svg>
+								</a>
+							</li>
+							</ul>
+						</div>
+
+						<div class="footer-nav-group">
+							<h4 class="footer-nav-heading">AI</h4>
+							<ul class="footer-nav-list">
+								<li><a href="/ai/">Userpilot AI</a></li>
+								<li><a href="/ai/userpilot-ai-agent/">Lia Agent</a></li>
+								<li><a href="/ai/agent-analytics/">Agent Analytics</a></li>
+							</ul>
+						</div>
+
+						<div class="footer-nav-group">
+							<h4 class="footer-nav-heading">Data</h4>
+							<ul class="footer-nav-list">
+								<li><a href="/product/data-sync/">Data Sync</a></li>
+								<li><a href="/integrations/">Integrations</a></li>
+								<li><a href="/ai/mcp-server/">Userpilot MCP</a></li>
+							</ul>
+						</div>
+
+					</div>
+
+					<!-- Column 2: Roles + Company -->
+					<div class="col-xl-2 col-lg-3 col-sm-6 col-12 footer-nav-col">
+
+						<div class="footer-nav-group">
+							<h4 class="footer-nav-heading">Roles</h4>
+							<ul class="footer-nav-list">
+								<li><a href="/role/product-growth/">Product Growth</a></li>
+								<li><a href="/role/product-marketing/">Product Marketing</a></li>
+								<li><a href="/role/product-management/">Product Management</a></li>
+								<li><a href="/role/ux-design/">UX Design</a></li>
+								<li><a href="https://userpilot.com/role/engineering/">Engineers</a></li>
+								<li><a href="/role/marketing/">Marketing</a></li>
+							</ul>
+						</div>
+
+						<div class="footer-nav-group">
+							<h4 class="footer-nav-heading">Company</h4>
+							<ul class="footer-nav-list">
+								<li><a href="https://userpilot.com/product/enterprise/">Userpilot for Enterprise</a></li>
+								<li><a href="/security/">Security</a></li>
+								<li><a href="/customers/">Customers</a></li>
+								<li><a href="https://pages.userpilot.com/events/" target="_blank" rel="noopener">Events</a></li>
+								<li class="footer-careers-item">
+									<a href="https://userpilot.bamboohr.com/careers" target="_blank" rel="noopener">Careers</a>
+									<a href="https://userpilot.bamboohr.com/careers" target="_blank" rel="noopener" class="footer-nav-pill">
+										we are hiring
+										<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 26 26" fill="none"><path d="M11.9774 16.2228L11.9774 7.09366L13.4771 7.09366L13.4777 16.2222L17.5002 12.1997L18.5609 13.2603L12.7273 19.094L6.89363 13.2603L7.95429 12.1997L11.9774 16.2228Z" fill="currentColor"/></svg>
+									</a>
+								</li>
+								<li><a href="/contact-us/">Contact us</a></li>
+								<li><a href="/about/">About us</a></li>
+							</ul>
+						</div>
+
+					</div>
+
+					<!-- Column 3: Resources + Product + Support -->
+					<div class="col-xl-2 col-lg-3 col-sm-6 col-12 footer-nav-col">
+
+						<div class="footer-nav-group">
+							<h4 class="footer-nav-heading">Resources</h4>
+							<ul class="footer-nav-list">
+								<li><a href="/blog/">Blog</a></li>
+								<li><a href="/blog/category/case-studies/">Case Studies</a></li>
+								<li><a href="https://www.youtube.com/@userpilot" target="_blank" rel="noopener">YouTube Channel</a></li>
+								<li><a href="https://userpilot.com/saas-product-metrics/">Benchmark Report</a></li>
+								<li><a href="https://userpilot.com/html-sitemap/">Sitemap</a></li>
+							</ul>
+						</div>
+
+						<div class="footer-nav-group">
+							<h4 class="footer-nav-heading">Product</h4>
+							<ul class="footer-nav-list">
+								<li><a href="/product-news/">Product News</a></li>
+								<li><a href="https://docs.userpilot.com/" target="_blank" rel="noopener">Knowledge Base</a></li>
+								<li><a href="https://pages.userpilot.com/userpilot-videos/">Getting Started Videos</a></li>
+							</ul>
+						</div>
+
+						<div class="footer-nav-group">
+							<h4 class="footer-nav-heading">Support</h4>
+							<ul class="footer-nav-list">
+								<li><a href="https://docs.userpilot.com/" target="_blank" rel="noopener">Help Center</a></li>
+								<li><a href="https://status.userpilot.io/" target="_blank" rel="noopener">System Status</a></li>
+								<li><a href="https://trust.userpilot.com/" target="_blank" rel="noopener">Trust Center</a></li>
+							</ul>
+						</div>
+
+					</div>
+
+					<!-- Column 4: Read More -->
+					<div class="col-xl-3 col-lg-3 col-sm-6 col-12 footer-nav-col">
+
+						<div class="footer-nav-group">
+							<h4 class="footer-nav-heading">Read More</h4>
+							<ul class="footer-nav-list">
+								<li><a href="/blog/in-app-surveys/">In-App Surveys</a></li>
+								<li><a href="/blog/user-feedback/">User Feedback</a></li>
+								<li><a href="/blog/product-analytics/">Product Analytics</a></li>
+								<li><a href="/blog/product-strategy/">Product Strategy</a></li>
+								<li><a href="/blog/customer-churn/">Customer Churn</a></li>
+								<li><a href="/blog/user-retention/">User Retention</a></li>
+								<li><a href="/blog/product-marketing/">Product Marketing</a></li>
+								<li><a href="/blog/strategic-product-management/">Product Management</a></li>
+								<li><a href="/blog/user-onboarding/">User Onboarding</a></li>
+								<li><a href="/blog/user-journey-map-examples/">User Journey Map</a></li>
+								<li><a href="/blog/knowledge-base/">Knowledge Base</a></li>
+								<li><a href="/blog/product-adoption/">Product Adoption</a></li>
+								<li><a href="/blog/user-research-questions/">UX Research</a></li>
+								<li><a href="/blog/user-engagement/">User Engagement</a></li>
+								<li><a href="/blog/saas-products/">SaaS Products</a></li>
+								<li><a href="/blog/in-app-messaging/">In-App Messaging</a></li>
+								<li><a href="/blog/product-launch-plan/">Product Launch Plan</a></li>
+								<li><a href="/blog/what-is-session-replay/">Session Replay</a></li>
+								<li><a href="/blog/app-monetization-strategies/">App Monetization Strategies</a></li>
+								<li><a href="/blog/userpilot-product-experience/">Product Experience</a></li>
+								<li><a href="/blog/ai-in-saas/">Ai in SaaS</a></li>
+							</ul>
+						</div>
+
+					</div>
+
+					<!-- Column 5: Userpilot vs Alternative Solutions -->
+					<div class="col-xl-3 col-lg-12 col-12 footer-nav-col">
+
+						<div class="footer-nav-group">
+							<h4 class="footer-nav-heading">Userpilot vs Alternative Solutions</h4>
+							<ul class="footer-nav-list footer-nav-list--vs">
+								<li><a href="https://userpilot.com/solution/userpilot-vs-pendo/">Userpilot vs Pendo</a></li>
+								<li><a href="https://userpilot.com/solution/userpilot-vs-appcues/">Userpilot vs Appcues</a></li>
+								<li><a href="https://userpilot.com/solution/userpilot-vs-chameleon/">Userpilot vs Chameleon</a></li>
+								<li><a href="https://userpilot.com/solution/userpilot-vs-userguiding/">Userpilot vs UserGuiding</a></li>
+								<li><a href="https://userpilot.com/solution/userpilot-vs-userflow/">Userpilot vs Userflow</a></li>
+								<li><a href="https://userpilot.com/solution/userpilot-vs-product-fruits/">Userpilot vs Product Fruits</a></li>
+								<li><a href="https://userpilot.com/solution/userpilot-vs-walkme/">Userpilot vs WalkMe</a></li>
+								<li><a href="https://userpilot.com/solution/userpilot-vs-whatfix/">Userpilot vs Whatfix</a></li>
+								<li><a href="https://userpilot.com/solution/userpilot-vs-amplitude/">Userpilot vs Amplitude</a></li>
+								<li><a href="https://userpilot.com/solution/userpilot-vs-mixpanel/">Userpilot vs Mixpanel</a></li>
+								<li><a href="https://userpilot.com/solution/userpilot-vs-heap/">Userpilot vs Heap</a></li>
+								<li><a href="https://userpilot.com/solution/userpilot-vs-posthog/">Userpilot vs PostHog</a></li>
+								<li><a href="https://userpilot.com/solution/userpilot-vs-fullstory/">Userpilot vs FullStory</a></li>
+								<li><a href="https://userpilot.com/solution/userpilot-vs-hotjar/">Userpilot vs Hotjar</a></li>
+								<li><a href="https://userpilot.com/solution/userpilot-vs-logrocket/">Userpilot vs LogRocket</a></li>
+								<li><a href="https://userpilot.com/solution/userpilot-vs-intercom/">Userpilot vs Intercom</a></li>
+							</ul>
+						</div>
+
+					</div>
+
+				</div><!-- .footer-nav-row -->
+
+			</div>
+		</div><!-- .main-footer-info -->
+
+		<div class="sub-footer">
+			<div class="container">
+				<div class="row align-items-center">
+					<div class="col-md-3 col-12 copy-right">
+						<span>© 2026 Userpilot. All rights reserved</span>
+						<ul class="copy-right-legal">
+							<li><a href="/terms-of-use/">Terms of Use</a></li>
+							<li><a href="/privacy-policy/">Privacy Policy</a></li>
+						</ul>
+					</div>
+					<div class="col-md-6 col-12">
+						<div class="social-media-footer">
+							<ul>
+								<li><a href="https://www.facebook.com/userpilot" target="_blank" rel="noopener" aria-label="Facebook">
+									<svg xmlns="http://www.w3.org/2000/svg" width="23" height="22" viewBox="0 0 23 22" fill="none">
+									<path d="M20.4444 0H2.55556C1.15 0 0 1.1 0 2.44444V19.5556C0 20.9012 1.15 22 2.55556 22H11.5V13.4444H8.94444V10.4194H11.5V7.91389C11.5 5.269 13.0487 3.41122 16.3121 3.41122L18.6159 3.41367V6.59756H17.0864C15.8163 6.59756 15.3333 7.50933 15.3333 8.35511V10.4207H18.6147L17.8889 13.4444H15.3333V22H20.4444C21.85 22 23 20.9012 23 19.5556V2.44444C23 1.1 21.85 0 20.4444 0Z" fill="#BFC9FF" fill-opacity="0.5"/>
+									</svg>
+								</a></li>
+								<li><a href="https://twitter.com/teamuserpilot" target="_blank" rel="noopener" aria-label="X (Twitter)">
+									<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
+									<g clip-path="url(#clip0_612_17249)">
+									<path d="M11.7357 10.6244L16.6865 17.7058H14.6547L10.6147 11.9274V11.927L10.0216 11.0787L5.30225 4.32812H7.33406L11.1426 9.77613L11.7357 10.6244Z" fill="#BFC9FF" fill-opacity="0.5"/>
+									<path d="M19.6229 0H2.37715C1.06432 0 0 1.06432 0 2.37715V19.6229C0 20.9357 1.06432 22 2.37715 22H19.6229C20.9357 22 22 20.9357 22 19.6229V2.37715C22 1.06432 20.9357 0 19.6229 0ZM14.0323 18.6564L9.94411 12.7066L4.82566 18.6564H3.50279L9.35672 11.852L3.50279 3.33227H7.96769L11.8389 8.96639L16.6858 3.33227H18.0086L12.4265 9.82111H12.4261L18.4972 18.6564H14.0323Z" fill="#BFC9FF" fill-opacity="0.5"/>
+									</g>
+									<defs><clipPath id="clip0_612_17249"><rect width="22" height="22" fill="white"/></clipPath></defs>
+									</svg>
+								</a></li>
+								<li><a href="https://www.linkedin.com/company/teamuserpilot/" target="_blank" rel="noopener" aria-label="LinkedIn">
+									<svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 23 23" fill="none">
+									<path d="M4.9647 2.48235C4.9647 3.80048 4.08347 4.93491 2.48111 4.93491C0.973081 4.93491 0 3.86502 0 2.54689C0 1.19401 0.943293 0 2.48235 0C4.02141 0 4.93491 1.12947 4.9647 2.48235ZM0 22.3412V6.20588H4.9647V22.3412H0Z" fill="#BFC9FF" fill-opacity="0.5"/>
+									<path d="M7.44734 11.7213C7.44734 9.80371 7.38404 8.20135 7.32074 6.81744H11.7815L12.0025 8.95598H12.0968C12.7248 7.94939 14.2639 6.47363 16.8406 6.47363C19.9832 6.47363 22.3414 8.57742 22.3414 13.104V22.3408H17.3767V13.8251C17.3767 11.8467 16.6233 10.3374 14.8944 10.3374C13.5763 10.3374 12.916 11.4048 12.5697 12.2848C12.4431 12.6001 12.412 13.0395 12.412 13.4801V22.3408H7.44734V11.7213Z" fill="#BFC9FF" fill-opacity="0.5"/>
+									</svg>
+								</a></li>
+								<li><a href="https://www.youtube.com/@userpilot" target="_blank" rel="noopener" aria-label="YouTube">
+									<svg xmlns="http://www.w3.org/2000/svg" width="22" height="16" viewBox="0 0 22 16" fill="none">
+									<path d="M21.5408 2.49936C21.4156 2.01538 21.1701 1.57402 20.8288 1.21945C20.4875 0.864885 20.0625 0.609542 19.5962 0.478981C17.8799 9.71897e-08 11 0 11 0C11 0 4.12009 -9.71897e-08 2.40379 0.476433C1.93733 0.606571 1.51207 0.861772 1.17073 1.21641C0.829388 1.57104 0.58398 2.01263 0.459152 2.49682C-9.36644e-08 4.28025 0 8 0 8C0 8 -9.36644e-08 11.7197 0.459152 13.5006C0.712053 14.4841 1.45848 15.2586 2.40379 15.521C4.12009 16 11 16 11 16C11 16 17.8799 16 19.5962 15.521C20.544 15.2586 21.2879 14.4841 21.5408 13.5006C22 11.7197 22 8 22 8C22 8 22 4.28026 21.5408 2.49936ZM8.81473 11.414V4.58599L14.5112 7.97452L8.81473 11.414Z" fill="#BFC9FF" fill-opacity="0.5"/>
+									</svg>
+								</a></li>
+							</ul>
+						</div>
+					</div>
+					<div class="col-md-3 col-12 terms-privacy">
+						<ul>
+							<li><a href="/blog/all-articles/">All Articles</a></li>
+							<li><a href="https://userpilot.com/html-sitemap/">Sitemap</a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div><!-- .sub-footer -->
+
+	</div><!-- .site-info -->
+</footer><!-- #colophon -->
+</div><!-- #page -->
+
+
+
+<dialog class="brand-modal light-section" id="brand-modal" aria-labelledby="brand-modal-title">
+	<div class="brand-modal__inner">
+
+		<div class="brand-modal__intro">
+			<img loading="lazy" src="https://userpilot.com/wp-content/themes/userpilot-inc/assets/brand/Userpilot-ICON-primary.svg" width="24" height="24" alt="" class="brand-modal__icon">
+			<button type="button" class="brand-modal__close" data-brand-modal-close aria-label="Close">
+				<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 1L9 9M9 1L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+			</button>
+			<h2 class="h1" id="brand-modal-title">Brandkit</h2>
+			<p class="body-lg">Official Userpilot logos, marks, and company description. Download any asset as SVG or PNG.</p>
+		</div>
+
+		<div class="brand-modal__group">
+			<span class="overline brand-modal__label">Logo</span>
+			<div class="brand-modal__grid brand-modal__grid--stack-sm">
+									<button type="button" class="brand-modal__tile brand-modal__tile--tint" data-brand-asset="Userpilot-logo-primary" data-brand-label="Userpilot logo — Primary" data-brand-menu-click>
+						<span class="body-sm">Primary</span>
+						<img src="https://userpilot.com/wp-content/themes/userpilot-inc/assets/brand/Userpilot-logo-primary.svg" alt="Userpilot logo, Primary" class="brand-modal__logo" loading="lazy">
+					</button>
+									<button type="button" class="brand-modal__tile brand-modal__tile--ink" data-brand-asset="Userpilot-logo-light" data-brand-label="Userpilot logo — Light" data-brand-menu-click>
+						<span class="body-sm">Light</span>
+						<img src="https://userpilot.com/wp-content/themes/userpilot-inc/assets/brand/Userpilot-logo-light.svg" alt="Userpilot logo, Light" class="brand-modal__logo" loading="lazy">
+					</button>
+									<button type="button" class="brand-modal__tile brand-modal__tile--white" data-brand-asset="Userpilot-logo-black" data-brand-label="Userpilot logo — On white (black)" data-brand-menu-click>
+						<span class="body-sm">On white (black)</span>
+						<img src="https://userpilot.com/wp-content/themes/userpilot-inc/assets/brand/Userpilot-logo-black.svg" alt="Userpilot logo, On white (black)" class="brand-modal__logo" loading="lazy">
+					</button>
+							</div>
+		</div>
+
+		<div class="brand-modal__group">
+			<span class="overline brand-modal__label">Logomark</span>
+			<div class="brand-modal__grid">
+									<button type="button" class="brand-modal__tile brand-modal__tile--tint" data-brand-asset="Userpilot-ICON-primary" data-brand-label="Logomark (primary)" data-brand-menu-click>
+						<img src="https://userpilot.com/wp-content/themes/userpilot-inc/assets/brand/Userpilot-ICON-primary.svg" alt="Logomark (primary)" class="brand-modal__mark" loading="lazy">
+					</button>
+									<button type="button" class="brand-modal__tile brand-modal__tile--ink" data-brand-asset="Userpilot-ICON-light" data-brand-label="Logomark (light)" data-brand-menu-click>
+						<img src="https://userpilot.com/wp-content/themes/userpilot-inc/assets/brand/Userpilot-ICON-light.svg" alt="Logomark (light)" class="brand-modal__mark" loading="lazy">
+					</button>
+									<button type="button" class="brand-modal__tile brand-modal__tile--white" data-brand-asset="Userpilot-ICON-black" data-brand-label="Logomark (black)" data-brand-menu-click>
+						<img src="https://userpilot.com/wp-content/themes/userpilot-inc/assets/brand/Userpilot-ICON-black.svg" alt="Logomark (black)" class="brand-modal__mark" loading="lazy">
+					</button>
+							</div>
+		</div>
+
+		<div class="brand-modal__group">
+			<span class="overline brand-modal__label">Usage</span>
+			<div class="brand-modal__grid brand-modal__grid--stack-sm">
+									<div class="brand-modal__rule">
+						<h4>Spelling</h4>
+						<p class="body-sm">Userpilot is one word with a capital U. Never UserPilot or User Pilot.</p>
+					</div>
+									<div class="brand-modal__rule">
+						<h4>Clear space</h4>
+						<p class="body-sm">Keep space equal to half the mark&#039;s height on every side.</p>
+					</div>
+									<div class="brand-modal__rule">
+						<h4>Don&#039;t alter</h4>
+						<p class="body-sm">Don&#039;t recolor, stretch, rotate, or add effects to the logo.</p>
+					</div>
+							</div>
+		</div>
+
+		<div class="brand-modal__group">
+			<div class="brand-modal__desc-head">
+				<span class="overline brand-modal__label">Company description</span>
+				<button type="button" class="btn-ghost brand-modal__copy" data-brand-copy-target="#brand-modal-desc">
+					<span data-brand-feedback>Copy</span>
+					<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="3.5" y="3.5" width="7" height="7.5" rx="1.25" stroke="currentColor"/><path d="M8.5 3.5V2.25C8.5 1.56 7.94 1 7.25 1H2.25C1.56 1 1 1.56 1 2.25V7.75C1 8.44 1.56 9 2.25 9H3.5" stroke="currentColor"/></svg>
+				</button>
+			</div>
+			<div class="brand-modal__desc">
+				<p id="brand-modal-desc" class="body-sm">Userpilot is a product growth and analytics platform that helps SaaS teams turn user insights into better product experiences. Product, growth, and customer success teams use Userpilot to understand user behavior, onboard new users, drive feature adoption, collect feedback, and reduce churn, all without code. More than 1,200 companies use Userpilot to accelerate product growth.</p>
+			</div>
+		</div>
+
+		<div class="brand-modal__footer">
+			<p>Press inquiries: <a href="/cdn-cgi/l/email-protection#4c212d3e27293825222b0c393f293e3c25202338622f2321"><span class="__cf_email__" data-cfemail="c2afa3b0a9a7b6abaca582b7b1a7b0b2abaeadb6eca1adaf">[email&#160;protected]</span></a></p>
+			<a href="https://userpilot.com/wp-content/themes/userpilot-inc/assets/brand/userpilot-brand-kit.zip" class="btn" download>Download All Assets</a>
+		</div>
+
+	</div>
+</dialog>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"\/*"},{"not":{"href_matches":["\/wp-*.php","\/wp-admin\/*","\/wp-content\/uploads\/*","\/wp-content\/*","\/wp-content\/plugins\/*","\/wp-content\/themes\/userpilot-inc\/*","\/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+			<script>
+				const lazyloadRunObserver = () => {
+					const lazyloadBackgrounds = document.querySelectorAll( `.e-con.e-parent:not(.e-lazyloaded)` );
+					const lazyloadBackgroundObserver = new IntersectionObserver( ( entries ) => {
+						entries.forEach( ( entry ) => {
+							if ( entry.isIntersecting ) {
+								let lazyloadBackground = entry.target;
+								if( lazyloadBackground ) {
+									lazyloadBackground.classList.add( 'e-lazyloaded' );
+								}
+								lazyloadBackgroundObserver.unobserve( entry.target );
+							}
+						});
+					}, { rootMargin: '200px 0px 200px 0px' } );
+					lazyloadBackgrounds.forEach( ( lazyloadBackground ) => {
+						lazyloadBackgroundObserver.observe( lazyloadBackground );
+					} );
+				};
+				const events = [
+					'DOMContentLoaded',
+					'elementor/lazyload/observe',
+				];
+				events.forEach( ( event ) => {
+					document.addEventListener( event, lazyloadRunObserver );
+				} );
+			</script>
+								<!-- Start of Async HubSpot Analytics Code -->
+					<script type="text/javascript">
+					(function(d,s,i,r) {
+					if (d.getElementById(i)){return;}
+					var n=d.createElement(s),e=d.getElementsByTagName(s)[0];
+					n.id=i;n.src='//js.hs-analytics.net/analytics/'+(Math.ceil(new Date()/r)*r)+'/4160154.js';
+					e.parentNode.insertBefore(n, e);
+					})(document,"script","hs-analytics",300000);
+					</script>
+					<!-- End of Async HubSpot Analytics Code -->
+				<script src="https://static.claydar.com/init.v1.js?id=czUWgGt3q3"></script><script id="rocket-browser-checker-js-after">
+"use strict";var _createClass=function(){function defineProperties(target,props){for(var i=0;i<props.length;i++){var descriptor=props[i];descriptor.enumerable=descriptor.enumerable||!1,descriptor.configurable=!0,"value"in descriptor&&(descriptor.writable=!0),Object.defineProperty(target,descriptor.key,descriptor)}}return function(Constructor,protoProps,staticProps){return protoProps&&defineProperties(Constructor.prototype,protoProps),staticProps&&defineProperties(Constructor,staticProps),Constructor}}();function _classCallCheck(instance,Constructor){if(!(instance instanceof Constructor))throw new TypeError("Cannot call a class as a function")}var RocketBrowserCompatibilityChecker=function(){function RocketBrowserCompatibilityChecker(options){_classCallCheck(this,RocketBrowserCompatibilityChecker),this.passiveSupported=!1,this._checkPassiveOption(this),this.options=!!this.passiveSupported&&options}return _createClass(RocketBrowserCompatibilityChecker,[{key:"_checkPassiveOption",value:function(self){try{var options={get passive(){return!(self.passiveSupported=!0)}};window.addEventListener("test",null,options),window.removeEventListener("test",null,options)}catch(err){self.passiveSupported=!1}}},{key:"initRequestIdleCallback",value:function(){!1 in window&&(window.requestIdleCallback=function(cb){var start=Date.now();return setTimeout(function(){cb({didTimeout:!1,timeRemaining:function(){return Math.max(0,50-(Date.now()-start))}})},1)}),!1 in window&&(window.cancelIdleCallback=function(id){return clearTimeout(id)})}},{key:"isDataSaverModeOn",value:function(){return"connection"in navigator&&!0===navigator.connection.saveData}},{key:"supportsLinkPrefetch",value:function(){var elem=document.createElement("link");return elem.relList&&elem.relList.supports&&elem.relList.supports("prefetch")&&window.IntersectionObserver&&"isIntersecting"in IntersectionObserverEntry.prototype}},{key:"isSlowConnection",value:function(){return"connection"in navigator&&"effectiveType"in navigator.connection&&("2g"===navigator.connection.effectiveType||"slow-2g"===navigator.connection.effectiveType)}}]),RocketBrowserCompatibilityChecker}();
+</script>
+<script id="rocket-preload-links-js-extra">
+var RocketPreloadLinksConfig = {"excludeUris":"\/wp-json\/|\/admin-ajax.php(.*)\/|\/wp-admin\/|\/(?:.+\/)?feed(?:\/(?:.+\/?)?)?$|\/(?:.+\/)?embed\/|\/(index.php\/)?(.*)wp-json(\/.*|$)|\/refer\/|\/go\/|\/recommend\/|\/recommends\/","usesTrailingSlash":"","imageExt":"jpg|jpeg|gif|png|tiff|bmp|webp|avif|pdf|doc|docx|xls|xlsx|php","fileExt":"jpg|jpeg|gif|png|tiff|bmp|webp|avif|pdf|doc|docx|xls|xlsx|php|html|htm","siteUrl":"https:\/\/userpilot.com","onHoverDelay":"100","rateThrottle":"3"};
+</script>
+<script id="rocket-preload-links-js-after">
+(function() {
+"use strict";var r="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(e){return typeof e}:function(e){return e&&"function"==typeof Symbol&&e.constructor===Symbol&&e!==Symbol.prototype?"symbol":typeof e},e=function(){function i(e,t){for(var n=0;n<t.length;n++){var i=t[n];i.enumerable=i.enumerable||!1,i.configurable=!0,"value"in i&&(i.writable=!0),Object.defineProperty(e,i.key,i)}}return function(e,t,n){return t&&i(e.prototype,t),n&&i(e,n),e}}();function i(e,t){if(!(e instanceof t))throw new TypeError("Cannot call a class as a function")}var t=function(){function n(e,t){i(this,n),this.browser=e,this.config=t,this.options=this.browser.options,this.prefetched=new Set,this.eventTime=null,this.threshold=1111,this.numOnHover=0}return e(n,[{key:"init",value:function(){!this.browser.supportsLinkPrefetch()||this.browser.isDataSaverModeOn()||this.browser.isSlowConnection()||(this.regex={excludeUris:RegExp(this.config.excludeUris,"i"),images:RegExp(".("+this.config.imageExt+")$","i"),fileExt:RegExp(".("+this.config.fileExt+")$","i")},this._initListeners(this))}},{key:"_initListeners",value:function(e){-1<this.config.onHoverDelay&&document.addEventListener("mouseover",e.listener.bind(e),e.listenerOptions),document.addEventListener("mousedown",e.listener.bind(e),e.listenerOptions),document.addEventListener("touchstart",e.listener.bind(e),e.listenerOptions)}},{key:"listener",value:function(e){var t=e.target.closest("a"),n=this._prepareUrl(t);if(null!==n)switch(e.type){case"mousedown":case"touchstart":this._addPrefetchLink(n);break;case"mouseover":this._earlyPrefetch(t,n,"mouseout")}}},{key:"_earlyPrefetch",value:function(t,e,n){var i=this,r=setTimeout(function(){if(r=null,0===i.numOnHover)setTimeout(function(){return i.numOnHover=0},1e3);else if(i.numOnHover>i.config.rateThrottle)return;i.numOnHover++,i._addPrefetchLink(e)},this.config.onHoverDelay);t.addEventListener(n,function e(){t.removeEventListener(n,e,{passive:!0}),null!==r&&(clearTimeout(r),r=null)},{passive:!0})}},{key:"_addPrefetchLink",value:function(i){return this.prefetched.add(i.href),new Promise(function(e,t){var n=document.createElement("link");n.rel="prefetch",n.href=i.href,n.onload=e,n.onerror=t,document.head.appendChild(n)}).catch(function(){})}},{key:"_prepareUrl",value:function(e){if(null===e||"object"!==(void 0===e?"undefined":r(e))||!1 in e||-1===["http:","https:"].indexOf(e.protocol))return null;var t=e.href.substring(0,this.config.siteUrl.length),n=this._getPathname(e.href,t),i={original:e.href,protocol:e.protocol,origin:t,pathname:n,href:t+n};return this._isLinkOk(i)?i:null}},{key:"_getPathname",value:function(e,t){var n=t?e.substring(this.config.siteUrl.length):e;return n.startsWith("/")||(n="/"+n),this._shouldAddTrailingSlash(n)?n+"/":n}},{key:"_shouldAddTrailingSlash",value:function(e){return this.config.usesTrailingSlash&&!e.endsWith("/")&&!this.regex.fileExt.test(e)}},{key:"_isLinkOk",value:function(e){return null!==e&&"object"===(void 0===e?"undefined":r(e))&&(!this.prefetched.has(e.href)&&e.origin===this.config.siteUrl&&-1===e.href.indexOf("?")&&-1===e.href.indexOf("#")&&!this.regex.excludeUris.test(e.href)&&!this.regex.images.test(e.href))}}],[{key:"run",value:function(){"undefined"!=typeof RocketPreloadLinksConfig&&new n(new RocketBrowserCompatibilityChecker({capture:!0,passive:!0}),RocketPreloadLinksConfig).init()}}]),n}();t.run();
+}());
+</script>
+<script src="https://userpilot.com/wp-content/themes/userpilot-inc/js/navigation.js?ver=2.2.9" id="userpilot-inc-navigation-js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js?ver=8" id="swiper-bundle-js"></script>
+<script src="https://userpilot.com/wp-content/themes/userpilot-inc/js/main.js?ver=f724832e1fc49eea85dec97a03aabd30" id="userpilot-main-js-js"></script>
+<script src="https://userpilot.com/wp-content/themes/userpilot-inc/inc/megamenu/megamenu.js?ver=1.1.0" id="megamenu-js"></script>
+<script id="brand-kit-js-extra">
+var upBrandKit = {"base":"https:\/\/userpilot.com\/wp-content\/themes\/userpilot-inc\/assets\/brand\/"};
+</script>
+<script src="https://userpilot.com/wp-content/themes/userpilot-inc/js/brand-kit.js?ver=2.2.9" id="brand-kit-js"></script>
+<script id="q2w3_fixed_widget-js-extra">
+var q2w3_sidebar_options = [{"sidebar":"q2w3-default-sidebar","use_sticky_position":false,"margin_top":120,"margin_bottom":0,"stop_elements_selectors":"#section-review-g2","screen_max_width":0,"screen_max_height":0,"widgets":["#report-summary-benchmark",".feature-table-nav"]}];
+</script>
+<script src="https://userpilot.com/wp-content/plugins/q2w3-fixed-widget/js/frontend.min.js?ver=6.2.3" id="q2w3_fixed_widget-js"></script>
+
+<script>
+
+function loadUP() {
+	window.userpilotSettings = {token: "NX-1dfcb21b"}
+    let up_script = document.createElement("script");
+    up_script.src = "https://js.userpilot.io/sdk/latest.js";
+    up_script.onload = () => {
+      	window.userpilot && window.userpilot.anonymous();
+    }
+    document.body.appendChild(up_script)
+}
+
+function loadFS() {
+}
+
+var loadedScripts = 0;
+
+loadUP();
+
+
+function loadGTM() {
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TNX7TTJ');
+}
+
+var loadedHoverScripts = 0;
+window.addEventListener("mousemove", () => {
+    if (loadedHoverScripts) return false;
+    loadedHoverScripts = 1;
+	loadGTM();
+});
+window.addEventListener("touchstart", () => {
+    if (loadedHoverScripts) return false;
+    loadedHoverScripts = 1;
+	loadGTM();
+});
+
+
+</script>
+
+</body>
+<script>
+    (function(e,t,o,n,p,r,i){e.visitorGlobalObjectAlias=n;e[e.visitorGlobalObjectAlias]=e[e.visitorGlobalObjectAlias]||function(){(e[e.visitorGlobalObjectAlias].q=e[e.visitorGlobalObjectAlias].q||[]).push(arguments)};e[e.visitorGlobalObjectAlias].l=(new Date).getTime();r=t.createElement("script");r.src=o;r.async=true;i=t.getElementsByTagName("script")[0];i.parentNode.insertBefore(r,i)})(window,document,"https://diffuser-cdn.app-us1.com/diffuser/diffuser.js","vgo");
+    vgo('setAccount', '652658915');
+    vgo('setTrackByDefault', true);
+
+    vgo('process');
+</script>
+
+</html>

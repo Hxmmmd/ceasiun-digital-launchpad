@@ -1,5 +1,6 @@
 import { headers } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
+import { isAuthEnabled } from "@/lib/auth-maintenance";
 import { z } from "zod";
 import { Prisma } from "../../../../../generated/prisma/client";
 import auth from "@/lib/auth";
@@ -45,7 +46,13 @@ const updateProject = z.object({
     status: z.enum(projectStatuses),
 });
 
-type ProjectUser = { id: string; role: string; isActive?: boolean };
+type ProjectUser = {
+    id: string;
+    role: string;
+    isActive?: boolean;
+    primaryRole?: string | null;
+    teamDesignation?: string | null;
+};
 async function getProjectActor(): Promise<
     | { user: ProjectUser; response?: never }
     | { user?: never; response: NextResponse }
@@ -62,7 +69,9 @@ async function getProjectActor(): Promise<
                     { status: 403 },
                 ),
             };
-        return { user: { id: user.id, role: user.role || "" } };
+        return {
+            user: { id: user.id, role: user.role || "", primaryRole: "TEAM" },
+        };
     }
     const session = await auth.api.getSession({ headers: await headers() });
     if (!session)
@@ -74,13 +83,24 @@ async function getProjectActor(): Promise<
         };
     const user = await prisma.user.findUnique({
         where: { id: session.user.id },
-        select: { id: true, role: true, isActive: true },
+        select: {
+            id: true,
+            role: true,
+            isActive: true,
+            primaryRole: true,
+            teamDesignation: true,
+        },
     });
+    const isSuperAdmin =
+        user?.primaryRole === "SUPER_ADMIN" || user?.role === "admin";
+    const isTeam = user?.primaryRole === "TEAM";
     if (
         !user?.isActive ||
-        !["Super Admin", "Admin", "Manager", "Employee"].includes(
-            user.role || "",
-        )
+        (!isSuperAdmin &&
+            !isTeam &&
+            !["Super Admin", "Admin", "Manager", "Employee"].includes(
+                user.role || "",
+            ))
     ) {
         return {
             response: NextResponse.json(
@@ -89,10 +109,26 @@ async function getProjectActor(): Promise<
             ),
         };
     }
-    return { user: { id: user.id, role: user.role || "" } };
+    return {
+        user: {
+            id: user.id,
+            role: isSuperAdmin
+                ? "Super Admin"
+                : isTeam
+                  ? user.teamDesignation || "TEAM"
+                  : user.role || "",
+            primaryRole: isSuperAdmin ? "SUPER_ADMIN" : isTeam ? "TEAM" : null,
+            teamDesignation: user.teamDesignation,
+        },
+    };
 }
 
 export async function GET() {
+    if (!isAuthEnabled)
+        return NextResponse.json(
+            { error: "Authentication is temporarily unavailable." },
+            { status: 503 },
+        );
     try {
         const actor = await getProjectActor();
         if ("response" in actor) return actor.response;
@@ -147,6 +183,9 @@ export async function GET() {
             return NextResponse.json({ projects, clientAccounts });
         }
         const projects = await prisma.teamProject.findMany({
+            where: ["Super Admin", "Admin", "Manager"].includes(actor.user.role)
+                ? undefined
+                : { teamAssignments: { some: { userId: actor.user.id } } },
             orderBy: { updatedAt: "desc" },
         });
         const crmAccess = await getCrmActor();
@@ -174,6 +213,11 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+    if (!isAuthEnabled)
+        return NextResponse.json(
+            { error: "Authentication is temporarily unavailable." },
+            { status: 503 },
+        );
     try {
         const actor = await getProjectActor();
         if ("response" in actor) return actor.response;
@@ -190,6 +234,14 @@ export async function POST(request: NextRequest) {
                 { status: 400 },
             );
         }
+        const canManageProjects =
+            ["SUPER_ADMIN"].includes(actor.user.primaryRole || "") ||
+            ["Super Admin", "Admin", "Manager"].includes(actor.user.role);
+        if (!canManageProjects)
+            return NextResponse.json(
+                { error: "Only project managers can create projects." },
+                { status: 403 },
+            );
         if (isDemoMode()) {
             const data = await getDemoBusinessRepository().read();
             const clientId = parsed.data.clientAccountId || null;
@@ -328,6 +380,22 @@ export async function PATCH(request: NextRequest) {
                 },
             );
             return NextResponse.json({ project });
+        }
+        if (!["Super Admin", "Admin", "Manager"].includes(actor.user.role)) {
+            const assignment = await prisma.teamProjectAssignment.findUnique({
+                where: {
+                    projectId_userId: {
+                        projectId: parsed.data.id,
+                        userId: actor.user.id,
+                    },
+                },
+                select: { id: true },
+            });
+            if (!assignment)
+                return NextResponse.json(
+                    { error: "Project not found." },
+                    { status: 404 },
+                );
         }
         const project = await prisma.teamProject.update({
             where: { id: parsed.data.id },

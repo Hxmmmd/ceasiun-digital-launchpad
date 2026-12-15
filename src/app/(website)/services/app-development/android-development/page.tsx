@@ -5,10 +5,12 @@ import { Layout, CTA } from "@/components/site";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "Android Development | Ceasiun",
+  title: "Android Development — Ceasiun",
   description:
     "Professional Android development by Ceasiun. We build high-performance Android applications for smartphones and tablets using React Native with Google Play deployment support.",
+    alternates: { canonical: "/services/app-development/android-development" },
 };
+
 
 const capabilities = [
   {

@@ -5,10 +5,12 @@ import { Layout, CTA } from "@/components/site";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "Shopify & E-commerce Development | Ceasiun",
+  title: "Shopify & E-commerce Development — Ceasiun",
   description:
     "Shopify, WooCommerce, and custom e-commerce development by Ceasiun. Online stores built for performance, conversions, and long-term growth.",
+    alternates: { canonical: "/services/web-development/shopify-ecommerce-development" },
 };
+
 
 const capabilities = [
   {
