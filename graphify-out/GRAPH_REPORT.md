@@ -6,57 +6,57 @@
 - Unclassified: 69 file(s) not represented in the graph (top: .css 43, (none) 12, .csv 3)
 
 ## Summary
-- 7067 nodes · 21004 edges · 293 communities (224 shown, 69 thin omitted)
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 173 edges (avg confidence: 0.85)
+- 9046 nodes · 23196 edges · 415 communities (207 shown, 208 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 178 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `92a8b346`
+- Built from commit: `f1d80352`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- wacrm-prisma-data.server.ts
+- prisma.ts
 - cn
 - getEnglish
-- getEnglish
-- getT
+- cn
+- AiError
 - consent-link.ts
 - contact-detail-view.tsx
-- flow-editor-state.tsx
+- cloudflare-env.d.ts
 - index.tsx
 - src/types.ts
 - cn
 - automation-builder.tsx
-- meta-send.test.ts
-- templates/sync/route.ts
-- cn
-- overview.ts
+- flows/meta-send.ts
+- submit/route.ts
+- (dashboard)/contacts/page.tsx
+- getEnglish
 - thumbnails/registry.tsx
 - client-model.ts
-- Providers.tsx
+- Event
 - mcp-server/package.json
 - package.json
-- package.json
+- ChatWidget.tsx
 - TemplateGallery.tsx
-- api-context.test.ts
+- supabaseAdmin
 - use-auth.tsx
 - toErrorResponse
 - meta-api.ts
 - DashboardShell.tsx
 - send-message.ts
-- react-signature-canvas
+- SignatureModal.tsx
 - NewInvoiceAlert.tsx
-- site.tsx
+- EventSource
 - components/index.ts
 - encoderWorker.min.js
 - blog-visuals/registry.tsx
-- Layout
+- auto-reply.ts
 - ssrf.ts
 - types/index.ts
 - browser.ts
 - WizardProgress.tsx
-- QuotationClient.tsx
+- PremiumSelect
 - PaymentVoucherGenerator.tsx
 - (website)/page.tsx
 - template-validators.ts
@@ -65,10 +65,10 @@
 - vitest
 - devDependencies
 - InquiriesWorkspace.tsx
-- src/components/ui/calendar.tsx
+- supabaseAdmin
 - settings.types.ts
 - CometChatCredentials.tsx
-- pagination.ts
+- whatsapp-config.tsx
 - nodemailer
 - Button
 - tags/route.ts
@@ -82,13 +82,13 @@
 - sendPdfToEmailService.ts
 - quotation.ts
 - bar-chart.tsx
-- demo-store.ts
+- DemoData
 - CometChatHome.tsx
 - broadcast-status.ts
 - message-status-sync.ts
 - decrypt
 - secureStore.ts
-- translate.ts
+- ai/types.ts
 - src/types.ts
 - work/[slug]/page.tsx
 - automations/route.ts
@@ -96,92 +96,92 @@
 - OurImpact.tsx
 - automations/engine.test.ts
 - CometChatAppShell.tsx
-- social-message.ts
+- wacrm-prisma-data.server.ts
 - DiscordChatApp.tsx
-- sync-social-comments.ts
-- PremiumSelect
-- webhook/route.test.ts
+- prisma
+- pipeline-board.tsx
+- TransformStream
 - download.ts
 - createClient
 - inbox-filters.ts
 - request-quote/_view.tsx
-- google-calendar-bookings.ts
-- oauth-state.ts
+- dashboard/layout.tsx
+- Console
 - locales/index.ts
 - requireApiKey
 - (dashboard)/automations/new/page.tsx
 - getUserManagementActor
-- ChatWidget.tsx
-- broadcast-audience.ts
+- use-theme.tsx
+- URL
 - omnichannel-metrics.ts
 - compilerOptions
 - components.json
 - mirror-inbound-media.ts
 - dedupe.ts
 - template-webhook.ts
-- preview/route.ts
+- prisma-data/client.ts
 - CareerApplicationForm.tsx
-- getCrmActor
-- AutomationBuilder
+- isDemoMode
+- ArtifactsRepo
 - broadcast-csv.ts
 - invoiceNumber.ts
 - smoke.spec.ts
 - usage/route.ts
-- next
+- ref_zod
 - oauth-config.ts
-- scopes.ts
+- URLSearchParams
 - compilerOptions
 - optimistic-messages.ts
 - ServiceArtwork.tsx
-- ClientForm.tsx
+- Container
 - DisciplineExplorer.tsx
-- wa-identity.ts
+- DurableObjectStorage
 - flows/validate.ts
 - redeem-invitation-migration.test.ts
-- tags/route.ts
-- PartyPicker.tsx
+- BrowserRun
+- Element
 - create-user-form.tsx
 - automations/test/route.ts
 - useBuilderTheme.ts
 - book-consultation/_view.tsx
 - flows/engine.ts
 - scripts
-- filename.ts
-- broadcast-delivery-lease.ts
-- paged-query.ts
-- TechEcosystemSection.tsx
+- browser-notify.ts
+- Headers
+- SubtleCrypto
+- carousel.tsx
 - generatePdfService.ts
-- leaflet
-- message-bubble.tsx
+- automations/validate.ts
+- message-media.tsx
 - TestimonialsMarquee.tsx
-- consent.ts
-- meta/webhooks/route.ts
+- Blob
+- process-social-messages.ts
 - ProcessTimeline.tsx
 - callback.ts
-- about/page.tsx
-- members-tab.tsx
-- WhoWeWorkWith.tsx
-- templates/[id]/route.test.ts
-- template-header-handle.ts
+- Body
+- message-thread.tsx
+- FormData
+- URLPattern
+- app/layout.tsx
 - interactive.ts
-- business-reaction.test.ts
+- @supabase/supabase-js
 - chart.tsx
 - StartupLandscapeSection.tsx
-- use-unread-notifications.ts
+- channel-connections-panel.tsx
 - BookingsWorkspace.tsx
-- isDemoMode
+- (dashboards)/dashboard/page.tsx
 - server.json
 - invitations.ts
 - peek-result.ts
 - services/[slug]/page.tsx
-- template-components.ts
+- DurableObjectState
 - use-broadcast-sending.ts
 - TeamCalendarView.tsx
-- ClientsDashboard.tsx
-- template-send-builder.ts
+- Flagship
+- run-integrity.test.ts
 - LeadsWorkspace.tsx
-- MessageTemplate
-- InteractiveServiceExplorer.tsx
+- filename.ts
+- StreamError
 - whatsapp-contact-widget.tsx
 - layout.ts
 - .build/open-next.config.mjs
@@ -191,37 +191,37 @@
 - message-thread.tsx
 - quick-replies/[id]/route.ts
 - resolve-import-tags.ts
-- ClientAccountDashboard.tsx
+- WorkerEntrypoint
 - Recorder
 - [slug]/opengraph-image.tsx
-- TechBackground.tsx
+- Span
 - channel-attribution.ts
-- gallery.ts
-- ClientProfileClient.tsx
+- proxy-response-headers.ts
+- social-media.ts
 - testimonial-globe.tsx
 - page-bounds.ts
 - reportError
 - account-status-cache.test.ts
-- HomePage
+- R2ObjectBody
 - assignment.ts
 - react-icons
 - CometChatAIAssistant.tsx
-- ClientAccountForm.tsx
+- ServiceWorkerGlobalScope
 - sonner.tsx
-- import/route.ts
+- whatsapp-ads/route.ts
 - AppContext.tsx
 - app/opengraph-image.tsx
 - testimonial-carousel.tsx
-- broadcast-audience.test.ts
+- AgentMemoryProfile
 - move-open-deal-stage.test.ts
-- dashboard/layout.tsx
+- ByteLengthQueuingStrategy
 - send/route.test.ts
 - @cloudflare/puppeteer
-- automations/test/route.ts
+- WritableStream
 - puppeteer
-- CustomFieldsPanel
-- conversation-routing.ts
-- @radix-ui/react-collapsible
+- DurableObjectTransaction
+- ReadableStream
+- Socket
 - overview-client.tsx
 - custom-value-writes.ts
 - @radix-ui/react-aspect-ratio
@@ -231,10 +231,10 @@
 - TeamChatView.tsx
 - glama.json
 - tailwind.config.js
-- activity-grouping.ts
+- WorkflowInstance
 - reply-target.ts
-- @hookform/resolvers
-- use-total-unread.ts
+- WritableStreamDefaultWriter
+- Ai
 - AppCostBreakdown.tsx
 - BrandIdentitySystem.tsx
 - CoreWebVitals.tsx
@@ -248,17 +248,17 @@
 - WebsiteLifecycle.tsx
 - WorkflowAutomation.tsx
 - how-it-works-02.tsx
-- reopen.test.ts
-- template-status.ts
-- react-email@^6.11.11
-- setup.ts
-- TheGap.tsx
-- meta-api.media.test.ts
+- AiSearchInstance
+- BrowserRunDevtools
+- DurableObject
+- DurableObject
+- DurableObjectNamespace
+- R2Bucket
 - count-up.tsx
-- @radix-ui/react-separator
-- @radix-ui/react-switch
-- vite-tsconfig-paths@^6.0.2
-- zod@^3.25.76
+- SqlStorageCursor
+- Vectorize
+- src/middleware.ts
+- AiSearchNamespace
 - ThumbAIAgents.tsx
 - ThumbAPIIntegration.tsx
 - ThumbAutomationComparison.tsx
@@ -283,17 +283,139 @@
 - ThumbServicesGuide.tsx
 - ThumbSmallBusinessAI.tsx
 - ThumbSocialMedia.tsx
-- Button
+- Input
 - ThumbWebsiteAsAsset.tsx
 - ThumbWebsiteBuilder.tsx
 - ThumbWebsiteLifecycle.tsx
 - ThumbWorkflowAutomation.tsx
 - ThumbWorkingWithCeasiun.tsx
+- ReadableStreamBYOBReader
+- VectorizeIndex
+- api/contacts/[id]/consent/route.ts
+- events.ts
+- AiSearchItem
+- AiSearchItems
+- Artifacts
+- D1Database
+- D1PreparedStatement
+- ImageHandle
+- KVNamespace
+- ReadableByteStreamController
+- ReadableStreamDefaultReader
+- StreamScopedCaptions
+- TextDecoder
+- tracing
+- AiGateway
+- Comment
+- DurableObjectFacets
+- ForwardableEmailMessage
+- ExecutionContext
+- HostedImagesBinding
+- HTMLRewriter
+- HTMLRewriterDocumentContentHandlers
+- ReadableStreamBYOBRequest
 - flows/cron/route.ts
+- ReadableStreamDefaultController
+- StreamBinding
+- StreamVideoHandle
+- StreamWatermarks
+- SyncKvStorage
+- Text
+- TextEncoder
+- TransformStreamDefaultController
+- Table
+- Workflow
+- deal-conversation.test.ts
+- trigger-meta.ts
+- linkify-text.test.ts
+- AbortController
+- AiSearchJob
+- AiSearchJobs
+- AutoRAG
+- cache
+- Crypto
+- D1DatabaseSession
+- EndTag
+- ExecProcess
+- HTMLRewriterElementContentHandlers
+- ImagesBinding
+- ImageTransformationResult
+- ImageTransformer
+- MediaTransformationResult
+- Performance
+- Queue
+- R2MultipartUpload
+- StreamScopedDownloads
+- Module
+- WebSocketRequestResponsePair
 - eslint.config.js
+- attachSelectedRelations
+- AgentMemoryNamespace
+- __BaseEnv_CloudflareEnv
+- BasicImageTransformations
+- CacheContext
+- NodeStyleServer
+- PipelineTransformationEntrypoint
+- WorkflowEntrypoint
+- WorkflowStep
+- ColoLocalActorNamespace
+- DOMException
+- DurableObjectId
+- HelloWorldBinding
+- HyperdriveDynamicApi
+- MediaTransformer
+- Message
+- MessageBatch
+- RequestInitCfPropertiesVaryHeader
+- SqlStorage
+- ToMarkdownService
+- Global
+- Memory
+- WorkerLoader
+- WorkerStub
+- WritableStreamDefaultController
+- (auth)/layout.tsx
+- join/layout.tsx
+- AnalyticsEngineDataset
+- AnalyticsSQLBinding
+- CacheStorage
+- Pipeline
+- NonRetryableError
+- CloudflareAccessContext
+- DispatchNamespace
+- DocumentEnd
+- EventListenerObject
+- Hyperdrive
+- IncomingRequestCfPropertiesBotManagement
+- JsonWebKey
+- MediaBinding
 - open-next.config.edge.mjs
+- MediaTransformationGenerator
+- MessageChannel
+- Navigator
+- R2Checksums
+- RateLimit
+- ResponseFunctionToolCall
+- StubBase
+- ScheduledController
+- SecretsStoreSecret
+- SendEmail
 - dotenv
+- StreamVideos
+- TraceItemFetchEventInfoRequest
+- UnsafeTraceMetrics
+- CompileError
+- Instance
+- RuntimeError
+- WebSearch
 - broadcast-core.ts
+- Base_Ai_Cf_Google_Gemma_4_26B_A4B_It
+- __DURABLE_OBJECT_BRAND
+- onRequest
+- __RPC_STUB_BRAND
+- __RPC_TARGET_BRAND
+- __WORKER_ENTRYPOINT_BRAND
+- __WORKFLOW_ENTRYPOINT_BRAND
 - flows/engine.test.ts
 - dispatch.test.ts
 - blog/[slug]/page.tsx
@@ -304,162 +426,166 @@
 - members/[userId]/route.ts
 
 ## God Nodes (most connected - your core abstractions)
-1. `react` - 347 edges
-2. `next` - 298 edges
+1. `react` - 349 edges
+2. `next` - 302 edges
 3. `cn()` - 237 edges
-4. `getEnglish()` - 231 edges
-5. `vitest` - 231 edges
+4. `vitest` - 231 edges
+5. `getEnglish()` - 231 edges
 6. `cn()` - 228 edges
-7. `lucide-react` - 213 edges
+7. `lucide-react` - 216 edges
 8. `toErrorResponse()` - 173 edges
 9. `requireRole()` - 167 edges
 10. `Button()` - 117 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `MetaWebhookEvent` --references--> `SocialMetaChannel`  [EXTRACTED]
-  src/wacrm/src/lib/meta/webhook.ts → src/wacrm/src/lib/meta/oauth-config.ts
-- `CardDescription` --calls--> `cn()`  [EXTRACTED]
-  src/components/ui/card.tsx → src/utils/utils.ts
-- `CardFooter` --calls--> `cn()`  [EXTRACTED]
-  src/components/ui/card.tsx → src/utils/utils.ts
-- `CardHeader` --calls--> `cn()`  [EXTRACTED]
-  src/components/ui/card.tsx → src/utils/utils.ts
-- `CardTitle` --calls--> `cn()`  [EXTRACTED]
-  src/components/ui/card.tsx → src/utils/utils.ts
+- `submit()` --indirect_call--> `token()`  [INFERRED]
+  src/app/(dashboards)/auth/reset-password/ResetPasswordForm.tsx → src/app/api/public/consent/[token]/route.test.ts
+- `handleDelete()` --calls--> `createClient()`  [EXTRACTED]
+  src/app/(dashboards)/crm/(dashboard)/broadcasts/[id]/page.tsx → src/wacrm/src/lib/supabase/client.ts
+- `setStatus()` --calls--> `POST()`  [EXTRACTED]
+  src/app/(dashboards)/crm/api/flows/[id]/activate/route.test.ts → src/app/(dashboards)/crm/api/flows/[id]/activate/route.ts
+- `put()` --calls--> `PUT()`  [EXTRACTED]
+  src/app/(dashboards)/crm/api/flows/[id]/route.test.ts → src/app/(dashboards)/crm/api/flows/[id]/route.ts
+- `saveQuotation()` --calls--> `writeSecure()`  [EXTRACTED]
+  src/app/(dashboards)/dashboard/quotation/QuotationClient.tsx → src/invoify/lib/secureStore.ts
 
 ## Import Cycles
 - 2-file cycle: `src/app/(dashboards)/invoice/components/dev/DevDebug.tsx -> src/app/(dashboards)/invoice/components/index.ts -> src/app/(dashboards)/invoice/components/dev/DevDebug.tsx`
 - 3-file cycle: `src/invoify/lib/schemas.ts -> src/invoify/lib/variables.ts -> src/types.ts -> src/invoify/lib/schemas.ts`
 
-## Communities (293 total, 69 thin omitted)
+## Communities (415 total, 208 thin omitted)
 
-### Community 0 - "wacrm-prisma-data.server.ts"
-Cohesion: 0.04
-Nodes (80): POST(), PRIVATE_HEADERS, PATCH(), STATUSES, POST(), POST(), t, DELETE() (+72 more)
+### Community 0 - "prisma.ts"
+Cohesion: 0.07
+Nodes (47): PATCH(), STATUSES, POST(), POST(), t, DELETE(), GET(), isValidFallbackPolicy() (+39 more)
 
 ### Community 1 - "cn"
 Cohesion: 0.02
-Nodes (143): class-variance-authority, AccordionContent, AccordionItem, AccordionTrigger, Alert, AlertDescription, AlertTitle, alertVariants (+135 more)
+Nodes (160): class-variance-authority, chineseNumbers, parseChineseNumber(), ParsedVoiceItem, parseEnglishVoiceText(), parseVoiceText(), SpeechRecognitionAlternative, SpeechRecognitionEvent (+152 more)
 
 ### Community 2 - "getEnglish"
 Cohesion: 0.04
-Nodes (110): lucide-react, react, sonner, AnalyticsCard(), AutomationAnalytics, AutomationPerformance, AutomationsPage(), confirmDelete() (+102 more)
+Nodes (126): lucide-react, react, sonner, AnalyticsCard(), AutomationsPage(), confirmDelete(), duplicate(), load() (+118 more)
 
-### Community 3 - "getEnglish"
-Cohesion: 0.05
-Nodes (88): SettingsPage(), SettingsPageInner(), AiUsageCard(), Stat(), UsageResponse, WINDOWS, SetupChecklist(), AdInsight (+80 more)
+### Community 3 - "cn"
+Cohesion: 0.06
+Nodes (75): AiUsageCard(), Stat(), UsageResponse, WINDOWS, ConditionEditor(), contactFields, isMediaHeaderType(), isValidHttpUrl() (+67 more)
 
-### Community 4 - "getT"
-Cohesion: 0.04
-Nodes (97): bad(), DELETE(), GET(), POST(), t, h, post(), POST() (+89 more)
+### Community 4 - "AiError"
+Cohesion: 0.13
+Nodes (30): chunkText(), aiRequestTimeoutMs(), EMBEDDING_DIMENSIONS, EMBEDDING_MODEL, EmbeddingResponse, embedTexts(), t, toVectorLiteral() (+22 more)
 
 ### Community 5 - "consent-link.ts"
-Cohesion: 0.10
-Nodes (25): POST(), PRIVATE_HEADERS, readBodyLimited(), h, token(), submit(), CHANNELS, POST() (+17 more)
+Cohesion: 0.11
+Nodes (24): POST(), PRIVATE_HEADERS, readBodyLimited(), h, token(), CHANNELS, POST(), STATUSES (+16 more)
 
 ### Community 6 - "contact-detail-view.tsx"
-Cohesion: 0.08
-Nodes (42): FlowEditorPage(), NodeCard(), ADD_NODE_TYPES, FlowCanvas(), FlowCanvasInner(), FlowNodeCard(), NODE_TYPES, NodeEditSheet() (+34 more)
+Cohesion: 0.06
+Nodes (63): FlowEditorPage(), ADD_NODE_TYPES, FlowCanvas(), FlowCanvasInner(), FlowNodeCard(), NODE_TYPES, NodeData, NodeEditSheet() (+55 more)
 
-### Community 7 - "flow-editor-state.tsx"
-Cohesion: 0.14
-Nodes (25): NodeData, Props, appendNode(), applyNodePositions(), BuilderState, buildNewNode(), defaultConfigFor(), FlowEditorContextValue (+17 more)
+### Community 7 - "cloudflare-env.d.ts"
+Cohesion: 0.00
+Nodes (971): AgentMemoryGetSummaryOptions, AgentMemoryGetSummaryResponse, AgentMemoryIncomingMemory, AgentMemoryIngestOptions, AgentMemoryListMemoriesOptions, AgentMemoryListMemoriesResult, AgentMemoryMemory, AgentMemoryMemoryListEntry (+963 more)
 
 ### Community 8 - "index.tsx"
-Cohesion: 0.13
-Nodes (65): DynamicInvoiceTemplate(), DynamicInvoiceTemplateProps, DynamicInvoiceTemplateSkeleton(), DEFAULT_INVOICE_LABELS, InvoiceLabelKey, InvoiceLabels, InvoiceTemplateExtras, ACCENT_PRESETS (+57 more)
+Cohesion: 0.15
+Nodes (57): DynamicInvoiceTemplate(), DynamicInvoiceTemplateProps, DynamicInvoiceTemplateSkeleton(), DEFAULT_INVOICE_LABELS, InvoiceLabelKey, InvoiceLabels, InvoiceTemplateExtras, DENSITY_SCALES (+49 more)
 
 ### Community 9 - "src/types.ts"
 Cohesion: 0.04
-Nodes (79): SavedInvoicesList(), SavedInvoicesListProps, SignatureColorSelector(), SignatureColorSelectorProps, SignatureFontSelector(), DrawSignature, SignatureModal(), DrawSignature() (+71 more)
+Nodes (73): react-hook-form, LivePreviewWatcher(), PdfViewerProps, PRESET_KEYS, SavedInvoicesListProps, SignatureColorSelectorProps, SendPdfEmail(), SendPdfEmailProps (+65 more)
 
 ### Community 10 - "cn"
-Cohesion: 0.04
-Nodes (71): @radix-ui/react-dialog@^1.1.15, @radix-ui/react-dialog, @radix-ui/react-slot, buttonVariants, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription (+63 more)
+Cohesion: 0.03
+Nodes (82): @radix-ui/react-dialog@^1.1.15, @radix-ui/react-slot@^1.2.4, @radix-ui/react-dialog, @radix-ui/react-slot, buttonVariants, AlertDialogAction, AlertDialogCancel, AlertDialogContent (+74 more)
 
 ### Community 11 - "automation-builder.tsx"
-Cohesion: 0.05
-Nodes (98): ADDABLE_STEPS, AgentSelect(), ApiStep, asInteractive(), AutomationChannelConfig(), AutomationResources, AutomationTestResult, AutomationVersionRecord (+90 more)
-
-### Community 12 - "meta-send.test.ts"
-Cohesion: 0.22
-Nodes (6): BASE_ROW, BODY_COMPONENT, fetchMock, FetchResult, SEND_ARGS, state
-
-### Community 13 - "templates/sync/route.ts"
-Cohesion: 0.07
-Nodes (30): buildTemplateRow(), ExistingTemplate, findExistingTemplate(), isUnsubmittedDraft(), POST(), saveTemplateRow(), t, makeSupabaseMock() (+22 more)
-
-### Community 14 - "cn"
-Cohesion: 0.05
-Nodes (56): @base-ui/react, Channel, CHANNELS, CommentReply, CommentsPage(), safeMediaUrl(), SocialComment, STATUSES (+48 more)
-
-### Community 15 - "overview.ts"
 Cohesion: 0.04
-Nodes (128): RFC-4180, AgentsPage(), Tab, BroadcastDetailPage(), handleDelete(), handleExport(), downloadBlob(), FunnelChart() (+120 more)
+Nodes (80): EditAutomationPage(), load(), ADDABLE_STEPS, AgentSelect(), ApiStep, asInteractive(), AutomationBuilder(), addStepAt() (+72 more)
+
+### Community 12 - "flows/meta-send.ts"
+Cohesion: 0.10
+Nodes (36): engineSendInteractive(), engineSendTemplate(), engineSendText(), SendInput, SendInteractiveArgs, SendTemplateArgs, SendTextArgs, sendViaMeta() (+28 more)
+
+### Community 13 - "submit/route.ts"
+Cohesion: 0.04
+Nodes (59): DELETE(), EDITABLE_STATUSES, isDryRun(), PATCH(), t, makeSupabaseMock(), meta, params (+51 more)
+
+### Community 14 - "(dashboard)/contacts/page.tsx"
+Cohesion: 0.04
+Nodes (62): RFC-4180, BroadcastDetailPage(), handleDelete(), handleExport(), downloadBlob(), FunnelChart(), FunnelStep, RECIPIENT_STATUSES (+54 more)
+
+### Community 15 - "getEnglish"
+Cohesion: 0.04
+Nodes (164): DashboardPage(), DashboardPageInner(), SettingsPage(), SettingsPageInner(), WhatsAppDashboardData(), ActivityFeed(), ActivityFeedProps, KIND_ICON (+156 more)
 
 ### Community 16 - "thumbnails/registry.tsx"
 Cohesion: 0.14
 Nodes (10): ThumbAgencySelection(), ThumbAppCost(), ThumbBrandIdentity(), ThumbCRM(), ThumbCyberSecurity(), ThumbDigitalMarketing(), ThumbGoogleAds(), ThumbManagedIT() (+2 more)
 
 ### Community 17 - "client-model.ts"
-Cohesion: 0.09
-Nodes (26): CLIENT_STORAGE_KEY, ClientAccount, ClientActivity, ClientContract, ClientDocument, ClientManagementData, ClientProject, ClientProjectStatus (+18 more)
+Cohesion: 0.05
+Nodes (55): accountProjectCounts(), CLIENT_INDUSTRIES, CLIENT_STATUSES, CLIENT_STORAGE_KEY, ClientAccount, ClientAccountStatus, ClientActivity, ClientContract (+47 more)
 
-### Community 18 - "Providers.tsx"
-Cohesion: 0.17
-Nodes (16): TeamInvoicePage(), TeamInvoiceClient(), TeamInvoiceClient, TeamInvoiceView(), InvoiceContextProvider(), Providers(), ProvidersProps, readDraft() (+8 more)
+### Community 18 - "Event"
+Cohesion: 0.04
+Nodes (12): CloseEvent, CustomEvent, EmailEvent, ErrorEvent, Event, ExtendableEvent, FetchEvent, MessageEvent (+4 more)
 
 ### Community 19 - "mcp-server/package.json"
 Cohesion: 0.05
 Nodes (54): @modelcontextprotocol/sdk, author, bin, wacrm-mcp, dependencies, @modelcontextprotocol/sdk@^1.31.0, zod@^3.25.0, description (+46 more)
 
 ### Community 20 - "package.json"
-Cohesion: 0.03
-Nodes (78): dependencies, @base-ui/react@^1.9.0, better-auth@^1.7.18, class-variance-authority@^0.7.1, cobe@^2.0.1, @cometchat/calls-sdk-javascript@^5.1.0, @cometchat/chat-sdk-javascript@^4.3.0, @cometchat/chat-uikit-react@^7.2.5 (+70 more)
+Cohesion: 0.02
+Nodes (147): dependencies, @base-ui/react@^1.9.0, better-auth@^1.7.18, class-variance-authority@^0.7.1, clsx@^2.1.1, cmdk@^1.1.1, cobe@^2.0.1, @cometchat/calls-sdk-javascript@^5.1.0 (+139 more)
 
-### Community 21 - "package.json"
-Cohesion: 0.03
-Nodes (58): clsx@^2.1.1, cmdk@^1.1.1, country-flag-icons@^1.6.20, @dnd-kit/core@^6.3.1, @json2csv/node@^7.0.8, linkify-react@^4.4.0, next-intl@^4.15.1, @radix-ui/react-hover-card@^1.1.15 (+50 more)
+### Community 21 - "ChatWidget.tsx"
+Cohesion: 0.13
+Nodes (26): react-markdown@^10.1.0, remark-gfm@^4.0.1, react-markdown, remark-gfm, WebsiteLayout(), ChatMessage, ChatSession, ChatSuggestion (+18 more)
 
 ### Community 22 - "TemplateGallery.tsx"
-Cohesion: 0.08
-Nodes (40): AccentControl(), ChipMenu(), DensityControl(), FontControl(), OptionSet(), TemplateGallery(), TemplateGalleryProps, TemplatePreview (+32 more)
+Cohesion: 0.11
+Nodes (27): ChipMenu(), FontControl(), OptionSet(), TemplateGalleryProps, TemplatePreview, ThemeControlProps, SendPdfToEmailModal(), SendPdfToEmailModalProps (+19 more)
 
-### Community 23 - "api-context.test.ts"
-Cohesion: 0.20
-Nodes (9): API_KEY_PREFIX, generateApiKey(), GeneratedApiKey, hashApiKey(), looksLikeApiKey(), timingSafeHexEqual(), ApiKeyRow, findActiveKeyByHash (+1 more)
+### Community 23 - "supabaseAdmin"
+Cohesion: 0.08
+Nodes (31): TimedOutRunRow, API_KEY_PREFIX, generateApiKey(), GeneratedApiKey, hashApiKey(), looksLikeApiKey(), timingSafeHexEqual(), API_SCOPES (+23 more)
 
 ### Community 24 - "use-auth.tsx"
-Cohesion: 0.10
-Nodes (39): GET(), ProfileRow, t, CustomerOperationsProviders(), crmInter, CustomerOperationsLayout(), RequireRole(), RequireRoleProps (+31 more)
+Cohesion: 0.15
+Nodes (25): RequireRole(), RequireRoleProps, ChipVariant, VARIANTS, AccountStatus, AccountSummary, AuthContext, AuthContextValue (+17 more)
 
 ### Community 25 - "toErrorResponse"
 Cohesion: 0.03
-Nodes (123): RFC-6585, POST(), PRIVATE_HEADERS, DELETE(), t, GET(), POST(), t (+115 more)
+Nodes (132): RFC-6585, next, POST(), PRIVATE_HEADERS, POST(), PRIVATE_HEADERS, DELETE(), t (+124 more)
 
 ### Community 26 - "meta-api.ts"
 Cohesion: 0.03
-Nodes (104): CACHE_HEADERS, GET(), SUPPORTED_DAYS, h, GET(), t, GET(), t (+96 more)
+Nodes (92): NewRecipient, DELETE(), GET(), metaFailure(), POST(), prismaCrmClient, supabaseAdmin(), t (+84 more)
 
 ### Community 27 - "DashboardShell.tsx"
 Cohesion: 0.07
 Nodes (50): ANCHOR, AppDashboardShell(), AppDashboardShellProps, ChannelBreakdown(), Dashboard(), DASHBOARD_NAV, DashboardKpi, DashboardNavGroup (+42 more)
 
 ### Community 28 - "send-message.ts"
-Cohesion: 0.05
-Nodes (71): POST(), mocks, MessageComposerProps, InteractiveBuilderProps, DraftState, automationClientMessageId(), interpolate(), runStep() (+63 more)
+Cohesion: 0.06
+Nodes (40): POST(), mocks, isLegacyFormat(), INTERACTIVE_LIMITS, BASE, recipientFields(), sendInteractiveButtons(), sendInteractiveList() (+32 more)
+
+### Community 29 - "SignatureModal.tsx"
+Cohesion: 0.11
+Nodes (30): react-signature-canvas, SignatureColorSelector(), SignatureFontSelector(), DrawSignature, SignatureModal(), DrawSignature(), DrawSignatureProps, TypeSignature() (+22 more)
 
 ### Community 30 - "NewInvoiceAlert.tsx"
 Cohesion: 0.35
 Nodes (10): NewInvoiceAlert(), NewInvoiceAlertProps, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter(), AlertDialogHeader() (+2 more)
 
-### Community 31 - "site.tsx"
-Cohesion: 0.13
-Nodes (19): metadata, ContactPage(), FormState, whatsappHref(), metadata, ServicesPage(), serviceAreas, ServiceExplorer() (+11 more)
+### Community 31 - "EventSource"
+Cohesion: 0.06
+Nodes (6): AbortSignal, EventSource, EventTarget, MessagePort, WebSocket, WorkerGlobalScope
 
 ### Community 32 - "components/index.ts"
-Cohesion: 0.09
-Nodes (50): @dnd-kit/sortable, react-hook-form, DevDebug(), FinalPdf(), MobilePreviewSheet(), MobilePreviewSheetProps, LivePreviewWatcher(), PdfViewer() (+42 more)
+Cohesion: 0.10
+Nodes (45): @dnd-kit/sortable, DevDebug(), FinalPdf(), MobilePreviewSheet(), MobilePreviewSheetProps, PdfViewer(), AutosaveIndicator(), Charges() (+37 more)
 
 ### Community 33 - "encoderWorker.min.js"
 Cohesion: 0.06
@@ -469,41 +595,41 @@ Nodes (29): abort(), _abort(), abortOnCannotGrowMemory(), addOnInit(), addOnPost
 Cohesion: 0.10
 Nodes (15): AgencySelectionFramework(), AIAgentWorkflow(), AutomationComparison(), ConversionFunnel(), DesignHierarchy(), DigitalMarketingSystem(), DigitalSecurityFoundation(), InHouseVsManagedIT() (+7 more)
 
-### Community 35 - "Layout"
-Cohesion: 0.13
-Nodes (17): DisclaimerPage(), idFor(), sections, idFor(), PrivacyPolicyPage(), sections, idFor(), sections (+9 more)
+### Community 35 - "auto-reply.ts"
+Cohesion: 0.17
+Nodes (20): POST(), t, POST(), t, DispatchArgs, dispatchInboundToAiReply(), hasNewerInbound(), showTypingIndicator() (+12 more)
 
 ### Community 36 - "ssrf.ts"
-Cohesion: 0.10
-Nodes (22): RFC-6052, RFC-6890, deliverOne(), DELIVERY_TIMEOUT_MS, EndpointRow, MAX_CONSECUTIVE_FAILURES, recordFailure(), Calls (+14 more)
+Cohesion: 0.11
+Nodes (21): RFC-6052, RFC-6890, deliverOne(), DELIVERY_TIMEOUT_MS, EndpointRow, MAX_CONSECUTIVE_FAILURES, recordFailure(), Calls (+13 more)
 
 ### Community 37 - "types/index.ts"
 Cohesion: 0.06
-Nodes (51): appendResults(), AwaitingReplyInput, ExecuteArgs, executeAutomation(), executeStepsFrom(), finalizeLog(), PendingRow, REPLY_WAIT_MS (+43 more)
+Nodes (48): AwaitingReplyInput, ExecuteArgs, PendingRow, REPLY_WAIT_MS, ResumePoint, ScopeOutcome, t, templateStatusConfig (+40 more)
 
 ### Community 38 - "browser.ts"
-Cohesion: 0.20
-Nodes (13): puppeteer-core@^24.43.1, puppeteer-core, closeBrowser(), getBrowser(), isAlive(), isServerless(), launchBrowser(), usesCloudflareBrowser() (+5 more)
+Cohesion: 0.09
+Nodes (26): puppeteer-core@^24.43.1, puppeteer-core, maxDuration, runtime, base, maxDuration, nonnegative, receiptSchema (+18 more)
 
 ### Community 39 - "WizardProgress.tsx"
-Cohesion: 0.07
-Nodes (40): LivePreview(), LivePreviewProps, WizardNavigation(), filled(), hasError(), StepState, WizardProgress(), WizardStep() (+32 more)
+Cohesion: 0.10
+Nodes (30): TeamInvoiceClient(), LivePreview(), LivePreviewProps, WizardNavigation(), filled(), hasError(), StepState, WizardProgress() (+22 more)
 
-### Community 40 - "QuotationClient.tsx"
+### Community 40 - "PremiumSelect"
 Cohesion: 0.09
-Nodes (34): TeamQuotationPage(), asNumber(), currencies, CustomQuotationValue(), deliveryPlans, hasQuotationWork(), normalizeQuotation(), paymentMethods (+26 more)
+Nodes (22): Organization, SearchUsersPage(), UserRow, UserProfilePage(), Account, dateValue(), editableFields, FileInfo (+14 more)
 
 ### Community 41 - "PaymentVoucherGenerator.tsx"
-Cohesion: 0.09
-Nodes (41): base, maxDuration, nonnegative, POST(), receiptSchema, runtime, str, templateSchema (+33 more)
+Cohesion: 0.10
+Nodes (41): POST(), amountInWords(), amountWords(), CompanyDetails, DocumentPdf(), PaymentReceiptDocument(), PaymentVoucherDocument(), Props (+33 more)
 
 ### Community 42 - "(website)/page.tsx"
-Cohesion: 0.12
-Nodes (18): BFVisual(), CBVisual(), CommunicationTabVisual(), credibilityStats, engageModels, faqGroups, FEATURES_CYCLING, featureTabData (+10 more)
+Cohesion: 0.04
+Nodes (66): framer-motion@^14.1.0, framer-motion, benefitData, benefitSlideVariants, BFVisual(), BrandTile(), CBVisual(), CommunicationTabVisual() (+58 more)
 
 ### Community 43 - "template-validators.ts"
-Cohesion: 0.37
-Nodes (14): assertBodyContiguous(), countButtonsByType(), extractVariableIndices(), HeaderValidationResult, t, TEMPLATE_LIMITS, baseValid, validateBody() (+6 more)
+Cohesion: 0.08
+Nodes (46): collectVariableSlots(), buildBodyComponent(), buildButtonPayload(), buildButtonsComponent(), buildFooterComponent(), buildHeaderComponent(), buildMetaTemplatePayload(), CATEGORY_TO_META (+38 more)
 
 ### Community 44 - "case-study-visuals/registry.tsx"
 Cohesion: 0.09
@@ -514,20 +640,20 @@ Cohesion: 0.08
 Nodes (27): @cometchat/chat-sdk-javascript, @cometchat/chat-uikit-react, CometChatAddMembers(), CometChatAddMembersProps, CometChatCallLogDetails(), CometChatCallLogDetailsProps, CometChatCallLogHistory(), CometChatCallLogInfo() (+19 more)
 
 ### Community 46 - "vitest"
-Cohesion: 0.06
-Nodes (44): vitest, ACTIONS, POST(), POST(), h, POST(), isUniqueViolation(), performSocialCommentAction() (+36 more)
+Cohesion: 0.03
+Nodes (64): nextConfig, vitest, context, h, context, state, context, h (+56 more)
 
 ### Community 47 - "devDependencies"
 Cohesion: 0.03
 Nodes (58): devDependencies, eslint@^9.32.0, eslint-config-next@^16.3.8, eslint-config-prettier@^10.1.8, @fontsource/alex-brush@^5.1.0, @fontsource/dancing-script@^5.1.0, @fontsource/great-vibes@^5.1.0, @fontsource/ibm-plex-mono@^5.1.0 (+50 more)
 
 ### Community 48 - "InquiriesWorkspace.tsx"
-Cohesion: 0.11
-Nodes (30): applicationStatuses, dateTime(), formatDate(), InquiriesWorkspace(), inquiryStatuses, normalizeText(), Pagination(), tabs (+22 more)
+Cohesion: 0.09
+Nodes (36): ClientsDashboard(), ClientsPage(), CrmLegacyImportPanel(), LegacyRecord, demoClientIds, isDemoLegacyClient(), isDemoLegacyInquiry(), LegacyRecord (+28 more)
 
-### Community 49 - "src/components/ui/calendar.tsx"
-Cohesion: 0.21
-Nodes (14): SignatureFontSelectorProps, Calendar(), CalendarDayButton(), ScrollArea, ScrollBar, SelectContent, SelectItem, SelectScrollDownButton (+6 more)
+### Community 49 - "supabaseAdmin"
+Cohesion: 0.17
+Nodes (26): GET(), supabaseAdmin(), appendResults(), automationClientMessageId(), claimPendingExecution(), executeAutomation(), executeStepsFrom(), expireAwaitingReplies() (+18 more)
 
 ### Community 50 - "settings.types.ts"
 Cohesion: 0.07
@@ -537,9 +663,9 @@ Nodes (32): builderId, config, DEFAULT_DOCKED_CLOSE_ICON, DEFAULT_DOCKED_OPEN_IC
 Cohesion: 0.06
 Nodes (20): CometChatCredentials(), CometChatCredentialsProps, cometChatLogo, cometChatLogoDark, euIcon, inIcon, usIcon, CometChatLoginProps (+12 more)
 
-### Community 52 - "pagination.ts"
-Cohesion: 0.10
-Nodes (31): GET(), GET(), GET(), mocks, MessageActionsProps, MessageThreadProps, UseRealtimeOptions, ApiConversation (+23 more)
+### Community 52 - "whatsapp-config.tsx"
+Cohesion: 0.13
+Nodes (17): AccountAccessAlert(), ConnectionStatus, MarketingMessagesStatus, MetaErrorMeta, MetaFailure, ResetReason, WabaSubscription, WhatsAppConfig() (+9 more)
 
 ### Community 53 - "nodemailer"
 Cohesion: 0.28
@@ -547,11 +673,11 @@ Nodes (7): nodemailer@^6.10.1, nodemailer, makeTransport(), POST(), runtime, esc
 
 ### Community 54 - "Button"
 Cohesion: 0.06
-Nodes (44): metadata, BlogListingPage(), readingTime(), metadata, CaseStudiesPage(), FILTER_GROUPS, getFilterGroup(), metadata (+36 more)
+Nodes (54): ForgotPasswordPage(), DisclaimerPage(), idFor(), sections, idFor(), PrivacyPolicyPage(), sections, idFor() (+46 more)
 
 ### Community 55 - "tags/route.ts"
-Cohesion: 0.15
-Nodes (17): AutomationContext, getTagChainDepth(), MAX_TAG_CHAIN_DEPTH, addContactTagAndDispatch(), AddContactTagAndDispatchInput, AddContactTagResult, base, mocks (+9 more)
+Cohesion: 0.11
+Nodes (25): DELETE(), POST(), readTagId(), t, tagWriteErrorResponse(), context, mocks, params (+17 more)
 
 ### Community 56 - "flows/types.ts"
 Cohesion: 0.09
@@ -565,73 +691,65 @@ Nodes (32): concurrency, name, runs-on, steps, timeout-minutes, cancel-in-progre
 Cohesion: 0.19
 Nodes (19): POST(), SAFE_FALLBACK, POST(), CEASIUN_KNOWLEDGE, buildSystemPrompt(), Bucket, BUCKETS, checkChat() (+11 more)
 
-### Community 59 - "PrismaQueryBuilder"
-Cohesion: 0.07
-Nodes (5): createClient(), execute(), makeClient(), PollingChannel, PrismaQueryBuilder
-
 ### Community 60 - "flows/[id]/route.test.ts"
-Cohesion: 0.08
-Nodes (21): call(), h, h, setStatus(), DANGLING_NODES, h, put(), VALID_NODES (+13 more)
+Cohesion: 0.13
+Nodes (15): GET(), call(), h, h, setStatus(), DANGLING_NODES, h, put() (+7 more)
 
 ### Community 61 - "use-toast.ts"
-Cohesion: 0.13
-Nodes (25): Toast, ToastAction, ToastActionElement, ToastClose, ToastDescription, ToastProps, ToastTitle, toastVariants (+17 more)
+Cohesion: 0.06
+Nodes (44): TeamInvoicePage(), TeamInvoiceClient, TeamInvoiceView(), Faq, Feature, Landing, LandingContent(), Variant (+36 more)
 
 ### Community 62 - "webhook/route.ts"
-Cohesion: 0.13
-Nodes (26): contactIdentityPatch(), ContactOutcome, ContactRow, findContactByWaUserId(), findOrCreateContact(), findOrCreateConversation(), handleReaction(), handleStatusUpdate() (+18 more)
+Cohesion: 0.07
+Nodes (48): contactIdentityPatch(), ContactOutcome, ContactRow, findContactByWaUserId(), findOrCreateContact(), findOrCreateConversation(), flagBroadcastReplyIfAny(), GET() (+40 more)
 
 ### Community 63 - "sendPdfToEmailService.ts"
 Cohesion: 0.11
 Nodes (23): inquiryInput, parseJson(), POST(), POST(), GET(), maxDuration, runtime, POST() (+15 more)
 
 ### Community 64 - "quotation.ts"
-Cohesion: 0.10
-Nodes (28): react-dom@^19.2.0, react-dom, maxDuration, POST(), runtime, date(), esc(), lineAmount() (+20 more)
+Cohesion: 0.09
+Nodes (39): TeamQuotationPage(), asNumber(), currencies, CustomQuotationValue(), deliveryPlans, hasQuotationWork(), normalizeQuotation(), paymentMethods (+31 more)
 
 ### Community 65 - "bar-chart.tsx"
 Cohesion: 0.11
-Nodes (22): BarChartEventProps, BarChartProps, BaseEventProps, ChartLegend(), ChartTooltipProps, deepEqual(), HasScrollProps, Legend (+14 more)
-
-### Community 66 - "demo-store.ts"
-Cohesion: 0.12
-Nodes (21): BusinessRepository, localDemoRepository, clients, defaultFile, DemoData, employeeNames, employees, exportDemoData() (+13 more)
+Nodes (25): BarChartEventProps, BarChartProps, BaseEventProps, ChartLegend(), ChartTooltip(), ChartTooltipProps, deepEqual(), HasScrollProps (+17 more)
 
 ### Community 67 - "CometChatHome.tsx"
 Cohesion: 0.08
 Nodes (35): CometChatCreateGroup(), blockIcon, CometChatHome(), CometChatHomeProps, LazyCometChatAIAssistantChat, openPublicGroup(), CometChatJoinGroup(), CometChatEmptyStateView() (+27 more)
 
 ### Community 68 - "broadcast-status.ts"
-Cohesion: 0.11
-Nodes (24): flagBroadcastReplyIfAny(), allowedPredecessors(), broadcastStatusConfig, getRecipientStatus(), isRecipientStatus(), isValidRecipientTransition(), RECIPIENT_STATUSES, RECIPIENT_STATUSES_THAT_CAN_FAIL (+16 more)
+Cohesion: 0.12
+Nodes (22): allowedPredecessors(), broadcastStatusConfig, isRecipientStatus(), isValidRecipientTransition(), RECIPIENT_STATUSES, RECIPIENT_STATUSES_THAT_CAN_FAIL, RECIPIENT_SUCCESS_LADDER, recipientStatusConfig (+14 more)
 
 ### Community 69 - "message-status-sync.ts"
 Cohesion: 0.13
 Nodes (22): applyOrder(), canAdvanceMessageStatus(), FAILABLE_FROM, furthestReachableStatus(), isMessageStatus(), MESSAGE_STATUSES, statusesAdvanceableTo(), SUCCESS_LADDER (+14 more)
 
 ### Community 70 - "decrypt"
-Cohesion: 0.04
-Nodes (63): dateOnly(), GET(), SUPPORTED_DAYS, context, state, CACHE_HEADERS, dateOnly(), GET() (+55 more)
+Cohesion: 0.06
+Nodes (44): bad(), DELETE(), GET(), POST(), t, h, post(), POST() (+36 more)
 
 ### Community 71 - "secureStore.ts"
-Cohesion: 0.24
-Nodes (14): enqueue(), getVault(), hasCrypto(), idbDelete(), idbPut(), openDb(), queues, readLegacy() (+6 more)
+Cohesion: 0.18
+Nodes (18): ClientManagementContext, ClientManagementContextValue, ClientManagementProvider(), createInitialClientManagementData(), enqueue(), getVault(), hasCrypto(), idbDelete() (+10 more)
 
-### Community 72 - "translate.ts"
-Cohesion: 0.09
-Nodes (21): date-fns, NotificationsPage(), TYPE_ICON, CampaignTimeline(), CohortMetric(), labels, statuses, TimelineResponse (+13 more)
+### Community 72 - "ai/types.ts"
+Cohesion: 0.13
+Nodes (15): DbMessage, AI_PROVIDER_DEFAULT_MODEL, aiContextMessageLimit(), HANDOFF_SENTINEL, MAX_OUTPUT_TOKENS, GenerateArgs, parseGeneration(), sameEndpoint() (+7 more)
 
 ### Community 73 - "src/types.ts"
-Cohesion: 0.09
-Nodes (43): @radix-ui/react-label, ChargeInput(), ChargeInputProps, CurrencySelector(), CurrencySelectorProps, DatePickerFormField(), DatePickerFormFieldProps, fieldControl (+35 more)
+Cohesion: 0.08
+Nodes (48): @radix-ui/react-label, SignatureFontSelectorProps, ChargeInput(), ChargeInputProps, CurrencySelector(), CurrencySelectorProps, DatePickerFormField(), DatePickerFormFieldProps (+40 more)
 
 ### Community 74 - "work/[slug]/page.tsx"
-Cohesion: 0.13
-Nodes (14): CaseStudyPage(), metadata, Props, WorkStudyPage(), FILTER_GROUPS, getFilterGroup(), WorkPage(), getCaseStudyVisual() (+6 more)
+Cohesion: 0.09
+Nodes (20): metadata, BlogListingPage(), readingTime(), metadata, CaseStudyPage(), CaseStudiesPage(), FILTER_GROUPS, getFilterGroup() (+12 more)
 
 ### Community 75 - "automations/route.ts"
 Cohesion: 0.07
-Nodes (38): POST(), t, DELETE(), GET(), PATCH(), t, h, params (+30 more)
+Nodes (40): POST(), t, DELETE(), GET(), PATCH(), t, h, params (+32 more)
 
 ### Community 76 - "ProjectsWorkspace.tsx"
 Cohesion: 0.13
@@ -642,76 +760,68 @@ Cohesion: 0.33
 Nodes (9): ImpactCard(), ImpactMetric, impactMetrics, ImpactSection(), ReducedCostArtwork(), RevenueGrowthArtwork(), TimeRecoveredArtwork(), useMetricCountUp() (+1 more)
 
 ### Community 78 - "automations/engine.test.ts"
-Cohesion: 0.10
-Nodes (30): GET(), supabaseAdmin(), claimPendingExecution(), expireAwaitingReplies(), markPending(), parkForReply(), requeueStalledExecutions(), resolveConversationId() (+22 more)
+Cohesion: 0.11
+Nodes (15): Scheduler, STALLED_CLAIM_MS, branchThenRoot(), builder(), Filter, h, matches(), reply() (+7 more)
 
 ### Community 79 - "CometChatAppShell.tsx"
 Cohesion: 0.14
 Nodes (16): CometChatAppWrapper(), CometChatNoSSR, CometChatAppShell(), COMETCHAT_CONSTANTS, CometChatNoSSR(), initCometChat(), ChatPage(), TeamChatClient() (+8 more)
 
-### Community 80 - "social-message.ts"
-Cohesion: 0.35
-Nodes (10): isRecord(), normalizeAttachments(), NormalizedSocialAdReferral, NormalizedSocialAttachment, normalizeSocialAdReferral(), normalizeSocialMessageEvent(), parseReferralTimestamp(), parseTimestamp() (+2 more)
+### Community 80 - "wacrm-prisma-data.server.ts"
+Cohesion: 0.23
+Nodes (20): POST(), PRIVATE_HEADERS, assertTeamActorReferences(), buildWhere(), camelToSnake(), coerceValue(), executeWacrmPrismaQuery(), executeWacrmPrismaRpc() (+12 more)
 
 ### Community 81 - "DiscordChatApp.tsx"
 Cohesion: 0.20
 Nodes (8): ChannelDetailsDrawer(), ChannelDetailsDrawerProps, CreateChannelModal(), CreateChannelModalProps, UserProfileModal(), UserProfileModalProps, DiscordChatApp(), ChatPage()
 
-### Community 82 - "sync-social-comments.ts"
-Cohesion: 0.14
-Nodes (26): GET(), GET(), maxDuration, POST(), commentsEndpoint(), cursorFromJson(), endpoint(), getConnection() (+18 more)
+### Community 82 - "prisma"
+Cohesion: 0.06
+Nodes (47): POST(), h, params, GET(), DELETE(), SOCIAL_CHANNELS, h, params (+39 more)
 
-### Community 83 - "PremiumSelect"
-Cohesion: 0.10
-Nodes (15): UserProfilePage(), Account, dateValue(), editableFields, FileInfo, Organization, Profile, UserProfileClient() (+7 more)
-
-### Community 84 - "webhook/route.test.ts"
+### Community 83 - "pipeline-board.tsx"
 Cohesion: 0.18
-Nodes (13): POST(), h, inboundRequest(), LEGACY_CONTACTS, mockDownloadMedia, mockFindExistingContact, mockGetMediaUrl, runStatusWebhook() (+5 more)
+Nodes (14): @dnd-kit/core, DealCard(), formatDate(), initials(), DraggableDealCard(), PipelineBoard(), StageColumn(), CURRENCIES (+6 more)
+
+### Community 84 - "TransformStream"
+Cohesion: 0.10
+Nodes (7): CompressionStream, DecompressionStream, FixedLengthStream, IdentityTransformStream, TextDecoderStream, TextEncoderStream, TransformStream
 
 ### Community 85 - "download.ts"
-Cohesion: 0.13
-Nodes (21): MediaBlobUrlState, MediaLoadStatus, ResolvedMedia, useMediaBlobUrl(), cache, inFlight, isProxiedMediaUrl(), loadMediaBlob() (+13 more)
+Cohesion: 0.20
+Nodes (13): cache, inFlight, loadMediaBlob(), MediaFetch, MediaResponseError, remember(), __resetMediaBlobCache(), okResponse() (+5 more)
 
 ### Community 86 - "createClient"
-Cohesion: 0.06
-Nodes (41): NewBroadcastPage(), handleSaveDraft(), steps, categoryColors, Step1ChooseTemplate(), fetchTemplates(), AudienceConfig, AudienceConsentPreview (+33 more)
+Cohesion: 0.04
+Nodes (63): NewBroadcastPage(), handleSaveDraft(), steps, NotificationsPage(), TYPE_ICON, AutomationResources, categoryColors, Step1ChooseTemplate() (+55 more)
 
 ### Community 87 - "inbox-filters.ts"
-Cohesion: 0.19
-Nodes (15): ConversationListProps, applyInboxFilter(), byOldestInbound(), countInboxUnreadByChannel(), INBOX_FILTERS, InboxFilter, InboxUnreadCounts, isAwaitingReply() (+7 more)
+Cohesion: 0.25
+Nodes (12): applyInboxFilter(), byOldestInbound(), countInboxUnreadByChannel(), INBOX_FILTERS, InboxUnreadCounts, isAwaitingReply(), isWindowClosing(), parseInboxFilter() (+4 more)
 
 ### Community 88 - "request-quote/_view.tsx"
 Cohesion: 0.16
 Nodes (10): metadata, btnStyle, BUDGETS, FieldGroup(), inputStyle, RequestQuotePage(), SERVICE_CATEGORIES, State (+2 more)
 
-### Community 89 - "google-calendar-bookings.ts"
-Cohesion: 0.20
-Nodes (13): dynamic, GET(), dynamic, UserManagementLayout(), hasDashboardAccess(), CalendarEvent, demoBookings(), getBookingFeed() (+5 more)
-
-### Community 90 - "oauth-state.ts"
-Cohesion: 0.19
-Nodes (12): ChannelItem, Connection, CHANNEL_CAPABILITIES, ChannelCapabilities, CrmChannel, getChannelCapabilities(), OutboundPolicy, createMetaOAuthState() (+4 more)
+### Community 89 - "dashboard/layout.tsx"
+Cohesion: 0.11
+Nodes (24): AffiliateDashboardPage(), dynamic, money(), dynamic, GET(), ClientPortalSignOut(), ClientPortalPage(), dateLabel() (+16 more)
 
 ### Community 92 - "requireApiKey"
-Cohesion: 0.09
-Nodes (47): GET(), maxDuration, POST(), CHANNELS, POST(), readBodyLimited(), h, params (+39 more)
+Cohesion: 0.07
+Nodes (55): GET(), maxDuration, POST(), CHANNELS, POST(), readBodyLimited(), h, params (+47 more)
 
 ### Community 93 - "(dashboard)/automations/new/page.tsx"
-Cohesion: 0.09
-Nodes (29): EditAutomationPage(), load(), expandFromSeeds(), NewAutomationPage(), NewAutomationPageInner(), SeedRow, uid(), loadVersion() (+21 more)
+Cohesion: 0.11
+Nodes (32): expandFromSeeds(), NewAutomationPage(), NewAutomationPageInner(), SeedRow, uid(), BuilderInitial, BuilderStep, conditionEventTime() (+24 more)
 
 ### Community 94 - "getUserManagementActor"
-Cohesion: 0.14
-Nodes (24): POST(), enableNewUserOtp(), GET(), POST(), validatePrivateFile(), Context, DELETE(), GET() (+16 more)
+Cohesion: 0.11
+Nodes (36): GET(), importSchema, POST(), recordSchema, value(), createSchema, dateField, enableNewUserOtp() (+28 more)
 
-### Community 95 - "ChatWidget.tsx"
-Cohesion: 0.07
-Nodes (51): ibmPlexMono, manrope, metadata, RootLayout(), spaceGrotesk, viewport, ChatMessage, ChatSession (+43 more)
-
-### Community 96 - "broadcast-audience.ts"
-Cohesion: 0.27
-Nodes (14): AudienceType, countAudience(), CsvAudienceRow, CustomFieldFilter, CustomFieldOperator, fetchAllContacts(), fetchAudienceContactIds(), fetchContactsByIds() (+6 more)
+### Community 95 - "use-theme.tsx"
+Cohesion: 0.12
+Nodes (27): CustomerOperationsProviders(), crmInter, CustomerOperationsLayout(), BrowserNotificationsListener(), noopSubscribe(), ThemedToaster(), useIsClient(), AuthProvider() (+19 more)
 
 ### Community 97 - "omnichannel-metrics.ts"
 Cohesion: 0.13
@@ -726,40 +836,40 @@ Cohesion: 0.10
 Nodes (19): aliases, components, hooks, lib, ui, utils, iconLibrary, registries (+11 more)
 
 ### Community 100 - "mirror-inbound-media.ts"
-Cohesion: 0.21
-Nodes (10): downloadMedia(), kindForMime(), MIRROR_BUCKET, MIRROR_FOLDER, mirrorFileName(), mirrorInboundMedia(), MirrorInboundMediaArgs, MirrorStorage (+2 more)
+Cohesion: 0.20
+Nodes (11): MEDIA_MAX_BYTES, downloadMedia(), kindForMime(), MIRROR_BUCKET, MIRROR_FOLDER, mirrorFileName(), mirrorInboundMedia(), MirrorInboundMediaArgs (+3 more)
 
 ### Community 101 - "dedupe.ts"
 Cohesion: 0.15
-Nodes (21): saveDetails(), checkDuplicate(), handleImport(), dedupeByPhone(), ExistingContact, findExistingContact(), isExactMatch(), isUniqueViolation() (+13 more)
+Nodes (23): saveDetails(), checkDuplicate(), handleSubmit(), handleImport(), dedupeByPhone(), ExistingContact, findExistingContact(), isExactMatch() (+15 more)
 
 ### Community 102 - "template-webhook.ts"
-Cohesion: 0.14
-Nodes (17): ALLOWED, clearsRejectionReason(), templateStatusFromWebhookEvent(), WEBHOOK_EVENT_STATUS, createStubForUnknownTemplate(), handleComponentsUpdate(), handleQualityUpdate(), handleStatusUpdate() (+9 more)
+Cohesion: 0.07
+Nodes (30): h, inboundRequest(), LEGACY_CONTACTS, mockDownloadMedia, mockFindExistingContact, mockGetMediaUrl, runStatusWebhook(), runWebhook() (+22 more)
 
-### Community 103 - "preview/route.ts"
-Cohesion: 0.26
-Nodes (8): isRecord(), parseAudience(), POST(), h, BroadcastAudiencePreview, previewBroadcastAudience(), resolveAudienceContactIds(), h
+### Community 103 - "prisma-data/client.ts"
+Cohesion: 0.13
+Nodes (12): accountIdentity, { prismaMock }, createClient(), execute(), makeClient(), PollingChannel, PrismaQueryRequest, QueryExecutor (+4 more)
 
 ### Community 104 - "CareerApplicationForm.tsx"
-Cohesion: 0.17
-Nodes (14): AffiliateApplicationForm(), BUSINESS_TYPES, CareerApplicationForm(), GenericApplicationForm(), MultiSelect(), partnerStages, SERVICES, ApplyForCareerPage() (+6 more)
+Cohesion: 0.16
+Nodes (16): AffiliateApplicationForm(), BUSINESS_TYPES, CareerApplicationForm(), GenericApplicationForm(), MultiSelect(), partnerStages, SERVICES, ApplyForCareerPage() (+8 more)
 
-### Community 105 - "getCrmActor"
-Cohesion: 0.17
-Nodes (26): PATCH(), updateSchema, createSchema, GET(), POST(), isUniqueConflict(), POST(), PATCH() (+18 more)
+### Community 105 - "isDemoMode"
+Cohesion: 0.10
+Nodes (52): GET(), GET(), PATCH(), updateSchema, createSchema, GET(), POST(), isUniqueConflict() (+44 more)
 
-### Community 106 - "AutomationBuilder"
-Cohesion: 0.11
-Nodes (23): AutomationBuilder(), addStepAt(), deleteStepAt(), moveStepAt(), runTest(), save(), updateStep(), newStepId() (+15 more)
+### Community 106 - "ArtifactsRepo"
+Cohesion: 0.12
+Nodes (4): ArtifactsRepo, Disposable, HyperdriveDynamic, WorkflowInstanceSubscription
 
 ### Community 107 - "broadcast-csv.ts"
-Cohesion: 0.22
-Nodes (10): handleFileChange(), BroadcastCsvContact, BroadcastCsvError, parseBroadcastCsv(), ParseBroadcastCsvResult, parseContactCsv(), ParseContactCsvResult, parseCsvLine() (+2 more)
+Cohesion: 0.20
+Nodes (11): handleCsvChange(), handleFileChange(), BroadcastCsvContact, BroadcastCsvError, parseBroadcastCsv(), ParseBroadcastCsvResult, parseContactCsv(), ParseContactCsvResult (+3 more)
 
 ### Community 108 - "invoiceNumber.ts"
-Cohesion: 0.16
-Nodes (21): blankReceipt(), fixedTemplate, ReceiptGenerator(), sampleReceipt(), steps, TeamReceiptsPage(), createDocumentNumber(), createInvoiceNumber() (+13 more)
+Cohesion: 0.23
+Nodes (15): createDocumentNumber(), createInvoiceNumber(), createPaymentDocumentNumber(), createPaymentVoucherNumber(), createQuotationNumber(), createReceiptNumber(), getClientInitials(), lastGeneratedSecond (+7 more)
 
 ### Community 109 - "smoke.spec.ts"
 Cohesion: 0.11
@@ -769,65 +879,45 @@ Nodes (4): @playwright/test@^1.65.0, @playwright/test, EXPECTED_FAILING_REQUESTS
 Cohesion: 0.24
 Nodes (13): GET(), t, get(), h, UsageBody, UsageRow, DEFAULT_USAGE_TIME_ZONE, offsetMs() (+5 more)
 
-### Community 111 - "next"
-Cohesion: 0.03
-Nodes (32): nextConfig, better-auth, next, email, jiti, handlers, runtime, schema (+24 more)
+### Community 111 - "ref_zod"
+Cohesion: 0.08
+Nodes (28): better-auth, handlers, POST(), POST(), runtime, schema, POST(), runtime (+20 more)
 
 ### Community 112 - "oauth-config.ts"
 Cohesion: 0.06
-Nodes (55): assertPlainObject(), ConfigField, dynamic, FIELD_NAMES, GET(), json(), normalizedOrigin(), normalizedString() (+47 more)
-
-### Community 113 - "scopes.ts"
-Cohesion: 0.46
-Nodes (6): API_SCOPES, ApiScope, hasScope(), isApiScope(), normalizeScopes(), SCOPE_DESCRIPTIONS
+Nodes (53): assertPlainObject(), ConfigField, dynamic, FIELD_NAMES, GET(), json(), normalizedOrigin(), normalizedString() (+45 more)
 
 ### Community 114 - "compilerOptions"
 Cohesion: 0.12
 Nodes (16): compilerOptions, declaration, esModuleInterop, forceConsistentCasingInFileNames, lib, module, moduleResolution, outDir (+8 more)
 
 ### Community 115 - "optimistic-messages.ts"
-Cohesion: 0.21
-Nodes (15): InboxPage(), InboxPageInner(), applyMessageUpdate(), applyRealtimeInsert(), confirmedSendUpdate(), createdAtMs(), isPendingTemp(), isTempMessage() (+7 more)
+Cohesion: 0.23
+Nodes (13): applyMessageUpdate(), applyRealtimeInsert(), confirmedSendUpdate(), createdAtMs(), isPendingTemp(), isTempMessage(), mergeFetchedPage(), newTempMessageId() (+5 more)
 
 ### Community 116 - "ServiceArtwork.tsx"
 Cohesion: 0.21
 Nodes (17): AiAutomationVisual(), AppDevelopmentVisual(), BrandIdentityVisual(), CyberSecurityVisual(), DigitalMarketingVisual(), GraphicDesigningVisual(), ManagedServicesVisual(), ServiceArtwork() (+9 more)
 
-### Community 117 - "ClientForm.tsx"
-Cohesion: 0.21
-Nodes (12): CLIENT_INDUSTRIES, CLIENT_STATUSES, ClientRecord, blankClient(), ClientForm(), ClientTextKey, Field, sections (+4 more)
-
 ### Community 118 - "DisciplineExplorer.tsx"
 Cohesion: 0.18
 Nodes (4): DISC_PHRASES, DisciplineExplorer(), disciplines, RotatingPhrase()
-
-### Community 119 - "wa-identity.ts"
-Cohesion: 0.23
-Nodes (11): cleanBsuid(), cleanUsername(), hasUsableIdentity(), isBusinessScopedUserId(), resolveInboundIdentity(), LEGACY_CONTACT, USERNAME_ONLY_CONTACT, WaContactPayload (+3 more)
 
 ### Community 120 - "flows/validate.ts"
 Cohesion: 0.26
 Nodes (13): MAX_AUTO_ADVANCING_CHAIN, findAutoAdvancingCycles(), FlowInput, longestAutoAdvancingChain(), NodeInput, outgoingEdges(), reachableFromEntry(), t (+5 more)
 
 ### Community 121 - "redeem-invitation-migration.test.ts"
-Cohesion: 0.07
-Nodes (18): child, nextBin, buildFontFaces(), __dirname, FONT_FACES, main(), outFile, projectRoot (+10 more)
-
-### Community 122 - "tags/route.ts"
-Cohesion: 0.29
-Nodes (8): DELETE(), POST(), readTagId(), t, tagWriteErrorResponse(), context, mocks, params
-
-### Community 123 - "PartyPicker.tsx"
-Cohesion: 0.35
-Nodes (9): deleteParty(), isRecord(), normalise(), PartyKind, readParties(), SavedParty, saveParty(), STORAGE_KEYS (+1 more)
+Cohesion: 0.05
+Nodes (40): child, nextBin, handlerPath, rewrittenHandler, wasmImports, buildFontFaces(), __dirname, FONT_FACES (+32 more)
 
 ### Community 124 - "create-user-form.tsx"
-Cohesion: 0.17
-Nodes (14): countries, CreateUserForm(), goNext(), submit(), validateCurrentStep(), Field(), initial, SelectField() (+6 more)
+Cohesion: 0.11
+Nodes (21): countries, CreateUserForm(), goNext(), submit(), validateCurrentStep(), Field(), initial, SelectField() (+13 more)
 
 ### Community 125 - "automations/test/route.ts"
-Cohesion: 0.10
-Nodes (31): CHANNELS, hasBoundedStepTree(), walk(), makeTriggerContext(), POST(), safeRecord(), h, TRIGGERS (+23 more)
+Cohesion: 0.14
+Nodes (19): CHANNELS, hasBoundedStepTree(), walk(), makeTriggerContext(), POST(), safeRecord(), h, TRIGGERS (+11 more)
 
 ### Community 126 - "useBuilderTheme.ts"
 Cohesion: 0.17
@@ -839,51 +929,39 @@ Nodes (7): metadata, BookConsultationPage(), FieldGroup(), inputStyle, State, TI
 
 ### Community 128 - "flows/engine.ts"
 Cohesion: 0.15
-Nodes (30): ActiveRunClosure, AdminClient, advanceCurrentNodeKey(), advanceFromNodeKey(), claimFallbackTransition(), claimReplyTransition(), closeActiveRun(), dispatchInboundToFlows() (+22 more)
+Nodes (31): ActiveRunClosure, AdminClient, advanceCurrentNodeKey(), advanceFromNodeKey(), claimFallbackTransition(), claimReplyTransition(), closeActiveRun(), closureForActiveRun() (+23 more)
 
 ### Community 129 - "scripts"
-Cohesion: 0.12
-Nodes (17): scripts, bootstrap:super-admin, build, cf-typegen, deploy, dev, format, lint (+9 more)
+Cohesion: 0.11
+Nodes (18): scripts, bootstrap:super-admin, build, cf-typegen, cloudflare:build, deploy, dev, format (+10 more)
 
-### Community 130 - "filename.ts"
-Cohesion: 0.06
-Nodes (52): serverSnapshot(), useBrowserNotifications(), useBrowserNotifyPref(), basenameFromUrl(), EXTENSION_BY_MIME, extensionForMime(), formatStamp(), hasExtension() (+44 more)
+### Community 130 - "browser-notify.ts"
+Cohesion: 0.15
+Nodes (25): serverSnapshot(), useBrowserNotifications(), useBrowserNotifyPref(), BODY_MAX_CHARS, BROWSER_NOTIFY_CHANGE_EVENT, BROWSER_NOTIFY_STORAGE_KEY, BrowserNotifyPermission, buildNotificationContent() (+17 more)
 
-### Community 131 - "broadcast-delivery-lease.ts"
-Cohesion: 0.20
-Nodes (10): acquireWizardDeliveryLease(), callLeaseRpc(), DELIVERY_LOCK_STALE_MS, DeliveryLeaseResult, LEASE_RPC_ATTEMPTS, LEASE_RPC_BACKOFF_MS, renewWizardDeliveryLease(), Sleep (+2 more)
-
-### Community 132 - "paged-query.ts"
-Cohesion: 0.25
-Nodes (8): Recorded, chunk(), fetchAllInChunks(), fetchAllPages(), fetchPagesUpTo(), IN_CHUNK_SIZE, PAGE_SIZE, PageResult
-
-### Community 133 - "TechEcosystemSection.tsx"
-Cohesion: 0.27
-Nodes (9): MarqueeRow(), ROTATING_WORDS, RotatingWord(), ROW_1, ROW_2, ROW_3, Startup, StartupCard() (+1 more)
+### Community 133 - "carousel.tsx"
+Cohesion: 0.19
+Nodes (13): Carousel, CarouselApi, CarouselContent, CarouselContext, CarouselContextProps, CarouselItem, CarouselNext, CarouselOptions (+5 more)
 
 ### Community 134 - "generatePdfService.ts"
-Cohesion: 0.10
-Nodes (24): POST(), POST(), POST(), maxDuration, POST(), runtime, getInvoiceTemplate(), PDF_TAILWIND_CSS (+16 more)
+Cohesion: 0.09
+Nodes (28): react-dom@^19.2.0, react-dom, POST(), maxDuration, POST(), runtime, POST(), POST() (+20 more)
 
-### Community 135 - "leaflet"
-Cohesion: 0.50
-Nodes (4): leaflet@^1.9.4, leaflet, DarkMap(), init()
+### Community 135 - "automations/validate.ts"
+Cohesion: 0.25
+Nodes (12): AUTOMATION_CHANNELS, AutomationChannelValue, CHANNEL_FILTER_TRIGGERS, nonEmpty(), StepLike, t, validateOne(), validateStepsForActivation() (+4 more)
 
-### Community 136 - "message-bubble.tsx"
-Cohesion: 0.20
-Nodes (20): failureReason(), LocalizedInteractivePreview(), MessageBubble(), MessageContent(), StatusIcon(), TEMPLATE_BUTTON_ICONS, TemplateHeader(), MediaActionButton() (+12 more)
+### Community 136 - "message-media.tsx"
+Cohesion: 0.19
+Nodes (19): MessageContent(), TemplateHeader(), MediaActionButton(), MediaAudioBubble(), MediaDocumentBubble(), MediaImageBubble(), MediaPlaceholder(), MediaUnavailable() (+11 more)
 
 ### Community 137 - "TestimonialsMarquee.tsx"
-Cohesion: 0.36
-Nodes (8): InitialsAvatar(), MarqueeRow(), nameHue(), TestimonialCard(), TestimonialsMarquee(), MARQUEE_ROW_1, MARQUEE_ROW_2, MarqueeTestimonial
-
-### Community 138 - "consent.ts"
 Cohesion: 0.27
-Nodes (9): ConsentChannel, ConsentStatus, hasActiveMarketingConsent(), isWhatsAppMarketingOptOut(), LatestConsent, loadLatestMarketingConsents(), recordWhatsAppMarketingOptOut(), h (+1 more)
+Nodes (10): InitialsAvatar(), MARQUEE_ITEMS, MarqueeRow(), nameHue(), TESTIMONIAL_HEADING_WORDS, TestimonialCard(), TestimonialsMarquee(), MARQUEE_ROW_1 (+2 more)
 
-### Community 139 - "meta/webhooks/route.ts"
-Cohesion: 0.12
-Nodes (23): GET(), maxDuration, POST(), PRIVATE_HEADERS, h, isMetaWebhookVerifyTokenValid(), channelForObject(), eventKey() (+15 more)
+### Community 139 - "process-social-messages.ts"
+Cohesion: 0.07
+Nodes (46): maxDuration, POST(), PRIVATE_HEADERS, h, isRecord(), MetaConversationControlUpdate, MetaThreadControlStatus, normalizeMetaConversationControl() (+38 more)
 
 ### Community 140 - "ProcessTimeline.tsx"
 Cohesion: 0.22
@@ -893,33 +971,25 @@ Nodes (9): HorizontalConnectorRight(), NodeProps, ProcessNode(), ProcessStage, p
 Cohesion: 0.26
 Nodes (11): CallbackFailure, DEFAULT_NEXT_PATH, EMAIL_OTP_TYPES, EmailLink, isEmailOtpType(), LOGIN_PATH, loginFailurePath(), parseEmailLink() (+3 more)
 
-### Community 142 - "about/page.tsx"
-Cohesion: 0.29
-Nodes (6): AboutPage(), metadata, values, AboutMap(), DarkMap, Props
+### Community 142 - "Body"
+Cohesion: 0.15
+Nodes (3): Body, Request, Response
 
-### Community 143 - "members-tab.tsx"
-Cohesion: 0.06
-Nodes (54): DeltaBadge(), KpiTile(), TONE_CLASS, DealCard(), DealCardProps, formatDate(), initials(), DealFormProps (+46 more)
+### Community 143 - "message-thread.tsx"
+Cohesion: 0.05
+Nodes (67): EVENT_COLOR, EventLine(), EventRow, FlowRunsPage(), RunCard(), RunRow, STATUS_META, summarizePayload() (+59 more)
 
-### Community 144 - "WhoWeWorkWith.tsx"
-Cohesion: 0.28
-Nodes (8): ClientType, HEADING_PHRASES, JourneySVG(), NODE_X, RotatingPhrase(), Step, WHO_DATA, WhoWeWorkWith()
-
-### Community 145 - "templates/[id]/route.test.ts"
-Cohesion: 0.20
-Nodes (7): makeSupabaseMock(), meta, params, patchTemplate(), supabaseMock, TEMPLATE, templateUpdates
-
-### Community 146 - "template-header-handle.ts"
-Cohesion: 0.18
-Nodes (11): isMediaHeaderKind(), MEDIA_HEADER_SPECS, MediaHeaderKind, MediaHeaderSpec, calls, uploadResumableMedia(), ensureMediaHeaderHandle(), t (+3 more)
+### Community 146 - "app/layout.tsx"
+Cohesion: 0.21
+Nodes (9): ibmPlexMono, manrope, metadata, RootLayout(), spaceGrotesk, viewport, RouteProgress(), ScrollReveal() (+1 more)
 
 ### Community 147 - "interactive.ts"
 Cohesion: 0.13
 Nodes (20): QuickReplyKind, QuickReplyPatchResult, resolveQuickReplyPatch(), StoredQuickReply, t, interactiveRow, textRow, validPayload (+12 more)
 
-### Community 148 - "business-reaction.test.ts"
-Cohesion: 0.24
-Nodes (9): MessageBubbleProps, MessageReactions(), MessageReactionsProps, businessReactionOn(), groupReactions(), ReactionGroup, NOW, withBusinessReaction() (+1 more)
+### Community 148 - "@supabase/supabase-js"
+Cohesion: 0.13
+Nodes (9): @supabase/supabase-js, AiConfigRow, ROW, FakeState, h, businessReactionOn(), ReactionGroup, NOW (+1 more)
 
 ### Community 149 - "chart.tsx"
 Cohesion: 0.27
@@ -929,17 +999,17 @@ Nodes (10): ChartConfig, ChartContainer, ChartContext, ChartContextProps, ChartL
 Cohesion: 0.32
 Nodes (7): LogoItem(), MarqueeRow(), ROW_1, ROW_2, ROW_3, StartupItem, StartupLandscapeSection()
 
-### Community 151 - "use-unread-notifications.ts"
-Cohesion: 0.40
-Nodes (7): useUnreadNotifications(), NO_CHANGE, NotificationChange, notificationsAccountFilter(), UnreadCountChange, unreadCountChange(), Notification
+### Community 151 - "channel-connections-panel.tsx"
+Cohesion: 0.18
+Nodes (7): ChannelConnectionsPanel(), PageChoice, SETUP_LABELS, SetupReadiness, EMPTY_SETTINGS, MetaAppSettingsPanel(), MetaSettings
 
 ### Community 152 - "BookingsWorkspace.tsx"
-Cohesion: 0.31
-Nodes (8): BookingsWorkspace(), dateLabel(), dayKey(), Feed, timeLabel(), View, BookingsPage(), Booking
+Cohesion: 0.17
+Nodes (16): BookingsWorkspace(), dateLabel(), dayKey(), Feed, timeLabel(), View, BookingsPage(), Booking (+8 more)
 
-### Community 153 - "isDemoMode"
-Cohesion: 0.13
-Nodes (29): GET(), GET(), GET(), GET(), POST(), requestSchema, createProject, GET() (+21 more)
+### Community 153 - "(dashboards)/dashboard/page.tsx"
+Cohesion: 0.83
+Nodes (3): DemoDashboard(), DashboardPage(), WhatsAppDashboardSection()
 
 ### Community 154 - "server.json"
 Cohesion: 0.20
@@ -957,37 +1027,29 @@ Nodes (8): isPeekFailReason(), PEEK_FAIL_REASONS, PeekFail, PeekFailReason, Peek
 Cohesion: 0.09
 Nodes (26): aiAutomationTechLogos, appDevelopmentTechLogos, brandingTechLogos, cyberSecurityTechLogos, graphicTechLogos, managedServiceTechLogos, marketingTechLogos, Props (+18 more)
 
-### Community 158 - "template-components.ts"
-Cohesion: 0.21
-Nodes (13): buildBodyComponent(), buildButtonPayload(), buildButtonsComponent(), buildFooterComponent(), buildHeaderComponent(), buildMetaTemplatePayload(), CATEGORY_TO_META, MetaButtonPayload (+5 more)
-
 ### Community 159 - "use-broadcast-sending.ts"
-Cohesion: 0.13
-Nodes (21): handleSchedule(), handleSend(), BroadcastApiResult, BroadcastSendInterruption, BroadcastSendOutcome, CustomValueIndex, DeliveryLeaseInterrupted, fetchCustomValueIndex() (+13 more)
+Cohesion: 0.05
+Nodes (59): handleSchedule(), handleSend(), BroadcastApiResult, BroadcastPayload, BroadcastSendInterruption, BroadcastSendOutcome, CustomValueIndex, DeliveryLeaseInterrupted (+51 more)
 
 ### Community 160 - "TeamCalendarView.tsx"
 Cohesion: 0.28
 Nodes (4): calendarkit-pro@^2.0.0, calendarkit-pro, CalendarPage(), TeamCalendarView()
 
-### Community 161 - "ClientsDashboard.tsx"
-Cohesion: 0.33
-Nodes (8): ClientsDashboard(), ClientsPage(), CrmLegacyImportPanel(), LegacyRecord, demoClientIds, isDemoLegacyClient(), isDemoLegacyInquiry(), LegacyRecord
-
-### Community 162 - "template-send-builder.ts"
-Cohesion: 0.27
-Nodes (11): buildBodyComponent(), buildButtonComponent(), buildHeaderComponent(), buildSendComponents(), buttonNeedsSendParam(), MetaSendComponent, MetaSendParameter, t (+3 more)
+### Community 162 - "run-integrity.test.ts"
+Cohesion: 0.20
+Nodes (8): activeRun(), dispatch(), GREETING_FLOW, h, hi, menuFlow(), NODES, setup()
 
 ### Community 163 - "LeadsWorkspace.tsx"
 Cohesion: 0.31
 Nodes (7): FollowUp, Lead, LeadsWorkspace(), parseResponse(), stages, temperatures, LeadsPage()
 
-### Community 164 - "MessageTemplate"
-Cohesion: 0.12
-Nodes (18): NewRecipient, Step1Props, Step3Props, Step4Props, TemplatePickerProps, TemplateFormData, BroadcastPayload, AudienceConfig (+10 more)
+### Community 164 - "filename.ts"
+Cohesion: 0.38
+Nodes (10): basenameFromUrl(), EXTENSION_BY_MIME, extensionForMime(), formatStamp(), hasExtension(), mediaFilename(), MediaFilenameInput, preferKnownMime() (+2 more)
 
-### Community 165 - "InteractiveServiceExplorer.tsx"
-Cohesion: 0.20
-Nodes (9): framer-motion@^14.1.0, framer-motion, FAQComponent(), faqGroups, FAQItem(), blogLinks, explorerGroups, InteractiveServiceExplorer() (+1 more)
+### Community 165 - "StreamError"
+Cohesion: 0.18
+Nodes (11): AlreadyUploadedError, BadRequestError, ForbiddenError, InternalError, InvalidURLError, MaxFileSizeError, NotFoundError, QuotaReachedError (+3 more)
 
 ### Community 166 - "whatsapp-contact-widget.tsx"
 Cohesion: 0.29
@@ -1015,19 +1077,15 @@ Nodes (4): describeError(), describeStatus(), originalConsoleError, safeStringif
 
 ### Community 172 - "message-thread.tsx"
 Cohesion: 0.05
-Nodes (73): AutomationCard(), ContactWithTags, PipelinesPage(), AddButton(), ChannelIdentity, ContactDetailView(), copyPhone(), toggleTag() (+65 more)
+Nodes (79): @base-ui/react, date-fns, AgentsPage(), Tab, AutomationAnalytics, AutomationCard(), AutomationPerformance, TEMPLATE_ICON (+71 more)
 
 ### Community 173 - "quick-replies/[id]/route.ts"
 Cohesion: 0.39
 Nodes (5): DELETE(), notFound(), PATCH(), t, h
 
 ### Community 174 - "resolve-import-tags.ts"
-Cohesion: 0.14
-Nodes (14): @supabase/supabase-js, ContactTagAssignment, findTagIdsByName(), moveContactTagLinks(), quotedNamePattern(), resolveImportTagIds(), ResolveImportTagsResult, retireSupersededTag() (+6 more)
-
-### Community 175 - "ClientAccountDashboard.tsx"
-Cohesion: 0.36
-Nodes (8): accountProjectCounts(), MilestoneStatus, projectProgress(), ClientAccountDashboard(), milestoneTemplate(), money(), today(), ClientAccountPage()
+Cohesion: 0.18
+Nodes (12): ContactTagAssignment, findTagIdsByName(), moveContactTagLinks(), quotedNamePattern(), resolveImportTagIds(), ResolveImportTagsResult, retireSupersededTag(), SupersededTag (+4 more)
 
 ### Community 176 - "Recorder"
 Cohesion: 0.25
@@ -1037,25 +1095,21 @@ Nodes (3): opus-recorder, Recorder, RecorderConfig
 Cohesion: 0.22
 Nodes (5): contentType, Props, size, BlogPost, blogPosts
 
-### Community 178 - "TechBackground.tsx"
-Cohesion: 0.40
-Nodes (4): FaultyTerminal(), FaultyTerminalProps, hexToRgb(), Vec2
-
 ### Community 179 - "channel-attribution.ts"
 Cohesion: 0.40
 Nodes (4): DEAL_SOURCE_CHANNELS, DealChannelMetric, DealSourceChannel, summarizeDealChannels()
 
-### Community 180 - "gallery.ts"
-Cohesion: 0.31
-Nodes (6): MediaLightboxProps, collectMediaGallery(), galleryIndexOf(), galleryKind(), MediaGalleryItem, MediaGalleryKind
+### Community 180 - "proxy-response-headers.ts"
+Cohesion: 0.29
+Nodes (9): attachmentDisposition(), baseMimeType(), INLINE_AUDIO_TYPES, INLINE_IMAGE_TYPES, INLINE_VIDEO_TYPES, isInlineSafeMimeType(), MEDIA_PROXY_CACHE_CONTROL, MEDIA_PROXY_CSP (+1 more)
 
-### Community 181 - "ClientProfileClient.tsx"
-Cohesion: 0.31
-Nodes (7): ClientInvoice, ClientQuotation, ClientProfilePage(), ClientProfileClient(), money(), Tab, tabs
+### Community 181 - "social-media.ts"
+Cohesion: 0.27
+Nodes (8): downloadSocialAttachment(), isMetaAttachmentUrl(), MAX_SOCIAL_ATTACHMENT_BYTES, MIME_KINDS, normalizedMime(), SocialAttachmentDownload, SocialAttachmentFetcher, SocialAttachmentFetchResponse
 
 ### Community 182 - "testimonial-globe.tsx"
-Cohesion: 0.07
-Nodes (44): TestimonialGlobeDemo(), AnimationSequence, Chevron(), clamp01(), cx(), DEFAULT_LABELS, DynamicCountryFlag(), facingPhi() (+36 more)
+Cohesion: 0.06
+Nodes (52): AboutPage(), metadata, values, AboutMap(), DarkMap, DarkMap(), init(), Props (+44 more)
 
 ### Community 183 - "page-bounds.ts"
 Cohesion: 0.67
@@ -1066,12 +1120,8 @@ Cohesion: 0.60
 Nodes (3): Error(), reportError(), reportLegacyError()
 
 ### Community 185 - "account-status-cache.test.ts"
-Cohesion: 0.25
-Nodes (5): AI_ACCOUNT_STATUS_TTL_MS, AiAccountStatus, statusCache, LIVE, OFF
-
-### Community 186 - "HomePage"
-Cohesion: 0.22
-Nodes (9): BrandTile(), CredibilityMetric(), CredibilitySection(), FadeInSection(), FeaturesSection(), HomePage(), HowWeEngage(), InsightsSection() (+1 more)
+Cohesion: 0.19
+Nodes (10): AiThreadBanner(), AiThreadBannerProps, Banner(), BannerButton(), AI_ACCOUNT_STATUS_TTL_MS, AiAccountStatus, fetchAiAccountStatus(), statusCache (+2 more)
 
 ### Community 188 - "react-icons"
 Cohesion: 0.40
@@ -1081,13 +1131,9 @@ Nodes (3): react-icons@^5.7.0, react-icons, platformGroups
 Cohesion: 0.50
 Nodes (3): CometChatAIAssistant(), CometChatAIAssistantProps, LazyCometChatAIAssistantChat
 
-### Community 190 - "ClientAccountForm.tsx"
-Cohesion: 0.43
-Nodes (5): ClientAccountStatus, SERVICE_OPTIONS, ClientAccountForm(), dateToday(), CreateClientAccountPage()
-
-### Community 192 - "import/route.ts"
-Cohesion: 0.29
-Nodes (6): GET(), importSchema, POST(), recordSchema, value(), handleSave()
+### Community 192 - "whatsapp-ads/route.ts"
+Cohesion: 0.27
+Nodes (6): CACHE_HEADERS, dateOnly(), GET(), SUPPORTED_DAYS, state, getMarketingMessagesAdInsights()
 
 ### Community 193 - "AppContext.tsx"
 Cohesion: 0.42
@@ -1097,41 +1143,25 @@ Nodes (7): AppContext, AppContextProvider(), AppContextValue, AppAction, appRedu
 Cohesion: 0.40
 Nodes (3): alt, contentType, size
 
-### Community 196 - "broadcast-audience.test.ts"
-Cohesion: 0.32
-Nodes (5): contacts(), Request, Row, tagRows(), uuid()
-
 ### Community 197 - "move-open-deal-stage.test.ts"
-Cohesion: 0.29
-Nodes (6): MoveOpenDealStageInput, MoveOpenDealStageResult, moveOpenDealToStage(), deal, h, input
+Cohesion: 0.40
+Nodes (4): moveOpenDealToStage(), deal, h, input
 
-### Community 199 - "dashboard/layout.tsx"
-Cohesion: 0.33
-Nodes (4): DashboardLayout(), dynamic, metadata, getDashboardSession()
+### Community 199 - "ByteLengthQueuingStrategy"
+Cohesion: 0.22
+Nodes (3): ByteLengthQueuingStrategy, CountQueuingStrategy, QueuingStrategy
 
 ### Community 200 - "send/route.test.ts"
-Cohesion: 0.20
-Nodes (7): CONTACT, conversationInserts, makeSupabaseMock(), messageInserts, postContactTemplate(), { sendTemplateMessage }, supabaseMock
+Cohesion: 0.17
+Nodes (11): findOrCreateConversation(), POST(), SendSupabase, t, CONTACT, conversationInserts, makeSupabaseMock(), messageInserts (+3 more)
 
 ### Community 201 - "@cloudflare/puppeteer"
 Cohesion: 0.50
 Nodes (3): @cloudflare/puppeteer@^2.0.0, @cloudflare/puppeteer, CloudflareEnv
 
-### Community 202 - "automations/test/route.ts"
-Cohesion: 0.27
-Nodes (13): conditionEventTime(), evaluateCondition(), editConditionConfig(), isValidClockWindow(), isValidTimeZone(), isWithinBusinessHours(), isWithinTimeWindow(), LEGACY_CONDITION_TIMEZONE (+5 more)
-
 ### Community 203 - "puppeteer"
 Cohesion: 0.50
 Nodes (3): puppeteer@^24.43.1, puppeteer, puppeteer
-
-### Community 204 - "CustomFieldsPanel"
-Cohesion: 0.38
-Nodes (5): CustomFieldsPanel(), handleCreate(), handleRename(), isDuplicate(), FieldRow()
-
-### Community 205 - "conversation-routing.ts"
-Cohesion: 0.43
-Nodes (5): isRecord(), MetaConversationControlUpdate, MetaThreadControlStatus, normalizeMetaConversationControl(), stringValue()
 
 ### Community 207 - "overview-client.tsx"
 Cohesion: 0.47
@@ -1142,64 +1172,88 @@ Cohesion: 0.40
 Nodes (4): saveCustomFields(), CustomValueRow, CustomValueWritePlan, planCustomValueWrites()
 
 ### Community 212 - "webhook-signature.ts"
-Cohesion: 0.52
+Cohesion: 0.46
 Nodes (4): parseAppSecrets(), signatureMatches(), verifyMetaWebhookSignature(), verifyTokenMatches()
 
 ### Community 213 - "TeamChatView.tsx"
 Cohesion: 0.70
 Nodes (3): TeamChatPage(), TeamChatClient, TeamChatView()
 
-### Community 216 - "activity-grouping.ts"
-Cohesion: 0.50
-Nodes (3): groupInboundMessages(), InboundMessageGroup, InboundMessageRow
-
 ### Community 217 - "reply-target.ts"
 Cohesion: 0.50
 Nodes (3): parseReplyTarget(), REPLY_TARGET_MAX, REPLY_TARGET_MIN
 
-### Community 219 - "use-total-unread.ts"
-Cohesion: 0.60
-Nodes (3): useTotalUnread(), applyUnreadChange(), UnreadChange
-
 ### Community 224 - "start-project/page.tsx"
-Cohesion: 0.10
-Nodes (24): contactContent, detailOptions, fallbackQuestions, FloatingTooltip(), clearHide(), computePos(), scheduleHide(), show() (+16 more)
+Cohesion: 0.06
+Nodes (43): metadata, ContactPage(), FormState, whatsappHref(), metadata, ServicesPage(), contactContent, detailOptions (+35 more)
 
 ### Community 236 - "how-it-works-02.tsx"
 Cohesion: 0.40
 Nodes (3): defaultIcons, HowItWorks02Props, HowItWorksStep
 
-### Community 238 - "template-status.ts"
-Cohesion: 0.40
-Nodes (4): t, templateStatusConfig, TemplateStatusDisplay, MessageTemplateStatus
+### Community 246 - "src/middleware.ts"
+Cohesion: 0.25
+Nodes (3): config, legacyDestinations, config
 
-### Community 240 - "setup.ts"
-Cohesion: 0.60
-Nodes (3): createWacrmTeamClient(), resolveTeamActor(), WacrmTeamIdentityError
+### Community 272 - "Input"
+Cohesion: 0.12
+Nodes (20): AuthPage(), AuthMaintenanceScreen(), ChangePasswordPage(), dynamic, PasswordChangeForm(), submit(), AuthPage(), metadata (+12 more)
 
-### Community 272 - "Button"
-Cohesion: 0.10
-Nodes (23): AuthPage(), AuthMaintenanceScreen(), ChangePasswordPage(), ForgotPasswordPage(), AuthPage(), ResetPasswordPage(), Button, Carousel (+15 more)
+### Community 280 - "api/contacts/[id]/consent/route.ts"
+Cohesion: 0.38
+Nodes (5): CHANNELS, GET(), POST(), h, params
+
+### Community 281 - "events.ts"
+Cohesion: 0.52
+Nodes (5): isWebhookEvent(), normalizeEvents(), WEBHOOK_EVENT_DESCRIPTIONS, WEBHOOK_EVENTS, WebhookEvent
 
 ### Community 303 - "flows/cron/route.ts"
-Cohesion: 0.18
-Nodes (14): GET(), TimedOutRunRow, closureForActiveRun(), decideFallback(), FallbackAction, resolveFallbackPolicy(), POLICY_REPROMPT_2_HANDOFF, checkRunTimeout() (+6 more)
+Cohesion: 0.23
+Nodes (10): decideFallback(), FallbackAction, resolveFallbackPolicy(), POLICY_REPROMPT_2_HANDOFF, checkRunTimeout(), RunTimeoutCheck, NOW, DEFAULT_FALLBACK_POLICY (+2 more)
+
+### Community 314 - "deal-conversation.test.ts"
+Cohesion: 0.40
+Nodes (4): h, identity, assertDealConversationReferences(), WacrmDataIdentity
+
+### Community 315 - "trigger-meta.ts"
+Cohesion: 0.40
+Nodes (4): RelativeTimeKey, RelativeTimeTranslator, TRIGGER_META, TriggerMeta
+
+### Community 316 - "linkify-text.test.ts"
+Cohesion: 0.60
+Nodes (3): LinkifyText(), LinkifyTextProps, render()
 
 ### Community 337 - "eslint.config.js"
 Cohesion: 0.11
 Nodes (15): reactHooks, require, requireFromNext, @eslint/js@^9.32.0, eslint-plugin-prettier@^5.5.7, eslint-plugin-react-hooks@^5.2.0, eslint-plugin-react-refresh@^0.4.20, globals@^15.15.0 (+7 more)
+
+### Community 338 - "attachSelectedRelations"
+Cohesion: 0.83
+Nodes (4): attachSelectedRelations(), projectRelation(), selectedRelation(), splitSelection()
+
+### Community 340 - "__BaseEnv_CloudflareEnv"
+Cohesion: 0.67
+Nodes (3): __BaseEnv_CloudflareEnv, CloudflareEnv, env
+
+### Community 341 - "BasicImageTransformations"
+Cohesion: 0.67
+Nodes (3): BasicImageTransformations, RequestInitCfPropertiesImage, RequestInitCfPropertiesImageDraw
+
+### Community 355 - "RequestInitCfPropertiesVaryHeader"
+Cohesion: 0.67
+Nodes (3): RequestInitCfPropertiesVaryAcceptHeader, RequestInitCfPropertiesVaryAcceptLanguageHeader, RequestInitCfPropertiesVaryHeader
 
 ### Community 379 - "open-next.config.edge.mjs"
 Cohesion: 0.25
 Nodes (15): addCloudflareContextToNodejsGlobal(), defineCloudflareConfig(), getCloudflareContext(), getCloudflareContextAsync(), getCloudflareContextFromGlobalScope(), getCloudflareContextFromWrangler(), getCloudflareContextSync(), getResponseBody() (+7 more)
 
 ### Community 390 - "dotenv"
-Cohesion: 0.14
-Nodes (10): dotenv@^18.0.9, prisma@^7.10.1, dotenv, prisma, postgres, source, tables, client (+2 more)
+Cohesion: 0.10
+Nodes (12): dotenv@^18.0.9, prisma@^7.10.1, dotenv, prisma, email, jiti, postgres, source (+4 more)
 
 ### Community 398 - "broadcast-core.ts"
 Cohesion: 0.08
-Nodes (30): GET(), hasValidCronSecret(), maxDuration, h, BroadcastError, BroadcastPlan, BroadcastRecipientInput, createBroadcast() (+22 more)
+Nodes (32): GET(), hasValidCronSecret(), maxDuration, h, hasActiveMarketingConsent(), BroadcastError, BroadcastPlan, BroadcastRecipientInput (+24 more)
 
 ### Community 440 - "flows/engine.test.ts"
 Cohesion: 0.17
@@ -1230,24 +1284,24 @@ Cohesion: 0.83
 Nodes (3): DELETE(), PATCH(), response()
 
 ## Knowledge Gaps
-- **14 isolated node(s):** `RFC-6585`, `RFC-1918`, `DRAW`, `TYPE`, `UPLOAD` (+9 more)
-  These have ≤1 connection - possible missing edges. (Counts symbols only; 2130 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **69 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **25 isolated node(s):** `RFC-5246`, `RFC-2253`, `RFC-9440`, `RFC-3339`, `RFC-4180` (+20 more)
+  These have ≤1 connection - possible missing edges. (Counts symbols only; 3857 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **208 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `getEnglish` to `cn`, `getEnglish`, `consent-link.ts`, `contact-detail-view.tsx`, `flow-editor-state.tsx`, `index.tsx`, `src/types.ts`, `cn`, `automation-builder.tsx`, `cn`, `overview.ts`, `thumbnails/registry.tsx`, `client-model.ts`, `Providers.tsx`, `package.json`, `package.json`, `TemplateGallery.tsx`, `use-auth.tsx`, `DashboardShell.tsx`, `NewInvoiceAlert.tsx`, `site.tsx`, `components/index.ts`, `blog-visuals/registry.tsx`, `Layout`, `WizardProgress.tsx`, `QuotationClient.tsx`, `PaymentVoucherGenerator.tsx`, `(website)/page.tsx`, `case-study-visuals/registry.tsx`, `@cometchat/chat-uikit-react`, `blog/[slug]/page.tsx`, `InquiriesWorkspace.tsx`, `src/components/ui/calendar.tsx`, `settings.types.ts`, `CometChatCredentials.tsx`, `Button`, `use-toast.ts`, `quotation.ts`, `bar-chart.tsx`, `CometChatHome.tsx`, `translate.ts`, `src/types.ts`, `work/[slug]/page.tsx`, `ProjectsWorkspace.tsx`, `OurImpact.tsx`, `CometChatAppShell.tsx`, `DiscordChatApp.tsx`, `PremiumSelect`, `download.ts`, `createClient`, `request-quote/_view.tsx`, `(dashboard)/automations/new/page.tsx`, `ChatWidget.tsx`, `CareerApplicationForm.tsx`, `invoiceNumber.ts`, `next`, `ServiceArtwork.tsx`, `ClientForm.tsx`, `DisciplineExplorer.tsx`, `PartyPicker.tsx`, `create-user-form.tsx`, `useBuilderTheme.ts`, `book-consultation/_view.tsx`, `filename.ts`, `TechEcosystemSection.tsx`, `generatePdfService.ts`, `message-bubble.tsx`, `ProcessTimeline.tsx`, `about/page.tsx`, `members-tab.tsx`, `WhoWeWorkWith.tsx`, `business-reaction.test.ts`, `chart.tsx`, `use-unread-notifications.ts`, `BookingsWorkspace.tsx`, `services/[slug]/page.tsx`, `use-broadcast-sending.ts`, `TeamCalendarView.tsx`, `ClientsDashboard.tsx`, `LeadsWorkspace.tsx`, `InteractiveServiceExplorer.tsx`, `whatsapp-contact-widget.tsx`, `OrdersWorkspace.tsx`, `message-thread.tsx`, `ClientAccountDashboard.tsx`, `TechBackground.tsx`, `ClientProfileClient.tsx`, `testimonial-globe.tsx`, `reportError`, `CometChatAIAssistant.tsx`, `ClientAccountForm.tsx`, `AppContext.tsx`, `testimonial-carousel.tsx`, `overview-client.tsx`, `TeamChatView.tsx`, `use-total-unread.ts`, `start-project/page.tsx`, `how-it-works-02.tsx`, `TheGap.tsx`, `count-up.tsx`, `Button`?**
-  _High betweenness centrality (0.296) - this node is a cross-community bridge._
-- **What connects `RFC-6585`, `RFC-1918`, `DRAW` to the rest of the system?**
-  _14 weakly-connected nodes found - possible missing edges._
-- **Should `wacrm-prisma-data.server.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.04322344322344322 - nodes in this community are weakly interconnected._
-- **Why does `next` connect `next` to `wacrm-prisma-data.server.ts`, `getEnglish`, `getEnglish`, `getT`, `consent-link.ts`, `contact-detail-view.tsx`, `flow-editor-state.tsx`, `index.tsx`, `src/types.ts`, `automation-builder.tsx`, `templates/sync/route.ts`, `cn`, `overview.ts`, `Providers.tsx`, `package.json`, `package.json`, `use-auth.tsx`, `toErrorResponse`, `meta-api.ts`, `DashboardShell.tsx`, `send-message.ts`, `site.tsx`, `components/index.ts`, `Layout`, `WizardProgress.tsx`, `QuotationClient.tsx`, `PaymentVoucherGenerator.tsx`, `(website)/page.tsx`, `vitest`, `blog/[slug]/page.tsx`, `InquiriesWorkspace.tsx`, `icon.tsx`, `opengraph-image.tsx`, `nodemailer`, `Button`, `invitations/route.ts`, `security.ts`, `members/[userId]/route.ts`, `webhook/route.ts`, `sendPdfToEmailService.ts`, `quotation.ts`, `decrypt`, `translate.ts`, `work/[slug]/page.tsx`, `automations/route.ts`, `automations/engine.test.ts`, `CometChatAppShell.tsx`, `sync-social-comments.ts`, `PremiumSelect`, `createClient`, `request-quote/_view.tsx`, `google-calendar-bookings.ts`, `requireApiKey`, `(dashboard)/automations/new/page.tsx`, `getUserManagementActor`, `ChatWidget.tsx`, `preview/route.ts`, `CareerApplicationForm.tsx`, `getCrmActor`, `usage/route.ts`, `oauth-config.ts`, `ServiceArtwork.tsx`, `ClientForm.tsx`, `tags/route.ts`, `create-user-form.tsx`, `automations/test/route.ts`, `book-consultation/_view.tsx`, `filename.ts`, `TechEcosystemSection.tsx`, `generatePdfService.ts`, `TestimonialsMarquee.tsx`, `meta/webhooks/route.ts`, `about/page.tsx`, `StartupLandscapeSection.tsx`, `isDemoMode`, `services/[slug]/page.tsx`, `ClientsDashboard.tsx`, `InteractiveServiceExplorer.tsx`, `whatsapp-contact-widget.tsx`, `message-thread.tsx`, `quick-replies/[id]/route.ts`, `ClientAccountDashboard.tsx`, `[slug]/opengraph-image.tsx`, `ClientProfileClient.tsx`, `testimonial-globe.tsx`, `ClientAccountForm.tsx`, `import/route.ts`, `app/opengraph-image.tsx`, `dashboard/layout.tsx`, `overview-client.tsx`, `TeamChatView.tsx`, `start-project/page.tsx`, `TheGap.tsx`, `Button`, `flows/cron/route.ts`, `broadcast-core.ts`?**
-  _High betweenness centrality (0.221) - this node is a cross-community bridge._
+- **Why does `react` connect `getEnglish` to `cn`, `cn`, `consent-link.ts`, `contact-detail-view.tsx`, `index.tsx`, `src/types.ts`, `cn`, `automation-builder.tsx`, `(dashboard)/contacts/page.tsx`, `getEnglish`, `thumbnails/registry.tsx`, `client-model.ts`, `package.json`, `ChatWidget.tsx`, `TemplateGallery.tsx`, `use-auth.tsx`, `toErrorResponse`, `DashboardShell.tsx`, `SignatureModal.tsx`, `NewInvoiceAlert.tsx`, `components/index.ts`, `blog-visuals/registry.tsx`, `browser.ts`, `WizardProgress.tsx`, `PremiumSelect`, `PaymentVoucherGenerator.tsx`, `(website)/page.tsx`, `case-study-visuals/registry.tsx`, `@cometchat/chat-uikit-react`, `blog/[slug]/page.tsx`, `InquiriesWorkspace.tsx`, `settings.types.ts`, `CometChatCredentials.tsx`, `whatsapp-config.tsx`, `Button`, `use-toast.ts`, `quotation.ts`, `bar-chart.tsx`, `CometChatHome.tsx`, `secureStore.ts`, `src/types.ts`, `work/[slug]/page.tsx`, `ProjectsWorkspace.tsx`, `OurImpact.tsx`, `CometChatAppShell.tsx`, `DiscordChatApp.tsx`, `pipeline-board.tsx`, `createClient`, `request-quote/_view.tsx`, `dashboard/layout.tsx`, `(dashboard)/automations/new/page.tsx`, `use-theme.tsx`, `CareerApplicationForm.tsx`, `ServiceArtwork.tsx`, `DisciplineExplorer.tsx`, `create-user-form.tsx`, `useBuilderTheme.ts`, `book-consultation/_view.tsx`, `browser-notify.ts`, `carousel.tsx`, `generatePdfService.ts`, `message-media.tsx`, `TestimonialsMarquee.tsx`, `ProcessTimeline.tsx`, `message-thread.tsx`, `app/layout.tsx`, `chart.tsx`, `channel-connections-panel.tsx`, `BookingsWorkspace.tsx`, `services/[slug]/page.tsx`, `use-broadcast-sending.ts`, `TeamCalendarView.tsx`, `LeadsWorkspace.tsx`, `whatsapp-contact-widget.tsx`, `OrdersWorkspace.tsx`, `message-thread.tsx`, `testimonial-globe.tsx`, `reportError`, `account-status-cache.test.ts`, `CometChatAIAssistant.tsx`, `AppContext.tsx`, `testimonial-carousel.tsx`, `overview-client.tsx`, `TeamChatView.tsx`, `start-project/page.tsx`, `how-it-works-02.tsx`, `count-up.tsx`, `Input`, `linkify-text.test.ts`, `(auth)/layout.tsx`, `join/layout.tsx`?**
+  _High betweenness centrality (0.252) - this node is a cross-community bridge._
+- **What connects `RFC-5246`, `RFC-2253`, `RFC-9440` to the rest of the system?**
+  _25 weakly-connected nodes found - possible missing edges._
+- **Should `prisma.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.07117255504352278 - nodes in this community are weakly interconnected._
+- **Why does `next` connect `toErrorResponse` to `prisma.ts`, `getEnglish`, `consent-link.ts`, `contact-detail-view.tsx`, `index.tsx`, `src/types.ts`, `automation-builder.tsx`, `submit/route.ts`, `(dashboard)/contacts/page.tsx`, `getEnglish`, `client-model.ts`, `package.json`, `ChatWidget.tsx`, `supabaseAdmin`, `meta-api.ts`, `DashboardShell.tsx`, `send-message.ts`, `SignatureModal.tsx`, `components/index.ts`, `auto-reply.ts`, `browser.ts`, `PremiumSelect`, `(website)/page.tsx`, `vitest`, `blog/[slug]/page.tsx`, `InquiriesWorkspace.tsx`, `supabaseAdmin`, `icon.tsx`, `opengraph-image.tsx`, `nodemailer`, `Button`, `tags/route.ts`, `invitations/route.ts`, `members/[userId]/route.ts`, `security.ts`, `use-toast.ts`, `webhook/route.ts`, `sendPdfToEmailService.ts`, `decrypt`, `work/[slug]/page.tsx`, `automations/route.ts`, `CometChatAppShell.tsx`, `wacrm-prisma-data.server.ts`, `prisma`, `createClient`, `request-quote/_view.tsx`, `dashboard/layout.tsx`, `requireApiKey`, `(dashboard)/automations/new/page.tsx`, `getUserManagementActor`, `use-theme.tsx`, `CareerApplicationForm.tsx`, `isDemoMode`, `usage/route.ts`, `ref_zod`, `oauth-config.ts`, `ServiceArtwork.tsx`, `create-user-form.tsx`, `automations/test/route.ts`, `book-consultation/_view.tsx`, `browser-notify.ts`, `generatePdfService.ts`, `TestimonialsMarquee.tsx`, `process-social-messages.ts`, `message-thread.tsx`, `app/layout.tsx`, `StartupLandscapeSection.tsx`, `channel-connections-panel.tsx`, `services/[slug]/page.tsx`, `whatsapp-contact-widget.tsx`, `message-thread.tsx`, `quick-replies/[id]/route.ts`, `[slug]/opengraph-image.tsx`, `testimonial-globe.tsx`, `whatsapp-ads/route.ts`, `app/opengraph-image.tsx`, `send/route.test.ts`, `overview-client.tsx`, `TeamChatView.tsx`, `start-project/page.tsx`, `src/middleware.ts`, `Input`, `api/contacts/[id]/consent/route.ts`, `(auth)/layout.tsx`, `join/layout.tsx`, `crm/join/[token]/page.tsx`, `broadcast-core.ts`?**
+  _High betweenness centrality (0.215) - this node is a cross-community bridge._
 - **Should `cn` be split into smaller, more focused modules?**
-  _Cohesion score 0.02362609142270159 - nodes in this community are weakly interconnected._
-- **Why does `vitest` connect `vitest` to `wacrm-prisma-data.server.ts`, `getEnglish`, `getT`, `consent-link.ts`, `contact-detail-view.tsx`, `flow-editor-state.tsx`, `meta-send.test.ts`, `templates/sync/route.ts`, `cn`, `overview.ts`, `package.json`, `api-context.test.ts`, `use-auth.tsx`, `toErrorResponse`, `meta-api.ts`, `send-message.ts`, `ssrf.ts`, `template-validators.ts`, `dispatch.test.ts`, `devDependencies`, `pagination.ts`, `tags/route.ts`, `flows/[id]/route.test.ts`, `webhook/route.ts`, `broadcast-status.ts`, `message-status-sync.ts`, `decrypt`, `automations/route.ts`, `automations/engine.test.ts`, `social-message.ts`, `sync-social-comments.ts`, `webhook/route.test.ts`, `download.ts`, `createClient`, `inbox-filters.ts`, `oauth-state.ts`, `requireApiKey`, `omnichannel-metrics.ts`, `mirror-inbound-media.ts`, `dedupe.ts`, `template-webhook.ts`, `preview/route.ts`, `AutomationBuilder`, `broadcast-csv.ts`, `usage/route.ts`, `next`, `oauth-config.ts`, `scopes.ts`, `optimistic-messages.ts`, `wa-identity.ts`, `flows/validate.ts`, `redeem-invitation-migration.test.ts`, `tags/route.ts`, `automations/test/route.ts`, `filename.ts`, `broadcast-delivery-lease.ts`, `paged-query.ts`, `message-bubble.tsx`, `consent.ts`, `meta/webhooks/route.ts`, `callback.ts`, `members-tab.tsx`, `templates/[id]/route.test.ts`, `template-header-handle.ts`, `interactive.ts`, `business-reaction.test.ts`, `use-unread-notifications.ts`, `invitations.ts`, `peek-result.ts`, `template-components.ts`, `use-broadcast-sending.ts`, `template-send-builder.ts`, `MessageTemplate`, `contacts.ts`, `message-thread.tsx`, `quick-replies/[id]/route.ts`, `resolve-import-tags.ts`, `channel-attribution.ts`, `gallery.ts`, `page-bounds.ts`, `account-status-cache.test.ts`, `assignment.ts`, `broadcast-audience.test.ts`, `move-open-deal-stage.test.ts`, `send/route.test.ts`, `automations/test/route.ts`, `conversation-routing.ts`, `custom-value-writes.ts`, `webhook-signature.ts`, `activity-grouping.ts`, `reply-target.ts`, `use-total-unread.ts`, `reopen.test.ts`, `setup.ts`, `meta-api.media.test.ts`, `flows/cron/route.ts`, `broadcast-core.ts`, `flows/engine.test.ts`?**
-  _High betweenness centrality (0.121) - this node is a cross-community bridge._
+  _Cohesion score 0.02085427135678392 - nodes in this community are weakly interconnected._
+- **Why does `ServiceWorkerGlobalScope` connect `ServiceWorkerGlobalScope` to `(website)/page.tsx`, `EventSource`, `cloudflare-env.d.ts`?**
+  _High betweenness centrality (0.181) - this node is a cross-community bridge._
 - **Should `getEnglish` be split into smaller, more focused modules?**
-  _Cohesion score 0.03974025974025974 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.03643699565487275 - nodes in this community are weakly interconnected._
